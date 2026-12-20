@@ -91,7 +91,7 @@
     for (var i = 0; i < N; i++) { var p = pts[Math.floor(i * pts.length / N)]; out.push([p[0], p[1], p[2] + (i % 3) * 0.0]); }
     return out;
   }
-  function F_scatter() { var a = []; for (var i = 0; i < N; i++) { var t = rnd(0, 6.283), u = rnd(-1, 1), r = rnd(3.2, 7.5), s = Math.sqrt(1 - u * u); a.push([r * s * Math.cos(t), r * u * 0.8, r * s * Math.sin(t)]); } return a; }
+  function F_scatter() { var a = []; for (var i = 0; i < N; i++) { var t = rnd(0, 6.283), u = rnd(-1, 1), r = rnd(2.2, 5.2), s = Math.sqrt(1 - u * u); a.push([r * s * Math.cos(t) * 0.75 + 0.6, r * u * 0.85, r * s * Math.sin(t)]); } return a; }
   function F_browser() {
     var a = [], g = 0.34, W = 3.4, H = 2.3;
     for (var x = -W; x <= W + 1e-6; x += g) for (var y = -H; y <= H + 1e-6; y += g) {
@@ -145,7 +145,7 @@
     host.appendChild(renderer.domElement);
     var scene = new THREE.Scene(), cam = new THREE.PerspectiveCamera(38, 1, 0.1, 100); cam.position.set(0, 0, 13);
     var group = new THREE.Group(); scene.add(group);
-    var geo = new THREE.BoxGeometry(0.2, 0.2, 0.2);
+    var geo = new THREE.BoxGeometry(0.17, 0.17, 0.17);
     var matl = new THREE.MeshStandardMaterial({ metalness: 0.35, roughness: 0.32, emissive: 0x1a0f5c, emissiveIntensity: 0.35 });
     var mesh = new THREE.InstancedMesh(geo, matl, N); group.add(mesh);
     var palette = [0x5B3DF5, 0x5B3DF5, 0x7A63FF, 0x2EE6A6, 0x2EE6A6, 0xFFFFFF];
@@ -175,7 +175,7 @@
       shown += (progress - shown) * (reduce ? 1 : 0.08);
       var max = forms.length - 1, p = Math.min(max, Math.max(0, shown)), i0 = Math.floor(p), i1 = Math.min(max, i0 + 1), f = ease(p - i0);
       var A = forms[i0], B = forms[i1];
-      var wide = cam.aspect > 1.1, ox = wide ? (opts.offsetX || 0) : 0, oy = wide ? 0 : (opts.offsetYMobile || 0), sc = wide ? 1 : 0.72;
+      var wide = cam.aspect > 1.1, ox = wide ? (opts.offsetX || 0) : 0, oy = wide ? 0 : (opts.offsetYMobile || 0), sc = wide ? (opts.scale || 1) : 0.7;
       for (var i = 0; i < N; i++) {
         var s = seeds[i], wob = reduce ? 0 : Math.sin(t * s[1] + s[0]) * 0.06;
         dummy.position.set((A[i][0] + (B[i][0] - A[i][0]) * f) * sc + ox, (A[i][1] + (B[i][1] - A[i][1]) * f) * sc + oy + wob, (A[i][2] + (B[i][2] - A[i][2]) * f) * sc);
@@ -203,7 +203,7 @@
   // Home: scroll story
   var story = document.querySelector('.story'), stage = story && story.querySelector('.stage');
   if (stage) {
-    var sc = Scene(stage, { forms: [F_scatter, F_browser, F_chat, F_database, F_arc], rot: [0.3, -0.28, 0.25, 0.7, -0.35], offsetX: 3.2, offsetYMobile: 2.4 });
+    var sc = Scene(stage, { forms: [F_scatter, F_browser, F_chat, F_database, F_arc], rot: [0.3, -0.28, 0.25, 0.7, -0.35], offsetX: 4.0, scale: 0.84, offsetYMobile: 2.4 });
     if (sc) {
       var upd = function () {
         var r = story.getBoundingClientRect(), total = r.height - innerHeight;
@@ -214,7 +214,7 @@
   }
   // Inner pages & closing band: bytes gather into the arc when seen
   document.querySelectorAll('[data-arc]').forEach(function (host) {
-    var s = Scene(host, { forms: [F_scatter, F_arc], rot: [0.2, -0.3], offsetX: 3.4, offsetYMobile: 1.2 });
+    var s = Scene(host, { forms: [F_scatter, F_arc], rot: [0.2, -0.3], offsetX: 4.8, scale: 0.78, offsetYMobile: 1.6 });
     if (!s) return;
     if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { if (es[0].isIntersecting) s.set(1); }, { threshold: 0.3 }).observe(host);
     else s.set(1);
