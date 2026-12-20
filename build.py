@@ -52,7 +52,7 @@ def foot():
 <div><a class="brand" href="index.html">{MARK}<span>byte<b>varc</b></span></a><p style="margin-top:14px;max-width:36ch">Websites, WhatsApp automation and cloud engineering for Kerala businesses. Based in Thrissur.</p>
 <div class="contact-mini"><a href="{WA_LINK}">WhatsApp: +91 94967 70894</a><a href="mailto:{EMAIL}">{EMAIL}</a></div>{SOCIALS}</div>
 <div><h3>What we do</h3><ul><li><a href="website-for-business.html">Business websites</a></li><li><a href="ecommerce-website-kerala.html">Online stores</a></li><li><a href="whatsapp-business-automation.html">WhatsApp automation</a></li><li><a href="services.html">All services</a></li><li><a href="cloud.html">Cloud &amp; DevOps</a></li><li><a href="pricing.html">Pricing</a></li></ul></div>
-<div><h3>Websites for</h3><ul><li><a href="website-kerala.html">Kerala businesses</a></li><li><a href="website-developer-kerala.html">Website developer Kerala</a></li><li><a href="web-design-thrissur.html">Thrissur</a></li><li><a href="web-design-kochi.html">Kochi</a></li><li><a href="clinic-website-kerala.html">Clinics</a></li><li><a href="homestay-website-kerala.html">Homestays</a></li></ul></div>
+<div><h3>Websites for</h3><ul><li><a href="website-kerala.html">Kerala businesses</a></li><li><a href="website-developer-kerala.html">Website developer Kerala</a></li><li><a href="web-design-thrissur.html">Thrissur</a></li><li><a href="web-design-kochi.html">Kochi</a></li><li><a href="clinic-website-kerala.html">Clinics</a></li><li><a href="homestay-website-kerala.html">Homestays</a></li><li><a href="restaurant-website-kerala.html">Restaurants</a></li><li><a href="website-kerala.html#cities">All cities &amp; businesses</a></li></ul></div>
 <div><h3>Company</h3><ul><li><a href="about.html">About</a></li><li><a href="contact.html">Contact</a></li><li><a href="privacy.html">Privacy</a></li></ul></div>
 <div class="legal"><span>© 2026 Bytevarc · Thrissur, Kerala</span><span>Say it BYTE-vark</span></div>
 </div></footer>
@@ -283,7 +283,8 @@ KFAQ = [
 ]
 kfaq = "".join(f'<details class="faq"><summary>{html.escape(q)}</summary><p>{html.escape(a)}</p></details>' for q, a in KFAQ)
 kwhy = "".join(f'<div><h3>{html.escape(t)}</h3><p>{html.escape(d)}</p></div>' for t, d in KWHY)
-kd = "".join(('<li class="home">' if d == "Thrissur" else "<li>") + d + "</li>" for d in DISTRICTS)
+DLINK = {"Thiruvananthapuram":"web-design-trivandrum","Ernakulam":"web-design-kochi","Thrissur":"web-design-thrissur","Kottayam":"web-design-kottayam","Malappuram":"web-design-malappuram","Kozhikode":"web-design-kozhikode","Kannur":"web-design-kannur"}
+kd = "".join(('<li class="home">' if d == "Thrissur" else "<li>") + (f'<a href="{DLINK[d]}.html" style="color:inherit;text-decoration:none">{d}</a>' if d in DLINK else d) + "</li>" for d in DISTRICTS)
 kl = page_hero("Websites for Kerala businesses.", "From a homestay in Wayanad to a textile shop in Thrissur, we build websites that bring calls and WhatsApp messages. ₹4,999 for the first year, hosting included.",
  f'<p class="ml" lang="ml">നിങ്ങളുടെ ബിസിനസ്സിന് ഒരു വെബ്സൈറ്റ്. മലയാളത്തിലും ഇംഗ്ലീഷിലും.</p><div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:8px"><a class="btn btn-mint" href="{KWA}">Chat on WhatsApp</a><a class="btn btn-ghost" href="#pricing">See the package</a></div>') + f"""
 <section class="band"><div class="wrap split">
@@ -302,6 +303,15 @@ kl = page_hero("Websites for Kerala businesses.", "From a homestay in Wayanad to
 <ul class="districts">{kd}</ul>
 </div></section>
 <section class="band"><div class="wrap split"><h2 style="font-size:clamp(36px,4.4vw,56px)">Questions</h2><div>{kfaq}</div></div></section>
+<section class="band" style="padding-top:0"><div class="wrap">
+<h2 id="cities" style="font-size:clamp(28px,3vw,36px);margin-bottom:20px">Websites by city</h2>
+<ul class="districts related"><li><a href="web-design-trivandrum.html">Thiruvananthapuram</a></li><li><a href="web-design-kochi.html">Kochi</a></li><li><a href="web-design-thrissur.html">Thrissur</a></li><li><a href="web-design-kottayam.html">Kottayam</a></li><li><a href="web-design-malappuram.html">Malappuram</a></li><li><a href="web-design-kozhikode.html">Kozhikode</a></li><li><a href="web-design-kannur.html">Kannur</a></li></ul>
+<h2 style="font-size:clamp(28px,3vw,36px);margin:40px 0 20px">Websites by business</h2>
+<ul class="districts related"><li><a href="restaurant-website-kerala.html">Restaurants &amp; bakeries</a></li><li><a href="clinic-website-kerala.html">Clinics &amp; doctors</a></li><li><a href="homestay-website-kerala.html">Homestays &amp; resorts</a></li><li><a href="real-estate-website-kerala.html">Builders &amp; real estate</a></li><li><a href="tuition-centre-website-kerala.html">Tuition &amp; schools</a></li><li><a href="jewellery-textile-website-kerala.html">Jewellery &amp; textiles</a></li><li><a href="travel-agency-website-kerala.html">Travel agencies</a></li><li><a href="ecommerce-website-kerala.html">Online stores</a></li></ul>
+<h2 style="font-size:clamp(28px,3vw,36px);margin:40px 0 20px">Popular questions</h2>
+<ul class="districts related"><li><a href="affordable-website-kerala.html">Affordable website</a></li><li><a href="malayalam-website-design.html">Website in Malayalam</a></li><li><a href="google-business-profile-kerala.html">Google Maps listing</a></li><li><a href="whatsapp-business-automation.html">WhatsApp automation</a></li><li><a href="website-developer-kerala.html">Website developer</a></li></ul>
+</div></section>
+
 <section class="closing" data-arc><div class="wrap"><h2>Let’s get your business online.</h2><p lang="ml" class="ml">ഒരു WhatsApp മെസ്സേജ് മതി. ഞങ്ങൾ ഒരു ദിവസത്തിനകം മറുപടി തരാം.</p><p>Send one message. We reply within one working day.</p><div style="display:flex;flex-wrap:wrap;gap:12px"><a class="btn btn-mint" href="{KWA}">Chat on WhatsApp</a><a class="btn btn-ghost" href="contact.html">Send an enquiry</a></div></div></section>"""
 page("website-kerala.html", "Website design in Kerala from ₹4,999 — Bytevarc, Thrissur", "Websites for Kerala businesses: homestays, clinics, restaurants, shops and more. Malayalam or English, WhatsApp button, Google Maps. ₹4,999 for the first year.", "", kl, extra=ML_FONT)
 
