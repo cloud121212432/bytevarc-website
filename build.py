@@ -1,14 +1,17 @@
 import html, os, time
 V = str(int(time.time()))
 OUT = os.path.dirname(os.path.abspath(__file__))
-WA = ""  # WhatsApp number with country code, digits only, e.g. 919876543210
+WA = "919496770894"  # WhatsApp number with country code, digits only, e.g. 919876543210
 WA_LINK = f"https://wa.me/{WA}" if WA else "contact.html"
 EMAIL = "services@bytevarc.in"
 MARK = '<svg aria-hidden="true" width="34" height="34" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#5B3DF5"/><path d="M12 11a5 5 0 0 1 10 0V59H12Z" fill="#fff"/><path d="M17 24H33A15 15 0 0 1 33 54H17" fill="none" stroke="#fff" stroke-width="10" stroke-linejoin="round"/><rect x="28.5" y="35" width="8" height="8" rx="2" fill="#2EE6A6"/></svg>'
 FAV = "data:image/svg+xml," + MARK.replace('aria-hidden="true" width="34" height="34" ', 'xmlns="http://www.w3.org/2000/svg" ').replace('#', '%23').replace('"', "'")
 NAV = [("services.html", "Services"), ("cloud.html", "Cloud"), ("pricing.html", "Pricing"), ("about.html", "About"), ("contact.html", "Contact")]
 
-def head(title, desc, three=True):
+SITE = "https://bytevarc.in"
+SCHEMA = '{"@context":"https://schema.org","@type":"ProfessionalService","name":"Bytevarc","url":"https://bytevarc.in","logo":"https://bytevarc.in/apple-touch-icon.png","image":"https://bytevarc.in/og.png","email":"services@bytevarc.in","telephone":"+91-9496770894","description":"Websites, WhatsApp automation, customer management and cloud engineering for local businesses and enterprises.","address":{"@type":"PostalAddress","addressLocality":"Thrissur","addressRegion":"Kerala","addressCountry":"IN"},"areaServed":"IN"}'
+def head(title, desc, three=True, path=""):
+    url = SITE + "/" + path
     return f'''<!doctype html>
 <html lang="en">
 <head>
@@ -18,6 +21,16 @@ def head(title, desc, three=True):
 <meta name="description" content="{desc}">
 <meta name="theme-color" content="#081221">
 <link rel="icon" href="{FAV}">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="canonical" href="{url}">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Bytevarc">
+<meta property="og:title" content="{title}">
+<meta property="og:description" content="{desc}">
+<meta property="og:url" content="{url}">
+<meta property="og:image" content="{SITE}/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{SCHEMA}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css?v={V}">
@@ -44,7 +57,8 @@ def foot():
 
 def page(fn, title, desc, active, body):
     with open(os.path.join(OUT, fn), "w") as f:
-        f.write(head(title, desc) + f'\n<body data-wa="{WA}">\n' + nav(active) + '\n<main id="main">\n' + body + '\n</main>\n' + foot())
+        path = "" if fn == "index.html" else fn[:-5]
+        f.write(head(title, desc, path=path) + f'\n<body data-wa="{WA}">\n' + nav(active) + '\n<main id="main">\n' + body + '\n</main>\n' + foot())
 
 def page_hero(h1, p, extra=""):
     return f'''<section class="page-hero" data-arc><div class="wrap"><h1>{h1}</h1><p>{p}</p>{extra}</div></section>'''
@@ -203,7 +217,7 @@ page("about.html", "About — Bytevarc", "Bytevarc is a Thrissur, Kerala based d
 ct = page_hero("Tell us about your business.", "We reply within one working day with next steps or a fixed quote.") + f'''
 <section class="band"><div class="wrap split">
 <div class="contact-lines"><h2 style="font-size:clamp(32px,4vw,48px);margin-bottom:8px">Talk to us</h2>
-<p>WhatsApp: <a href="{WA_LINK}">[YOUR NUMBER]</a></p><p>Email: <a href="mailto:{EMAIL}">{EMAIL}</a></p><p>Thrissur, Kerala. Working with clients across India.</p></div>
+<p>WhatsApp: <a href="{WA_LINK}">+91 94967 70894</a></p><p>Email: <a href="mailto:{EMAIL}">{EMAIL}</a></p><p>Thrissur, Kerala. Working with clients across India.</p></div>
 <form class="enquiry" novalidate>
 <div class="two"><label class="field">Your name<input name="name" autocomplete="name" required></label><label class="field">Phone or WhatsApp<input name="phone" type="tel" autocomplete="tel" required></label></div>
 <label class="field">Business name<input name="business" autocomplete="organization"></label>
@@ -215,7 +229,7 @@ ct = page_hero("Tell us about your business.", "We reply within one working day 
 page("contact.html", "Contact — Bytevarc", "Get a free quote for your website, WhatsApp automation, CRM or cloud project.", "contact.html", ct)
 
 # ---------- Privacy ----------
-pv = page_hero("Privacy policy", "Last updated: [DATE]") + f'''
+pv = page_hero("Privacy policy", "Last updated: 20 December 2026") + f'''
 <section class="band"><div class="wrap"><div class="prose">
 <h2>What we collect</h2><p>When you contact us, we receive the details you share: your name, phone or WhatsApp number, business name and message.</p>
 <h2>How we use it</h2><p>Only to reply to you and, if you become a client, to deliver our services. We never sell or rent your information.</p>
@@ -228,4 +242,7 @@ page("privacy.html", "Privacy policy — Bytevarc", "How Bytevarc collects and u
 # ---------- 404 & redirects ----------
 page("404.html", "Page not found — Bytevarc", "This page doesn't exist.", "", page_hero("This page doesn't exist.", 'Head back to the <a href="index.html" style="color:#2EE6A6">home page</a>.'))
 open(os.path.join(OUT, "_redirects"), "w").write("/enterprise /cloud 301\n/enterprise.html /cloud 301\n")
+open(os.path.join(OUT, "robots.txt"), "w").write("User-agent: *\nAllow: /\n\nSitemap: https://bytevarc.in/sitemap.xml\n")
+pages = ["", "services", "cloud", "pricing", "about", "contact", "privacy"]
+open(os.path.join(OUT, "sitemap.xml"), "w").write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(f"<url><loc>{SITE}/{p}</loc><lastmod>2026-12-20</lastmod></url>\n" for p in pages) + "</urlset>\n")
 print("built")
