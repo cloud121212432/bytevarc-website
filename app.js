@@ -58,9 +58,15 @@
   var processEl = document.querySelector('.process');
   function onScroll() {
     var vh = innerHeight;
-    steps.forEach(function (s) {
+    steps.forEach(function (s, i) {
       var r = s.getBoundingClientRect(), p = Math.min(1, Math.max(0, (vh - r.top) / (vh + r.height * 0.4)));
       var idx = s.querySelector('.step-index i'); if (idx) idx.style.setProperty('--p', p.toFixed(3));
+      var body = s.querySelector('.step-body'), next = steps[i + 1] && steps[i + 1].querySelector('.step-body');
+      if (body) {
+        var o = 1;
+        if (next) { var overlap = body.getBoundingClientRect().bottom - next.getBoundingClientRect().top + 24; if (overlap > 0) o = Math.max(0, 1 - overlap / 90); }
+        body.style.opacity = o.toFixed(2);
+      }
     });
     if (processEl) {
       var r = processEl.getBoundingClientRect(), p = Math.min(1, Math.max(0, (vh * 0.85 - r.top) / (vh * 0.6)));
@@ -207,7 +213,7 @@
     if (sc) {
       var upd = function () {
         var r = story.getBoundingClientRect(), total = r.height - innerHeight;
-        sc.set(Math.min(1, Math.max(0, -r.top / total)) * 4);
+        sc.set(Math.min(1, Math.max(0, -r.top / total) / 0.82) * 4);
       };
       upd(); addEventListener('scroll', upd, { passive: true }); addEventListener('resize', upd);
     }
