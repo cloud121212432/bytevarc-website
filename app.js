@@ -62,11 +62,12 @@
       var r = s.getBoundingClientRect(), p = Math.min(1, Math.max(0, (vh - r.top) / (vh + r.height * 0.4)));
       var idx = s.querySelector('.step-index i'); if (idx) idx.style.setProperty('--p', p.toFixed(3));
       var body = s.querySelector('.step-body'), next = steps[i + 1] && steps[i + 1].querySelector('.step-body');
-      if (body) {
-        var o = 1;
-        if (next) { var overlap = body.getBoundingClientRect().bottom - next.getBoundingClientRect().top + 24; if (overlap > 0) o = Math.max(0, 1 - overlap / 90); }
-        body.style.opacity = o.toFixed(2);
-      }
+      if (body && innerWidth <= 900) {
+        var br = body.getBoundingClientRect(), pin = vh * (s.classList.contains('hero') ? 0.44 : 0.56);
+        var o = 1 - Math.max(0, pin - br.top - 4) / 110;
+        if (next) { var overlap = br.bottom - next.getBoundingClientRect().top + 24; if (overlap > 0) o = Math.min(o, 1 - overlap / 90); }
+        body.style.opacity = Math.max(0, Math.min(1, o)).toFixed(2);
+      } else if (body) body.style.opacity = '';
     });
     if (processEl) {
       var r = processEl.getBoundingClientRect(), p = Math.min(1, Math.max(0, (vh * 0.85 - r.top) / (vh * 0.6)));
@@ -209,7 +210,7 @@
   // Home: scroll story
   var story = document.querySelector('.story'), stage = story && story.querySelector('.stage');
   if (stage) {
-    var sc = Scene(stage, { forms: [F_scatter, F_browser, F_chat, F_database, F_arc], rot: [0.3, -0.28, 0.25, 0.7, -0.35], offsetX: 4.0, scale: 0.84, offsetYMobile: 2.45, scaleMobile: 0.46, offsetXMobile: 0.05 });
+    var sc = Scene(stage, { forms: [F_scatter, F_browser, F_chat, F_database, F_arc], rot: [0.3, -0.28, 0.25, 0.7, -0.35], offsetX: 4.0, scale: 0.84, offsetYMobile: 2.25, scaleMobile: 0.46, offsetXMobile: 0.05 });
     if (sc) {
       var upd = function () {
         var r = story.getBoundingClientRect(), total = r.height - innerHeight;

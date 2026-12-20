@@ -189,6 +189,7 @@ footer .legal{grid-column:1/-1;border-top:1px solid var(--night-line);padding-to
   .step .wrap{min-height:100vh;min-height:100svh}
   .step-body{gap:14px;position:sticky;top:56vh;top:56svh;padding-bottom:28px}
   .step.hero .step-body{top:44vh;top:44svh}
+  .step:last-child .wrap{min-height:150vh;min-height:150svh}
   .hero h1{font-size:clamp(34px,10vw,46px)}
   .hero .lede{font-size:16px}
   .step h2{font-size:clamp(30px,8.6vw,40px)}
