@@ -214,7 +214,7 @@
   }
   // Inner pages & closing band: bytes gather into the arc when seen
   document.querySelectorAll('[data-arc]').forEach(function (host) {
-    var s = Scene(host, { forms: [F_scatter, F_arc], rot: [0.2, -0.3], offsetX: 4.8, scale: 0.78, offsetYMobile: 1.6 });
+    var s = Scene(host, { forms: [F_scatter, F_arc], rot: [0.2, -0.3], offsetX: 5.4, scale: 0.72, offsetYMobile: 1.6 });
     if (!s) return;
     if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { if (es[0].isIntersecting) s.set(1); }, { threshold: 0.3 }).observe(host);
     else s.set(1);
