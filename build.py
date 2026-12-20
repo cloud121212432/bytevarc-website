@@ -47,8 +47,9 @@ def nav(active):
 def foot():
     return f'''<footer><div class="wrap">
 <div><a class="brand" href="index.html">{MARK}<span>byte<b>varc</b></span></a><p style="margin-top:14px;max-width:36ch">Websites, WhatsApp automation and cloud engineering. Based in Thrissur, Kerala. Working across India.</p></div>
-<div><h3>What we do</h3><ul><li><a href="services.html">Local business services</a></li><li><a href="website-kerala.html">Websites in Kerala</a></li><li><a href="cloud.html">Cloud &amp; DevOps</a></li><li><a href="pricing.html">Pricing</a></li></ul></div>
+<div><h3>What we do</h3><ul><li><a href="services.html">Local business services</a></li><li><a href="website-kerala.html">Websites in Kerala</a></li><li><a href="website-developer-kerala.html">Website developer Kerala</a></li><li><a href="ecommerce-website-kerala.html">Online stores</a></li><li><a href="whatsapp-business-automation.html">WhatsApp automation</a></li><li><a href="cloud.html">Cloud &amp; DevOps</a></li><li><a href="pricing.html">Pricing</a></li></ul></div>
 <div><h3>Company</h3><ul><li><a href="about.html">About</a></li><li><a href="contact.html">Contact</a></li><li><a href="privacy.html">Privacy</a></li></ul></div>
+<div><h3>Websites for</h3><ul><li><a href="website-for-business.html">Your business</a></li><li><a href="web-design-thrissur.html">Thrissur</a></li><li><a href="web-design-kochi.html">Kochi</a></li><li><a href="clinic-website-kerala.html">Clinics</a></li><li><a href="homestay-website-kerala.html">Homestays</a></li></ul></div>
 <div class="legal"><span>© 2026 Bytevarc</span><span>Say it BYTE-vark</span></div>
 </div></footer>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" defer></script>
@@ -252,6 +253,10 @@ kl = page_hero("Websites for Kerala businesses.", "From a homestay in Wayanad to
 page("website-kerala.html", "Website design in Kerala from ₹4,999 — Bytevarc, Thrissur", "Websites for Kerala businesses: homestays, clinics, restaurants, shops and more. Malayalam or English, WhatsApp button, Google Maps. ₹4,999 for the first year.", "", kl, extra=ML_FONT)
 
 
+# ---------- SEO landing pages ----------
+from seo_pages import build_seo
+SEO_SLUGS = build_seo(page, page_hero, stack, PLANS, WA_LINK, html, quote, ML_FONT)
+
 # ---------- About ----------
 ab = page_hero("Small steps. Compounding growth.", "Bytevarc is byte plus arc. Every business grows one digital step at a time: a first website, a smarter WhatsApp, a clean customer list, and one day, cloud that scales.") + '''
 <section class="band"><div class="wrap split">
@@ -295,6 +300,6 @@ page("privacy.html", "Privacy policy — Bytevarc", "How Bytevarc collects and u
 page("404.html", "Page not found — Bytevarc", "This page doesn't exist.", "", page_hero("This page doesn't exist.", 'Head back to the <a href="index.html" style="color:#2EE6A6">home page</a>.'))
 open(os.path.join(OUT, "_redirects"), "w").write("/enterprise /cloud 301\n/enterprise.html /cloud 301\n")
 open(os.path.join(OUT, "robots.txt"), "w").write("User-agent: *\nAllow: /\n\nSitemap: https://bytevarc.in/sitemap.xml\n")
-pages = ["", "services", "website-kerala", "cloud", "pricing", "about", "contact", "privacy"]
+pages = ["", "services", "website-kerala"] + SEO_SLUGS + [ "cloud", "pricing", "about", "contact", "privacy"]
 open(os.path.join(OUT, "sitemap.xml"), "w").write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(f"<url><loc>{SITE}/{p}</loc><lastmod>2026-12-20</lastmod></url>\n" for p in pages) + "</urlset>\n")
 print("built")

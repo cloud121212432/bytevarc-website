@@ -169,7 +169,7 @@ details.faq p{padding:0 0 20px;color:var(--ink-2);max-width:60ch}
 
 /* Footer */
 footer{background:#050C17;color:#8FA1BD;padding:64px 0 40px;font-size:15px}
-footer .wrap{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(2,minmax(0,1fr));gap:40px}
+footer .wrap{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(3,minmax(0,1fr));gap:40px}
 footer h3{font:700 15px var(--body);color:#fff;margin-bottom:12px}
 footer ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
 footer a{color:#C9D4E5;text-decoration:none}
@@ -182,6 +182,7 @@ footer .legal{grid-column:1/-1;border-top:1px solid var(--night-line);padding-to
 .closing .ml{color:var(--mint)}
 .districts{list-style:none;display:flex;flex-wrap:wrap;gap:10px;padding:0;margin:0}
 .districts li{padding:10px 16px;border:1px solid var(--line);border-radius:999px;font-weight:600;background:#fff}
+.related li{padding:0}.related a{display:block;padding:12px 18px;text-decoration:none;color:var(--ink)}.related a:hover{color:var(--violet)}
 .districts li.home{background:var(--violet);border-color:var(--violet);color:#fff}
 @media (max-width:900px){
   .nav ul{display:none;position:absolute;top:76px;left:0;right:0;flex-direction:column;align-items:stretch;background:var(--night);padding:12px var(--gutter) 24px;box-shadow:0 1px 0 var(--night-line)}
