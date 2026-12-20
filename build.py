@@ -3,7 +3,7 @@ OUT = os.path.dirname(os.path.abspath(__file__))
 WA = ""  # WhatsApp number with country code, digits only, e.g. 919876543210
 WA_LINK = f"https://wa.me/{WA}" if WA else "contact.html"
 EMAIL = "[YOUR EMAIL]"
-MARK = '<svg aria-hidden="true" width="34" height="34" viewBox="0 0 40 40"><rect width="40" height="40" rx="11" fill="#5B3DF5"/><path d="M10 30C10 18.95 18.95 10 30 10" stroke="#2EE6A6" stroke-width="3.5" fill="none" stroke-linecap="round"/><path d="M17 30C17 22.82 22.82 17 30 17" stroke="#fff" stroke-opacity="0.55" stroke-width="3.5" fill="none" stroke-linecap="round"/><rect x="25" y="25" width="6" height="6" rx="1.5" fill="#fff"/></svg>'
+MARK = '<svg aria-hidden="true" width="34" height="34" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#5B3DF5"/><path d="M12 11a5 5 0 0 1 10 0V59H12Z" fill="#fff"/><path d="M17 24H33A15 15 0 0 1 33 54H17" fill="none" stroke="#fff" stroke-width="10" stroke-linejoin="round"/><rect x="28.5" y="35" width="8" height="8" rx="2" fill="#2EE6A6"/></svg>'
 FAV = "data:image/svg+xml," + MARK.replace('aria-hidden="true" width="34" height="34" ', 'xmlns="http://www.w3.org/2000/svg" ').replace('#', '%23').replace('"', "'")
 NAV = [("services.html", "Services"), ("cloud.html", "Cloud"), ("pricing.html", "Pricing"), ("about.html", "About"), ("contact.html", "Contact")]
 
@@ -75,7 +75,7 @@ def stack(items):
     return "".join(f'<article><h3>{html.escape(t)}</h3><p>{html.escape(d)}</p><span class="tools">{html.escape(tools)}</span></article>' for t, d, tools in items)
 
 PLANS = f'''<div class="plans">
-<article class="plan light"><h3>Website Starter Package</h3><p class="price">₹[PRICE]</p><p class="note">Everything a local business needs to get online and start getting enquiries.</p>
+<article class="plan light"><h3>Website Starter Package</h3><p class="price">₹4,999<small> / year</small></p><p class="per-month">That’s about ₹417 a month</p><p class="note">Everything a local business needs to get online and start getting enquiries.</p>
 <ul><li>Up to 5-page mobile-friendly website</li><li>Domain and SSL setup</li><li>WhatsApp chat button and enquiry form</li><li>Google Business profile</li><li>1 year of hosting included</li></ul>
 <a class="btn btn-primary" href="contact.html">Start my website</a></article>
 <article class="plan dark"><h3>Everything else</h3><p class="price">Let’s chat</p><p class="note">WhatsApp automation, CRM, custom apps, cloud, DevOps and managed support. Tell us what you need and we’ll send a fixed quote.</p>
@@ -174,7 +174,8 @@ page("cloud.html", "Cloud & DevOps — Bytevarc", "AWS migration, Kubernetes, CI
 # ---------- Pricing ----------
 FAQ = [("Do I own my website?", "Yes. You own the domain, the content and the code. We can hand everything over at any time."),
 ("How long does a website take?", "A Starter website usually goes live in [X] days once we have your content. Bigger projects get a timeline in the quote."),
-("What happens after the first year?", "Hosting and domain renewal are paid yearly. Cloud Starter hosting is ₹5,000 a year."),
+("What does ₹4,999 a year cover?", "Your website, domain and SSL setup, hosting and small updates for 12 months. That works out to about ₹417 a month."),
+("What happens after the first year?", "Renew the Starter Package for another year, or move to a plan that fits how you’ve grown."),
 ("Can you work with my existing website?", "Yes. We can redesign it, move it or add features."),
 ("Do you work outside Kerala?", "Yes. We work with clients across India, online.")]
 faq = "".join(f'<details class="faq"><summary>{q}</summary><p>{a}</p></details>' for q, a in FAQ)

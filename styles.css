@@ -110,6 +110,7 @@ section.band{padding:clamp(80px,11vw,140px) 0}
 .plan .price{white-space:nowrap;font-family:var(--display);font-size:clamp(36px,4.4vw,58px);font-weight:800;letter-spacing:-0.03em;line-height:1}
 .plan .price small{font-family:var(--body);font-size:17px;font-weight:600;letter-spacing:0;color:var(--ink-3)}
 .plan.dark .price small{color:#AFC0D8}
+.plan .per-month{margin-top:-8px;font-weight:700;color:var(--violet-ink)}
 .plan .note{color:var(--ink-2)}
 .plan.dark .note{color:#AFC0D8}
 .plan ul{margin:0;padding:0;list-style:none;display:grid;gap:10px}
