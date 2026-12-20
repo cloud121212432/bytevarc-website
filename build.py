@@ -3,7 +3,7 @@ V = str(int(time.time()))
 OUT = os.path.dirname(os.path.abspath(__file__))
 WA = ""  # WhatsApp number with country code, digits only, e.g. 919876543210
 WA_LINK = f"https://wa.me/{WA}" if WA else "contact.html"
-EMAIL = "[YOUR EMAIL]"
+EMAIL = "services@bytevarc.in"
 MARK = '<svg aria-hidden="true" width="34" height="34" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#5B3DF5"/><path d="M12 11a5 5 0 0 1 10 0V59H12Z" fill="#fff"/><path d="M17 24H33A15 15 0 0 1 33 54H17" fill="none" stroke="#fff" stroke-width="10" stroke-linejoin="round"/><rect x="28.5" y="35" width="8" height="8" rx="2" fill="#2EE6A6"/></svg>'
 FAV = "data:image/svg+xml," + MARK.replace('aria-hidden="true" width="34" height="34" ', 'xmlns="http://www.w3.org/2000/svg" ').replace('#', '%23').replace('"', "'")
 NAV = [("services.html", "Services"), ("cloud.html", "Cloud"), ("pricing.html", "Pricing"), ("about.html", "About"), ("contact.html", "Contact")]
