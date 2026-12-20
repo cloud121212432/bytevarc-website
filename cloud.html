@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cloud services — Bytevarc</title>
+<meta name="description" content="Cloud hosting, AWS migration, Kubernetes, CI/CD, Terraform, backups, security and managed cloud support from Bytevarc.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'><rect width='40' height='40' rx='11' fill='%230D1B2A'/><path d='M10 30C10 18.95 18.95 10 30 10' stroke='%232EE6A6' stroke-width='3.5' fill='none' stroke-linecap='round'/><path d='M17 30C17 22.82 22.82 17 30 17' stroke='%232EE6A6' stroke-opacity='0.45' stroke-width='3.5' fill='none' stroke-linecap='round'/><rect x='25' y='25' width='6' height='6' rx='1.5' fill='%23FFFFFF'/></svg>">
+<style>html{scroll-behavior:smooth}*{box-sizing:border-box}@media (max-width:640px){h1{font-size:40px!important}h2{font-size:34px!important}section{padding-left:20px!important;padding-right:20px!important}}</style>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F5F7FA}
+a{color:#5B3DF5}a:hover{color:#3B22C4}
+h1,h2,h3{font-family:'Space Grotesk',sans-serif}
+input,select,textarea{font:inherit}
+</style>
+
+</head>
+<body>
+
+
+<div style="font-family: Inter, system-ui, sans-serif; color: #0D1B2A; background: #F5F7FA; width: 100%">
+
+<header style="max-width: 1200px; margin: 0 auto; padding: 24px 32px; display: flex; flex-wrap: wrap; gap: 16px; align-items: center; justify-content: space-between">
+<a href="index.html" style="display: flex; align-items: center; gap: 10px; text-decoration: none; color: #0D1B2A">
+<svg aria-hidden="true" width="40" height="40" viewBox="0 0 40 40"><rect width="40" height="40" rx="11" fill="#0D1B2A"/><path d="M10 30C10 18.95 18.95 10 30 10" stroke="#2EE6A6" stroke-width="3.5" fill="none" stroke-linecap="round"/><path d="M17 30C17 22.82 22.82 17 30 17" stroke="#2EE6A6" stroke-opacity="0.45" stroke-width="3.5" fill="none" stroke-linecap="round"/><rect x="25" y="25" width="6" height="6" rx="1.5" fill="#FFFFFF"/></svg>
+<span style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 24px; letter-spacing: -0.02em">byte<span style="color: #5B3DF5">varc</span></span>
+</a>
+<nav aria-label="Main" style="display: flex; flex-wrap: wrap; gap: 28px; align-items: center; font-size: 15px">
+<a href="services.html" style="color: #2D3748; text-decoration: none; font-weight: 400">Services</a>
+<a href="cloud.html" style="color: #4A2EE0; text-decoration: none; font-weight: 600" aria-current="page">Cloud</a>
+<a href="enterprise.html" style="color: #2D3748; text-decoration: none; font-weight: 400">Enterprise</a>
+<a href="pricing.html" style="color: #2D3748; text-decoration: none; font-weight: 400">Pricing</a>
+<a href="about.html" style="color: #2D3748; text-decoration: none; font-weight: 400">About</a>
+<a href="contact.html" style="background: #0D1B2A; color: #FFFFFF; text-decoration: none; padding: 12px 20px; border-radius: 10px; font-weight: 600">Get a free quote</a>
+</nav>
+</header>
+<section style="background: #0D1B2A; color: #F5F7FA; padding: 96px 32px 88px">
+<div style="max-width: 1200px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 48px; align-items: center">
+<div style="flex: 1 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 20px">
+<p style="margin: 0; font-size: 13px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #2EE6A6">Cloud services</p>
+<h1 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 60px; line-height: 1.05; letter-spacing: -0.02em; font-weight: 700">The cloud, done right — at every size.</h1>
+<p style="margin: 0; font-size: 19px; line-height: 1.6; color: #C9D1DC; max-width: 620px">From hosting a shop's first website to running Kubernetes for enterprise teams. Secure, monitored and cost-efficient, built by engineers who run cloud platforms every day.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 12px"><a href="contact.html" style="background: #2EE6A6; color: #0D1B2A; text-decoration: none; padding: 16px 24px; border-radius: 12px; font-weight: 600">Book a free cloud review</a><a href="#cloud-plans" style="color: #F5F7FA; text-decoration: none; padding: 16px 24px; border-radius: 12px; font-weight: 600; border: 1px solid #2A3F57">See plans</a></div>
+</div>
+<div style="flex: 1 1 340px; min-width: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px">
+<div style="background: #1B2D42; border-radius: 16px; padding: 22px"><p style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 22px; font-weight: 700; color: #2EE6A6">Host</p><p style="margin: 4px 0 0; font-size: 14px; color: #C9D1DC">websites &amp; apps</p></div>
+<div style="background: #1B2D42; border-radius: 16px; padding: 22px"><p style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 22px; font-weight: 700; color: #2EE6A6">Migrate</p><p style="margin: 4px 0 0; font-size: 14px; color: #C9D1DC">to AWS safely</p></div>
+<div style="background: #1B2D42; border-radius: 16px; padding: 22px"><p style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 22px; font-weight: 700; color: #2EE6A6">Automate</p><p style="margin: 4px 0 0; font-size: 14px; color: #C9D1DC">CI/CD &amp; Terraform</p></div>
+<div style="background: #1B2D42; border-radius: 16px; padding: 22px"><p style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 22px; font-weight: 700; color: #2EE6A6">Protect</p><p style="margin: 4px 0 0; font-size: 14px; color: #C9D1DC">backups &amp; security</p></div>
+</div></div></section>
+<section style="padding: 96px 32px"><div style="max-width: 1200px; margin: 0 auto; display: flex; flex-direction: column; gap: 40px">
+<div style="display: flex; flex-direction: column; gap: 12px; max-width: 680px"><h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 48px; letter-spacing: -0.02em">Cloud services</h2><p style="margin: 0; font-size: 18px; line-height: 1.6; color: #4A5568">Pick what you need today. Add more as you grow.</p></div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 20px"><div style="border: 1px solid #E1E6ED; border-radius: 18px; padding: 28px; display: flex; flex-direction: column; gap: 10px; background: #FFFFFF">
+<span style="align-self: flex-start; font-size: 12px; font-weight: 600; color: #3B22C4; background: #E6E1FF; padding: 5px 10px; border-radius: 999px">For local businesses</span>
+<h3 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 21px; color: #0D1B2A">Cloud hosting &amp; managed servers</h3>
+<p style="margin: 0; font-size: 15px; line-height: 1.6; color: #4A5568">Fast, secure hosting for websites and apps, with updates, SSL and uptime monitoring handled for you.</p>
+<p style="margin: 0; font-size: 13px; color: #0F7A5A; font-family: ui-monospace, Menlo, monospace">AWS · Cloudflare</p></div><div style="border: 1px solid #E1E6ED; border-radius: 18px; padding: 28px; display: flex; flex-direction: column; gap: 10px; background: #FFFFFF">
+<span style="align-self: flex-start; font-size: 12px; font-weight: 600; color: #3B22C4; background: #E6E1FF; padding: 5px 10px; border-radius: 999px">For local businesses</span>
+<h3 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 21px; color: #0D1B2A">Domain, DNS, CDN &amp; SSL</h3>
+<p style="margin: 0; font-size: 15px; line-height: 1.6; color: #4A5568">Domain setup, Cloudflare DNS, global CDN and free SSL so your site is fast and secure everywhere.</p>
+<p style="margin: 0; font-size: 13px; color: #0F7A5A; font-family: ui-monospace, Menlo, monospace">Cloudflare</p></div><div style="border: 1px solid #E1E6ED; border-radius: 18px; padding: 28px; display: flex; flex-direction: column; gap: 10px; background: #FFFFFF">
+<span style="align-self: flex-start; font-size: 12px; font-weight: 600; color: #3B22C4; background: #E6E1FF; padding: 5px 10px; border-radius: 999px">For local businesses</span>
+<h3 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 21px; color: #0D1B2A">Business email &amp; workspace</h3>
+<p style="margin: 0; font-size: 15px; line-height: 1.6; color: #4A5568">Professional you@yourbusiness.com email with Google Workspace or Microsoft 365, set up correctly.</p>
+<p style="margin: 0; font-size: 13px; color: #0F7A5A; font-family: ui-monospace, Menlo, monospace">Google Workspace · Microsoft 365</p></div><div style="border: 1px solid #E1E6ED; border-radius: 18px; padding: 28px; display: flex; flex-direction: column; gap: 10px; background: #FFFFFF">
+<span style="align-self: flex-start; font-size: 12px; font-weight: 600; color: #3B22C4; background: #E6E1FF; padding: 5px 10px; border-radius: 999px">For every size</span>
+<h3 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 21px; color: #0D1B2A">Backup &amp; disaster recovery</h3>
+<p style="margin: 0; font-size: 15px; line-height: 1.6; color: #4A5568">Automatic backups and a tested recovery plan, so one bad day never means lost data.</p>
+<p style="margin: 0; font-size: 13px; color: #0F7A5A; font-family: ui-monospace, Menlo, monospace">AWS Backup · S3</p></div><div style="border: 1px solid #E1E6ED; border-radius: 18px; padding: 28px; display: flex; flex-direction: column; gap: 10px; background: #FFFFFF">
+<span style="align-self: flex-start; font-size: 12px; font-weight: 600; color: #3B22C4; background: #E6E1FF; padding: 5px 10px; border-radius: 999px">For growing teams</span>
+<h3 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 21px; color: #0D1B2A">AWS setup &amp; migration</h3>
+<p style="margin: 0; font-size: 15px; line-height: 1.6; color: #4A5568">Move from shared hosting or on-prem servers to AWS with a secure landing zone, networking and IAM.</p>
+<p style="margin: 0; font-size: 13px; color: #0F7A5A; font-family: ui-monospace, Menlo, monospace">AWS · VPC · IAM</p></div><div style="border: 1px solid #E1E6ED; border-radius: 18px; padding: 28px; display: flex; flex-direction: column; gap: 10px; background: #FFFFFF">
+<span style="align-self: flex-start; font-size: 12px; font-weight: 600; color: #3B22C4; background: #E6E1FF; padding: 5px 10px; border-radius: 999px">For growing teams</span>
+<h3 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 21px; color: #0D1B2A">Kubernetes &amp; containers</h3>
+<p style="margin: 0; font-size: 15px; line-height: 1.6; color: #4A5568">Containerise your apps and run them on EKS or on-prem Kubernetes, including air-gapped environments.</p>
+<p style="margin: 0; font-size: 13px; color: #0F7A5A; font-family: ui-monospace, Menlo, monospace">Docker · EKS · kubeadm</p></div><div style="border: 1px solid #E1E6ED; border-radius: 18px; padding: 28px; display: flex; flex-direction: column; gap: 10px; background: #FFFFFF">
+<span style="align-self: flex-start; font-size: 12px; font-weight: 600; color: #3B22C4; background: #E6E1FF; padding: 5px 10px; border-radius: 999px">For growing teams</span>
+<h3 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 21px; color: #0D1B2A">CI/CD &amp; GitOps</h3>
+<p style="margin: 0; font-size: 15px; line-height: 1.6; color: #4A5568">Automatic build, test and deploy on every commit, with Git as the single source of truth.</p>
+<p style="margin: 0; font-size: 13px; color: #0F7A5A; font-family: ui-monospace, Menlo, monospace">GitLab CI · GitHub Actions · ArgoCD</p></div><div style="border: 1px solid #E1E6ED; border-radius: 18px; padding: 28px; display: flex; flex-direction: column; gap: 10px; background: #FFFFFF">
+<span style="align-self: flex-start; font-size: 12px; font-weight: 600; color: #3B22C4; background: #E6E1FF; padding: 5px 10px; border-radius: 999px">For enterprise</span>
+<h3 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 21px; color: #0D1B2A">Infrastructure as Code</h3>
+<p style="margin: 0; font-size: 15px; line-height: 1.6; color: #4A5568">Your whole cloud defined in code: repeatable, reviewable and easy to rebuild.</p>
+<p style="margin: 0; font-size: 13px; color: #0F7A5A; font-family: ui-monospace, Menlo, monospace">Terraform</p></div><div style="border: 1px solid #E1E6ED; border-radius: 18px; padding: 28px; display: flex; flex-direction: column; gap: 10px; background: #FFFFFF">
+<span style="align-self: flex-start; font-size: 12px; font-weight: 600; color: #3B22C4; background: #E6E1FF; padding: 5px 10px; border-radius: 999px">For enterprise</span>
+<h3 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 21px; color: #0D1B2A">Cloud security &amp; hardening</h3>
+<p style="margin: 0; font-size: 15px; line-height: 1.6; color: #4A5568">Least-privilege access, network isolation, secrets management and security reviews.</p>
+<p style="margin: 0; font-size: 13px; color: #0F7A5A; font-family: ui-monospace, Menlo, monospace">IAM · Security groups · Secrets</p></div><div style="border: 1px solid #E1E6ED; border-radius: 18px; padding: 28px; display: flex; flex-direction: column; gap: 10px; background: #FFFFFF">
+<span style="align-self: flex-start; font-size: 12px; font-weight: 600; color: #3B22C4; background: #E6E1FF; padding: 5px 10px; border-radius: 999px">For enterprise</span>
+<h3 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 21px; color: #0D1B2A">Monitoring, logging &amp; alerts</h3>
+<p style="margin: 0; font-size: 15px; line-height: 1.6; color: #4A5568">Dashboards and alerts that catch problems before your customers do.</p>
+<p style="margin: 0; font-size: 13px; color: #0F7A5A; font-family: ui-monospace, Menlo, monospace">Prometheus · Grafana · ELK · Graylog</p></div><div style="border: 1px solid #E1E6ED; border-radius: 18px; padding: 28px; display: flex; flex-direction: column; gap: 10px; background: #FFFFFF">
+<span style="align-self: flex-start; font-size: 12px; font-weight: 600; color: #3B22C4; background: #E6E1FF; padding: 5px 10px; border-radius: 999px">For enterprise</span>
+<h3 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 21px; color: #0D1B2A">Cloud cost optimisation</h3>
+<p style="margin: 0; font-size: 15px; line-height: 1.6; color: #4A5568">Right-sizing, autoscaling and clean-up to bring your monthly cloud bill down.</p>
+<p style="margin: 0; font-size: 13px; color: #0F7A5A; font-family: ui-monospace, Menlo, monospace">AWS cost reviews</p></div><div style="border: 1px solid #E1E6ED; border-radius: 18px; padding: 28px; display: flex; flex-direction: column; gap: 10px; background: #FFFFFF">
+<span style="align-self: flex-start; font-size: 12px; font-weight: 600; color: #3B22C4; background: #E6E1FF; padding: 5px 10px; border-radius: 999px">For enterprise</span>
+<h3 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 21px; color: #0D1B2A">Managed cloud &amp; SRE support</h3>
+<p style="margin: 0; font-size: 15px; line-height: 1.6; color: #4A5568">We run it for you: patching, scaling, incident response and monthly reports.</p>
+<p style="margin: 0; font-size: 13px; color: #0F7A5A; font-family: ui-monospace, Menlo, monospace">SLA-based support</p></div></div></div></section>
+<section id="cloud-plans" style="background: #FFFFFF; padding: 96px 32px"><div style="max-width: 1200px; margin: 0 auto; display: flex; flex-direction: column; gap: 40px">
+<h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 48px; letter-spacing: -0.02em">Managed cloud plans</h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px"><div style="background: #FFFFFF; color: #0D1B2A; border: 1px solid #E1E6ED; border-radius: 20px; padding: 32px; display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 8px"><h3 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 22px">Cloud Starter</h3></div>
+<p style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 32px; font-weight: 700">₹[PRICE]/month</p><p style="margin: 0; color: #4A5568">Managed hosting for a business website</p>
+<ul style="margin: 0; padding-left: 20px; line-height: 2; color: #2D3748"><li>Hosting, SSL &amp; CDN</li><li>Daily backups</li><li>Uptime monitoring</li><li>Monthly updates</li></ul></div><div style="background: #0D1B2A; color: #F5F7FA; border: 1px solid #0D1B2A; border-radius: 20px; padding: 32px; display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 8px"><h3 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 22px">Cloud Growth</h3><span style="font-size: 12px; font-weight: 600; background: #2EE6A6; color: #0D1B2A; padding: 6px 10px; border-radius: 999px">Most popular</span></div>
+<p style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 32px; font-weight: 700">₹[PRICE]/month</p><p style="margin: 0; color: #C9D1DC">For apps and growing teams</p>
+<ul style="margin: 0; padding-left: 20px; line-height: 2; color: #E1E6ED"><li>Everything in Starter</li><li>AWS setup &amp; CI/CD</li><li>Monitoring &amp; alerts</li><li>Business-hours support</li></ul></div><div style="background: #FFFFFF; color: #0D1B2A; border: 1px solid #E1E6ED; border-radius: 20px; padding: 32px; display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 8px"><h3 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 22px">Enterprise</h3></div>
+<p style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 32px; font-weight: 700">Custom quote</p><p style="margin: 0; color: #4A5568">Platform engineering &amp; SRE</p>
+<ul style="margin: 0; padding-left: 20px; line-height: 2; color: #2D3748"><li>Kubernetes &amp; Terraform</li><li>Security hardening</li><li>Cost optimisation</li><li>SLA-based support</li></ul></div></div></div></section>
+<section style="padding: 96px 32px"><div style="max-width: 1200px; margin: 0 auto; background: #5B3DF5; color: #FFFFFF; border-radius: 28px; padding: 56px; display: flex; flex-wrap: wrap; gap: 24px; align-items: center; justify-content: space-between">
+<div style="display: flex; flex-direction: column; gap: 10px; max-width: 640px"><h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 40px; letter-spacing: -0.02em">Free 30-minute cloud review</h2><p style="margin: 0; font-size: 18px; color: #E6E1FF">Tell us what you run today. We'll show you how to make it faster, safer and cheaper.</p></div>
+<a href="contact.html" style="background: #FFFFFF; color: #3B22C4; text-decoration: none; padding: 16px 26px; border-radius: 12px; font-weight: 600">Book a review</a></div></section>
+
+<footer style="background: #0D1B2A; color: #A0AEC0; padding: 40px 32px">
+<div style="max-width: 1200px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 16px; justify-content: space-between; font-size: 14px">
+<span style="color: #F5F7FA; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 18px">byte<span style="color: #2EE6A6">varc</span></span>
+<span style="display: flex; flex-wrap: wrap; gap: 20px"><a href="services.html" style="color: #A0AEC0">Services</a><a href="cloud.html" style="color: #A0AEC0">Cloud</a><a href="enterprise.html" style="color: #A0AEC0">Enterprise</a><a href="about.html" style="color: #A0AEC0">About</a><a href="contact.html" style="color: #A0AEC0">Contact</a><a href="privacy.html" style="color: #A0AEC0">Privacy</a></span><span>© 2026 Bytevarc · Grow in bytes. · Thrissur, Kerala</span>
+</div>
+</footer>
+</div>
+</body>
+</html>
