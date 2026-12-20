@@ -51,7 +51,7 @@ def foot():
     return f'''<footer><div class="wrap">
 <div><a class="brand" href="index.html">{MARK}<span>byte<b>varc</b></span></a><p style="margin-top:14px;max-width:36ch">Websites, WhatsApp automation and cloud engineering for Kerala businesses. Based in Thrissur.</p>
 <div class="contact-mini"><a href="{WA_LINK}">WhatsApp: +91 94967 70894</a><a href="mailto:{EMAIL}">{EMAIL}</a></div>{SOCIALS}</div>
-<div><h3>What we do</h3><ul><li><a href="website-for-business.html">Business websites</a></li><li><a href="ecommerce-website-kerala.html">Online stores</a></li><li><a href="whatsapp-business-automation.html">WhatsApp automation</a></li><li><a href="services.html">All services</a></li><li><a href="cloud.html">Cloud &amp; DevOps</a></li><li><a href="pricing.html">Pricing</a></li></ul></div>
+<div><h3>What we do</h3><ul><li><a href="website-for-business.html">Business websites</a></li><li><a href="ecommerce-website-kerala.html">Online stores</a></li><li><a href="whatsapp-business-automation.html">WhatsApp automation</a></li><li><a href="samples/">Sample websites</a></li><li><a href="services.html">All services</a></li><li><a href="cloud.html">Cloud &amp; DevOps</a></li><li><a href="pricing.html">Pricing</a></li></ul></div>
 <div><h3>Websites for</h3><ul><li><a href="website-kerala.html">Kerala businesses</a></li><li><a href="website-developer-kerala.html">Website developer Kerala</a></li><li><a href="web-design-thrissur.html">Thrissur</a></li><li><a href="web-design-kochi.html">Kochi</a></li><li><a href="clinic-website-kerala.html">Clinics</a></li><li><a href="homestay-website-kerala.html">Homestays</a></li><li><a href="restaurant-website-kerala.html">Restaurants</a></li><li><a href="website-kerala.html#cities">All cities &amp; businesses</a></li></ul></div>
 <div><h3>Company</h3><ul><li><a href="about.html">About</a></li><li><a href="contact.html">Contact</a></li><li><a href="privacy.html">Privacy</a></li></ul></div>
 <div class="legal"><span>© 2026 Bytevarc · Thrissur, Kerala</span><span>Say it BYTE-vark</span></div>
@@ -117,12 +117,12 @@ def site(theme, name, headline, sub, btn):
     return f'''<div class="site {theme}"><div class="site-bar"><span>{name}</span><i></i></div><div class="site-photo"></div><div class="site-copy"><b>{headline}</b><span>{sub}</span><span class="site-btn">{btn}</span></div><div class="site-rows"><div></div><div></div></div></div>'''
 
 SAMPLES = [
- ("t-home", "Valley View", "Wake up above the clouds.", "3 rooms · Kerala meals · 20 min from Kalpetta", "Book on WhatsApp", "Homestays &amp; resorts", "Rooms, photos and booking enquiries from guests in India and the Gulf.", "homestay-website-kerala.html"),
- ("t-dent", "Smile Dental", "Gentle care for the whole family.", "Mon–Sat · 9 am to 7 pm · Near the bus stand", "Book appointment", "Clinics &amp; doctors", "Doctors, timings and appointment requests that land on your phone.", "clinic-website-kerala.html"),
- ("t-bake", "Malabar Bakes", "Fresh from the oven, every morning.", "Cakes · snacks · party orders", "Order on WhatsApp", "Bakeries &amp; restaurants", "Menus, photos and orders, found on Google Maps.", "website-for-business.html"),
- ("t-silk", "Kasavu House", "Onam collection is here.", "Set mundu · sarees · kids' wear", "Ask about a piece", "Textiles &amp; shops", "New arrivals and offers customers can ask about on WhatsApp.", "ecommerce-website-kerala.html"),
+ ("t-home", "Valley View", "Wake up above the clouds.", "3 rooms · Kerala meals · 20 min from Kalpetta", "Book on WhatsApp", "Homestays &amp; resorts", "Rooms, photos and booking enquiries from guests in India and the Gulf.", "samples/homestay"),
+ ("t-dent", "Smile Dental", "Gentle care for the whole family.", "Mon–Sat · 9 am to 7 pm · Near the bus stand", "Book appointment", "Clinics &amp; doctors", "Doctors, timings and appointment requests that land on your phone.", "samples/dental-clinic"),
+ ("t-bake", "Malabar Bakes", "Fresh from the oven, every morning.", "Cakes · snacks · party orders", "Order on WhatsApp", "Bakeries &amp; restaurants", "Menus, photos and orders, found on Google Maps.", "samples/bakery"),
+ ("t-silk", "Kasavu House", "Onam collection is here.", "Set mundu · sarees · kids' wear", "Ask about a piece", "Textiles &amp; shops", "New arrivals and offers customers can ask about on WhatsApp.", "samples/textile-shop"),
 ]
-samples_html = "".join(f'''<a class="sample" href="{href}"><span class="sample-tag">Sample design</span><div class="device">{site(t, n, h, s, b)}</div><h3>{title}</h3><p>{desc}</p><span class="more">See how it works for you</span></a>''' for t, n, h, s, b, title, desc, href in SAMPLES)
+samples_html = "".join(f'''<a class="sample" href="{href}"><span class="sample-tag">Sample design</span><div class="device">{site(t, n, h, s, b)}</div><h3>{title}</h3><p>{desc}</p><span class="more">Open the live sample</span></a>''' for t, n, h, s, b, title, desc, href in SAMPLES)
 
 ICONS = {
  "web": '<rect x="3" y="4" width="18" height="16" rx="3"/><path d="M3 9h18"/>',
@@ -178,7 +178,7 @@ home = f'''<section class="hero"><div class="wrap">
 <section class="band" id="samples" aria-labelledby="sm"><div class="wrap">
 <div class="band-head"><h2 id="sm">What your website could look like.</h2><p>Every site is designed around your business, your customers and your photos. These samples show the style for a few Kerala favourites.</p></div>
 <div class="samples">{samples_html}</div>
-<p class="samples-note">Sample designs made by Bytevarc to show the style. Business names are examples.</p>
+<p class="samples-note">Sample designs made by Bytevarc to show the style. Business names are examples. <a href="samples/" style="color:var(--violet-ink);font-weight:700">See all 6 samples</a></p>
 </div></section>
 
 <section class="band white" aria-labelledby="price"><div class="wrap">
@@ -364,5 +364,5 @@ page("404.html", "Page not found — Bytevarc", "This page doesn't exist.", "", 
 open(os.path.join(OUT, "_redirects"), "w").write("/enterprise /cloud 301\n/enterprise.html /cloud 301\n")
 open(os.path.join(OUT, "robots.txt"), "w").write("User-agent: *\nAllow: /\n\nSitemap: https://bytevarc.in/sitemap.xml\n")
 pages = ["", "services", "website-kerala"] + SEO_SLUGS + [ "cloud", "pricing", "about", "contact", "privacy"]
-open(os.path.join(OUT, "sitemap.xml"), "w").write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(f"<url><loc>{SITE}/{p}</loc><lastmod>2026-12-20</lastmod></url>\n" for p in pages) + "</urlset>\n")
+open(os.path.join(OUT, "sitemap.xml"), "w").write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(f"<url><loc>{SITE}/{p}</loc><lastmod>2026-12-20</lastmod></url>\n" for p in pages) + f"<url><loc>{SITE}/samples/</loc><lastmod>2026-12-20</lastmod></url>\n</urlset>\n")
 print("built")
