@@ -1,0 +1,229 @@
+import html, os
+OUT = os.path.dirname(os.path.abspath(__file__))
+WA = ""  # WhatsApp number with country code, digits only, e.g. 919876543210
+WA_LINK = f"https://wa.me/{WA}" if WA else "contact.html"
+EMAIL = "[YOUR EMAIL]"
+MARK = '<svg aria-hidden="true" width="34" height="34" viewBox="0 0 40 40"><rect width="40" height="40" rx="11" fill="#5B3DF5"/><path d="M10 30C10 18.95 18.95 10 30 10" stroke="#2EE6A6" stroke-width="3.5" fill="none" stroke-linecap="round"/><path d="M17 30C17 22.82 22.82 17 30 17" stroke="#fff" stroke-opacity="0.55" stroke-width="3.5" fill="none" stroke-linecap="round"/><rect x="25" y="25" width="6" height="6" rx="1.5" fill="#fff"/></svg>'
+FAV = "data:image/svg+xml," + MARK.replace('aria-hidden="true" width="34" height="34" ', 'xmlns="http://www.w3.org/2000/svg" ').replace('#', '%23').replace('"', "'")
+NAV = [("services.html", "Services"), ("cloud.html", "Cloud"), ("pricing.html", "Pricing"), ("about.html", "About"), ("contact.html", "Contact")]
+
+def head(title, desc, three=True):
+    return f'''<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{title}</title>
+<meta name="description" content="{desc}">
+<meta name="theme-color" content="#081221">
+<link rel="icon" href="{FAV}">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>'''
+
+def nav(active):
+    items = "".join(f'<li><a href="{h}"{" aria-current=\"page\"" if h == active else ""}>{t}</a></li>' for h, t in NAV)
+    return f'''<a class="skip" href="#main">Skip to content</a>
+<header class="nav"><div class="wrap">
+<a class="brand" href="index.html" aria-label="Bytevarc home">{MARK}<span>byte<b>varc</b></span></a>
+<nav aria-label="Main"><button class="menu-btn" aria-expanded="false" aria-controls="menu">Menu</button><ul id="menu">{items}<li><a class="btn btn-mint" href="{WA_LINK}">Chat on WhatsApp</a></li></ul></nav>
+</div></header>'''
+
+def foot():
+    return f'''<footer><div class="wrap">
+<div><a class="brand" href="index.html">{MARK}<span>byte<b>varc</b></span></a><p style="margin-top:14px;max-width:36ch">Websites, WhatsApp automation and cloud engineering. Based in Thrissur, Kerala. Working across India.</p></div>
+<div><h3>What we do</h3><ul><li><a href="services.html">Local business services</a></li><li><a href="cloud.html">Cloud &amp; DevOps</a></li><li><a href="pricing.html">Pricing</a></li></ul></div>
+<div><h3>Company</h3><ul><li><a href="about.html">About</a></li><li><a href="contact.html">Contact</a></li><li><a href="privacy.html">Privacy</a></li></ul></div>
+<div class="legal"><span>© 2026 Bytevarc</span><span>Say it BYTE-vark</span></div>
+</div></footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" defer></script>
+<script src="app.js" defer></script>
+</body></html>'''
+
+def page(fn, title, desc, active, body):
+    with open(os.path.join(OUT, fn), "w") as f:
+        f.write(head(title, desc) + f'\n<body data-wa="{WA}">\n' + nav(active) + '\n<main id="main">\n' + body + '\n</main>\n' + foot())
+
+def page_hero(h1, p, extra=""):
+    return f'''<section class="page-hero" data-arc><div class="wrap"><h1>{h1}</h1><p>{p}</p>{extra}</div></section>'''
+
+LOCAL = [
+ ("Business websites", "Fast, mobile-first websites that explain what you do and turn visitors into calls and WhatsApp messages.", "Up to 5 pages in the Starter Package"),
+ ("WhatsApp automation", "Instant replies, a product catalogue, order updates and broadcasts on WhatsApp Business, so no customer waits.", "WhatsApp Business · catalogues · broadcasts"),
+ ("Customer management", "Every customer's name, number, orders and follow-ups in one simple dashboard your team will actually use.", "Simple CRM, built around how you work"),
+ ("Payments & bookings", "UPI and payment links, plus online booking with reminders for salons, clinics, tutors and service businesses.", "UPI · Razorpay · booking reminders"),
+ ("Google & local search", "A complete Google Business profile and search basics so nearby customers find you before anyone else.", "Google Business profile · local SEO"),
+ ("Custom apps & automation", "Billing, inventory and internal tools, with forms, sheets, email and WhatsApp connected so routine work runs itself.", "Web apps · integrations"),
+]
+CLOUD = [
+ ("AWS setup & migration", "Move from shared hosting or office servers to AWS with networking and access set up properly from day one.", "AWS · VPC · IAM"),
+ ("Kubernetes platforms", "Production clusters on EKS or on-premises, including air-gapped environments for regulated industries.", "EKS · kubeadm · MicroK8s"),
+ ("CI/CD & GitOps", "Every commit built, tested and shipped automatically, with Git as the single source of truth.", "GitLab CI · GitHub Actions · ArgoCD"),
+ ("Infrastructure as Code", "Your whole cloud written as code: reviewable, repeatable and quick to rebuild.", "Terraform"),
+ ("Monitoring & alerts", "Dashboards, central logs and alerts that flag trouble before your customers notice it.", "Prometheus · Grafana · ELK · Graylog"),
+ ("Cost & security reviews", "Right-sizing, autoscaling, least-privilege access and hardening, with a written plan you can act on.", "AWS cost & security reviews"),
+]
+
+def rows(items):
+    out = []
+    for i, (t, d, tools) in enumerate(items):
+        out.append(f'''<div class="row"><button aria-expanded="false" aria-controls="r{abs(hash(t))%99999}">{html.escape(t)}<span class="plus" aria-hidden="true"></span></button><div class="more" id="r{abs(hash(t))%99999}"><div><p>{html.escape(d)}</p><small>{html.escape(tools)}</small></div></div></div>''')
+    return "".join(out)
+
+def stack(items):
+    return "".join(f'<article><h3>{html.escape(t)}</h3><p>{html.escape(d)}</p><span class="tools">{html.escape(tools)}</span></article>' for t, d, tools in items)
+
+PLANS = f'''<div class="plans">
+<article class="plan light"><h3>Website Starter Package</h3><p class="price">₹[PRICE]</p><p class="note">Everything a local business needs to get online and start getting enquiries.</p>
+<ul><li>Up to 5-page mobile-friendly website</li><li>Domain and SSL setup</li><li>WhatsApp chat button and enquiry form</li><li>Google Business profile</li><li>1 year of hosting included</li></ul>
+<a class="btn btn-primary" href="contact.html">Start my website</a></article>
+<article class="plan dark"><h3>Everything else</h3><p class="price">Let’s chat</p><p class="note">WhatsApp automation, CRM, custom apps, cloud, DevOps and managed support. Tell us what you need and we’ll send a fixed quote.</p>
+<ul><li>Free 30-minute call</li><li>Fixed-price quote within a day</li><li>Project or monthly plans</li><li>Cloud Starter hosting from ₹417/month, billed ₹5,000/year</li></ul>
+<a class="btn btn-mint" href="{WA_LINK}">Chat on WhatsApp</a></article>
+</div>'''
+
+PROCESS = '''<ol class="process">
+<li><h3>Talk</h3><p>A free call about your business and what's slowing you down.</p></li>
+<li><h3>Plan &amp; quote</h3><p>A clear scope, fixed price and timeline. No surprises later.</p></li>
+<li><h3>Build &amp; launch</h3><p>We build, test it with you, and go live.</p></li>
+<li><h3>Look after it</h3><p>Hosting, updates and fixes, handled every month.</p></li></ol>'''
+
+CLOSING = f'''<section class="closing" data-arc><div class="wrap"><h2>Let’s build what’s next.</h2><p>Tell us about your business. We reply within one working day.</p><div style="display:flex;flex-wrap:wrap;gap:12px"><a class="btn btn-mint" href="{WA_LINK}">Chat on WhatsApp</a><a class="btn btn-ghost" href="contact.html">Send an enquiry</a></div></div></section>'''
+
+# ---------- Home ----------
+home = f'''<section class="story" aria-label="What Bytevarc builds">
+<div class="stage" aria-hidden="true"></div>
+<div class="steps">
+<div class="step hero"><div class="wrap"><div class="step-body">
+<h1>We build the digital side of your business.</h1>
+<p class="lede">Websites, WhatsApp automation and customer systems for local businesses, and cloud engineering for teams that need to scale.</p>
+<div class="actions"><a class="btn btn-mint" href="{WA_LINK}">Chat on WhatsApp</a><a class="btn btn-ghost" href="#what">See what we build</a></div>
+<p class="scroll-hint"><span></span>Scroll to see it come together</p>
+</div></div></div>
+<div class="step" id="what"><div class="wrap"><div class="step-body">
+<p class="step-index">Get online <i></i></p>
+<h2>A website that brings enquiries.</h2>
+<p>Fast, mobile-first and built to turn visitors into calls and WhatsApp messages, not just look nice.</p>
+<ul><li>Business websites</li><li>Online stores</li><li>Google profile</li></ul>
+</div></div></div>
+<div class="step"><div class="wrap"><div class="step-body">
+<p class="step-index">Talk to customers <i></i></p>
+<h2>WhatsApp that replies while you work.</h2>
+<p>Instant replies, your catalogue, order updates and broadcasts, all on the app your customers already use.</p>
+<ul><li>Auto-replies</li><li>Catalogue</li><li>Broadcasts</li></ul>
+</div></div></div>
+<div class="step"><div class="wrap"><div class="step-body">
+<p class="step-index">Keep every customer <i></i></p>
+<h2>Every customer, in one place.</h2>
+<p>Names, numbers, orders and follow-ups in one dashboard, so nobody slips through the cracks.</p>
+<ul><li>Simple CRM</li><li>Payments</li><li>Bookings</li></ul>
+</div></div></div>
+<div class="step"><div class="wrap"><div class="step-body">
+<p class="step-index">Grow without limits <i></i></p>
+<h2>Cloud that scales when you do.</h2>
+<p>When you outgrow shared hosting, we move you to AWS and Kubernetes, built the way banks run theirs.</p>
+<ul><li>AWS</li><li>Kubernetes</li><li>CI/CD</li><li>Terraform</li></ul>
+</div></div></div>
+</div></section>
+
+<section class="band" aria-labelledby="svc"><div class="wrap">
+<div class="band-head"><h2 id="svc">Two ways we help.</h2><p>Simple digital setup for shops, clinics and restaurants. Serious cloud engineering for teams running at scale. Tap any service for details.</p></div>
+<div class="tracks">
+<div class="track"><h3>For local businesses</h3><p class="for">Get online, get organised</p>{rows(LOCAL)}</div>
+<div class="track"><h3>For growing teams &amp; enterprise</h3><p class="for">Cloud, Kubernetes and DevOps</p>{rows(CLOUD)}</div>
+</div></div></section>
+
+<section class="band" style="background:var(--paper)" aria-labelledby="price"><div class="wrap">
+<div class="band-head"><h2 id="price">Simple pricing.</h2><p>One clear package to get you online. Everything else, we quote for your business.</p></div>
+{PLANS}</div></section>
+
+<section class="band" aria-labelledby="how"><div class="wrap">
+<div class="band-head"><h2 id="how">How it works.</h2><p>Four steps from first call to a system that keeps running.</p></div>
+{PROCESS}</div></section>
+{CLOSING}'''
+page("index.html", "Bytevarc — Websites, WhatsApp automation & cloud | Thrissur, Kerala", "Bytevarc builds websites, WhatsApp automation and customer systems for local businesses, and cloud, Kubernetes and DevOps for growing teams.", "", home)
+
+# ---------- Services ----------
+svc = page_hero("Get online. Get organised.", "Everything a local business needs to be found, reply fast and keep every customer, set up and looked after by one team.") + f'''
+<section class="band"><div class="wrap">
+<div class="band-head"><h2>Services for local businesses</h2><p>Pick one or let us set up the whole thing. Tap a service to see what's included.</p></div>
+<div class="tracks"><div class="track"><h3>Be found &amp; get paid</h3>{rows(LOCAL[:3])}</div><div class="track"><h3>Run smoother</h3>{rows(LOCAL[3:])}</div></div>
+</div></section>
+<section class="band" style="background:var(--paper)"><div class="wrap"><div class="band-head"><h2>How it works.</h2><p>Four steps from first call to launch.</p></div>{PROCESS}</div></section>
+{CLOSING}'''
+page("services.html", "Services for local businesses — Bytevarc", "Websites, WhatsApp automation, CRM, payments, bookings and local search for shops, clinics and growing businesses.", "services.html", svc)
+
+# ---------- Cloud ----------
+cloud = page_hero("Cloud, built the way banks run theirs.", "AWS, Kubernetes, CI/CD and monitoring from engineers who run production platforms for regulated industries, sized for your business.", f'<div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:8px"><a class="btn btn-mint" href="contact.html">Book a free cloud review</a></div>') + f'''
+<section class="band dark"><div class="wrap">
+<div class="band-head"><h2>Cloud &amp; DevOps services</h2><p>From a first move off shared hosting to running Kubernetes in production.</p></div>
+<div class="stack">{stack(CLOUD)}</div>
+<div class="cloud-cta"><p>Cloud Starter hosting for business websites: ₹417/month, billed ₹5,000/year. Larger setups are quoted after a free review.</p><a class="btn btn-mint" href="contact.html">Book a free review</a></div>
+</div></section>
+<section class="band"><div class="wrap">
+<div class="band-head"><h2>Who it's for</h2><p>Teams that need reliability without hiring a full platform team.</p></div>
+<div class="values">
+<div><h3>Growing businesses</h3><p>Your app or store has outgrown shared hosting and you need it fast, backed up and secure.</p></div>
+<div><h3>Startups &amp; product teams</h3><p>You want automatic deployments, proper environments and monitoring before your first big launch.</p></div>
+<div><h3>Enterprise &amp; regulated teams</h3><p>You need Kubernetes, Terraform and GitOps run with banking-grade discipline, including on-premises and air-gapped setups.</p></div>
+</div></div></section>
+{CLOSING}'''
+page("cloud.html", "Cloud & DevOps — Bytevarc", "AWS migration, Kubernetes, CI/CD, Terraform, monitoring, and cost and security reviews from Bytevarc.", "cloud.html", cloud)
+
+# ---------- Pricing ----------
+FAQ = [("Do I own my website?", "Yes. You own the domain, the content and the code. We can hand everything over at any time."),
+("How long does a website take?", "A Starter website usually goes live in [X] days once we have your content. Bigger projects get a timeline in the quote."),
+("What happens after the first year?", "Hosting and domain renewal are paid yearly. Cloud Starter hosting is ₹5,000 a year."),
+("Can you work with my existing website?", "Yes. We can redesign it, move it or add features."),
+("Do you work outside Kerala?", "Yes. We work with clients across India, online.")]
+faq = "".join(f'<details class="faq"><summary>{q}</summary><p>{a}</p></details>' for q, a in FAQ)
+pr = page_hero("Simple pricing.", "One clear package to get you online. Everything else, we quote for your business after a free call.") + f'''
+<section class="band"><div class="wrap">{PLANS}</div></section>
+<section class="band" style="background:var(--paper);padding-top:0;padding-top:clamp(60px,8vw,100px)"><div class="wrap split"><h2 style="font-size:clamp(36px,4.4vw,56px)">Questions</h2><div>{faq}</div></div></section>
+{CLOSING}'''
+page("pricing.html", "Pricing — Bytevarc", "The Website Starter Package for local businesses, and fixed quotes for WhatsApp, CRM, cloud and DevOps work.", "pricing.html", pr)
+
+# ---------- About ----------
+ab = page_hero("Small steps. Compounding growth.", "Bytevarc is byte plus arc. Every business grows one digital step at a time: a first website, a smarter WhatsApp, a clean customer list, and one day, cloud that scales.") + '''
+<section class="band"><div class="wrap split">
+<div class="prose"><h2 style="margin-top:0">Why we started</h2>
+<p>Bytevarc was started in Thrissur, Kerala by an engineer who runs cloud and Kubernetes platforms for banking and enterprise clients.</p>
+<p>The same engineering that keeps large systems reliable can make a local shop's website faster, its WhatsApp smarter and its customer records safer. So we built one company for both: simple digital setup for local businesses, and serious cloud engineering for teams that need to scale.</p></div>
+<div class="values">
+<div><h3>Plain talk</h3><p>Clear scope, fixed prices, no jargon.</p></div>
+<div><h3>You own it</h3><p>Your domain, your data, your code. Always.</p></div>
+<div><h3>Built to last</h3><p>Enterprise-grade engineering at every size.</p></div>
+</div></div></section>''' + CLOSING
+page("about.html", "About — Bytevarc", "Bytevarc is a Thrissur, Kerala based digital and cloud engineering company.", "about.html", ab)
+
+# ---------- Contact ----------
+ct = page_hero("Tell us about your business.", "We reply within one working day with next steps or a fixed quote.") + f'''
+<section class="band"><div class="wrap split">
+<div class="contact-lines"><h2 style="font-size:clamp(32px,4vw,48px);margin-bottom:8px">Talk to us</h2>
+<p>WhatsApp: <a href="{WA_LINK}">[YOUR NUMBER]</a></p><p>Email: <a href="mailto:{EMAIL}">{EMAIL}</a></p><p>Thrissur, Kerala. Working with clients across India.</p></div>
+<form class="enquiry" novalidate>
+<div class="two"><label class="field">Your name<input name="name" autocomplete="name" required></label><label class="field">Phone or WhatsApp<input name="phone" type="tel" autocomplete="tel" required></label></div>
+<label class="field">Business name<input name="business" autocomplete="organization"></label>
+<label class="field">What do you need?<select name="need"><option>Website</option><option>WhatsApp automation</option><option>Customer management (CRM)</option><option>Payments or bookings</option><option>Cloud hosting</option><option>Cloud &amp; DevOps</option><option>Not sure yet</option></select></label>
+<label class="field">Message<textarea name="message" rows="4"></textarea></label>
+<button class="btn btn-primary" type="submit">Send on WhatsApp</button>
+<p class="form-note" role="status">This opens WhatsApp with your message ready to send.</p>
+</form></div></section>'''
+page("contact.html", "Contact — Bytevarc", "Get a free quote for your website, WhatsApp automation, CRM or cloud project.", "contact.html", ct)
+
+# ---------- Privacy ----------
+pv = page_hero("Privacy policy", "Last updated: [DATE]") + f'''
+<section class="band"><div class="wrap"><div class="prose">
+<h2>What we collect</h2><p>When you contact us, we receive the details you share: your name, phone or WhatsApp number, business name and message.</p>
+<h2>How we use it</h2><p>Only to reply to you and, if you become a client, to deliver our services. We never sell or rent your information.</p>
+<h2>Storage and security</h2><p>Your information is kept with trusted providers and protected with reasonable security measures.</p>
+<h2>Your choices</h2><p>Email {EMAIL} to see, correct or delete your information at any time.</p>
+<h2>Contact</h2><p>Bytevarc, Thrissur, Kerala, India. {EMAIL}</p>
+</div></div></section>'''
+page("privacy.html", "Privacy policy — Bytevarc", "How Bytevarc collects and uses information.", "", pv)
+
+# ---------- 404 & redirects ----------
+page("404.html", "Page not found — Bytevarc", "This page doesn't exist.", "", page_hero("This page doesn't exist.", 'Head back to the <a href="index.html" style="color:#2EE6A6">home page</a>.'))
+open(os.path.join(OUT, "_redirects"), "w").write("/enterprise /cloud 301\n/enterprise.html /cloud 301\n")
+print("built")
