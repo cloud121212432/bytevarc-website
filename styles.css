@@ -177,6 +177,12 @@ footer a:hover{color:#fff}
 footer .legal{grid-column:1/-1;border-top:1px solid var(--night-line);padding-top:24px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
 
 /* Responsive */
+.ml{font-family:"Noto Sans Malayalam",var(--body);font-weight:500;line-height:1.6}
+.page-hero .ml{color:var(--mint);font-size:clamp(17px,1.7vw,21px);max-width:none}
+.closing .ml{color:var(--mint)}
+.districts{list-style:none;display:flex;flex-wrap:wrap;gap:10px;padding:0;margin:0}
+.districts li{padding:10px 16px;border:1px solid var(--line);border-radius:999px;font-weight:600;background:#fff}
+.districts li.home{background:var(--violet);border-color:var(--violet);color:#fff}
 @media (max-width:900px){
   .nav ul{display:none;position:absolute;top:76px;left:0;right:0;flex-direction:column;align-items:stretch;background:var(--night);padding:12px var(--gutter) 24px;box-shadow:0 1px 0 var(--night-line)}
   .nav ul.open{display:flex}

@@ -10,7 +10,7 @@ NAV = [("services.html", "Services"), ("cloud.html", "Cloud"), ("pricing.html", 
 
 SITE = "https://bytevarc.in"
 SCHEMA = '{"@context":"https://schema.org","@type":"ProfessionalService","name":"Bytevarc","url":"https://bytevarc.in","logo":"https://bytevarc.in/apple-touch-icon.png","image":"https://bytevarc.in/og.png","email":"services@bytevarc.in","telephone":"+91-9496770894","description":"Websites, WhatsApp automation, customer management and cloud engineering for local businesses and enterprises.","address":{"@type":"PostalAddress","addressLocality":"Thrissur","addressRegion":"Kerala","addressCountry":"IN"},"areaServed":"IN"}'
-def head(title, desc, three=True, path=""):
+def head(title, desc, three=True, path="", extra=""):
     url = SITE + "/" + path
     return f'''<!doctype html>
 <html lang="en">
@@ -34,7 +34,7 @@ def head(title, desc, three=True, path=""):
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css?v={V}">
-</head>'''
+{extra}</head>'''
 
 def nav(active):
     items = "".join(f'<li><a href="{h}"{" aria-current=\"page\"" if h == active else ""}>{t}</a></li>' for h, t in NAV)
@@ -47,7 +47,7 @@ def nav(active):
 def foot():
     return f'''<footer><div class="wrap">
 <div><a class="brand" href="index.html">{MARK}<span>byte<b>varc</b></span></a><p style="margin-top:14px;max-width:36ch">Websites, WhatsApp automation and cloud engineering. Based in Thrissur, Kerala. Working across India.</p></div>
-<div><h3>What we do</h3><ul><li><a href="services.html">Local business services</a></li><li><a href="cloud.html">Cloud &amp; DevOps</a></li><li><a href="pricing.html">Pricing</a></li></ul></div>
+<div><h3>What we do</h3><ul><li><a href="services.html">Local business services</a></li><li><a href="website-kerala.html">Websites in Kerala</a></li><li><a href="cloud.html">Cloud &amp; DevOps</a></li><li><a href="pricing.html">Pricing</a></li></ul></div>
 <div><h3>Company</h3><ul><li><a href="about.html">About</a></li><li><a href="contact.html">Contact</a></li><li><a href="privacy.html">Privacy</a></li></ul></div>
 <div class="legal"><span>© 2026 Bytevarc</span><span>Say it BYTE-vark</span></div>
 </div></footer>
@@ -55,10 +55,10 @@ def foot():
 <script src="app.js?v={V}" defer></script>
 </body></html>'''
 
-def page(fn, title, desc, active, body):
+def page(fn, title, desc, active, body, extra=""):
     with open(os.path.join(OUT, fn), "w") as f:
         path = "" if fn == "index.html" else fn[:-5]
-        f.write(head(title, desc, path=path) + f'\n<body data-wa="{WA}">\n' + nav(active) + '\n<main id="main">\n' + body + '\n</main>\n' + foot())
+        f.write(head(title, desc, path=path, extra=extra) + f'\n<body data-wa="{WA}">\n' + nav(active) + '\n<main id="main">\n' + body + '\n</main>\n' + foot())
 
 def page_hero(h1, p, extra=""):
     return f'''<section class="page-hero" data-arc><div class="wrap"><h1>{h1}</h1><p>{p}</p>{extra}</div></section>'''
@@ -200,6 +200,58 @@ pr = page_hero("Simple pricing.", "One clear package to get you online. Everythi
 {CLOSING}'''
 page("pricing.html", "Pricing — Bytevarc", "The Website Starter Package for local businesses, and fixed quotes for WhatsApp, CRM, cloud and DevOps work.", "pricing.html", pr)
 
+
+# ---------- Kerala landing ----------
+from urllib.parse import quote
+KWA = f"{WA_LINK}?text=" + quote("Hi Bytevarc, I need a website for my business in Kerala.")
+ML_FONT = '<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Malayalam:wght@500;700&display=swap" rel="stylesheet">'
+KTYPES = [
+ ("Homestays & resorts", "Rooms, photos and location on one page, with booking enquiries straight to WhatsApp from guests in India and abroad.", "Room gallery · map · WhatsApp booking"),
+ ("Clinics & Ayurveda centres", "Doctors, treatments and timings people can trust, with appointment requests that land on your phone.", "Treatments · timings · appointment form"),
+ ("Restaurants & bakeries", "Your menu, photos and order link, so hungry people nearby pick you on Google Maps.", "Menu · Google Maps · order on WhatsApp"),
+ ("Textiles, jewellery & shops", "Show new collections and offers, and let customers ask about a piece without walking in.", "Collections · offers · product enquiries"),
+ ("Tuition & training centres", "Courses, batches and results in one place, with admission enquiries from parents on WhatsApp.", "Courses · batches · admission form"),
+ ("Builders & real estate", "Projects, floor plans and site photos that buyers, including NRIs, can browse before they call.", "Projects · floor plans · site visit requests"),
+]
+KWHY = [
+ ("WhatsApp first", "Kerala customers would rather message than fill a form. Every page has a WhatsApp button that opens a chat with you."),
+ ("Malayalam and English", "Your site can be in English, Malayalam or both, so it speaks to every customer you have."),
+ ("On Google Maps", "We set up your Google Business profile so people searching nearby see your shop, hours and reviews."),
+ ("Reach the Gulf too", "Families abroad book homestays, buy gifts and plan homes from Dubai and Doha. Your site works for them at 2 a.m. their time."),
+]
+DISTRICTS = ["Thiruvananthapuram","Kollam","Pathanamthitta","Alappuzha","Kottayam","Idukki","Ernakulam","Thrissur","Palakkad","Malappuram","Kozhikode","Wayanad","Kannur","Kasaragod"]
+KFAQ = [
+ ("Can my website be in Malayalam?", "Yes. We can build it in Malayalam, English, or both with a language switch."),
+ ("Do I need to meet you in person?", "No. Most clients work with us over WhatsApp and phone. If you’re near Thrissur, we’re happy to meet."),
+ ("What do I need to give you?", "Your business name, logo if you have one, photos, and a few lines about what you offer. We help write the rest."),
+ ("How do I pay?", "UPI or bank transfer. The Website Starter Package is ₹4,999 for the first year, hosting included."),
+ ("Can I update the site later?", "Yes. Send us changes on WhatsApp, or we can show you how to edit text and photos yourself."),
+]
+kfaq = "".join(f'<details class="faq"><summary>{html.escape(q)}</summary><p>{html.escape(a)}</p></details>' for q, a in KFAQ)
+kwhy = "".join(f'<div><h3>{html.escape(t)}</h3><p>{html.escape(d)}</p></div>' for t, d in KWHY)
+kd = "".join(('<li class="home">' if d == "Thrissur" else "<li>") + d + "</li>" for d in DISTRICTS)
+kl = page_hero("Websites for Kerala businesses.", "From a homestay in Wayanad to a textile shop in Thrissur, we build websites that bring calls and WhatsApp messages. ₹4,999 for the first year, hosting included.",
+ f'<p class="ml" lang="ml">നിങ്ങളുടെ ബിസിനസ്സിന് ഒരു വെബ്സൈറ്റ്. മലയാളത്തിലും ഇംഗ്ലീഷിലും.</p><div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:8px"><a class="btn btn-mint" href="{KWA}">Chat on WhatsApp</a><a class="btn btn-ghost" href="#pricing">See the package</a></div>') + f"""
+<section class="band"><div class="wrap split">
+<h2 style="font-size:clamp(36px,4.4vw,56px)">Built for how Kerala does business.</h2>
+<div class="values">{kwhy}</div>
+</div></section>
+<section class="band dark"><div class="wrap">
+<div class="band-head"><h2>Made for your kind of business.</h2><p>Every site is set up around what your customers come looking for.</p></div>
+<div class="stack">{stack(KTYPES)}</div>
+</div></section>
+<section class="band" id="pricing"><div class="wrap">
+<div class="band-head"><h2>One clear price.</h2><p>Everything you need to get online this year. Need WhatsApp automation or bookings too? We’ll quote after a quick chat.</p></div>
+{PLANS}</div></section>
+<section class="band" style="background:var(--paper)"><div class="wrap split">
+<div><h2 style="font-size:clamp(36px,4.4vw,56px)">All 14 districts.</h2><p style="color:var(--ink-2);margin-top:14px;max-width:38ch">Based in Thrissur. Working with businesses across Kerala over WhatsApp and phone.</p></div>
+<ul class="districts">{kd}</ul>
+</div></section>
+<section class="band"><div class="wrap split"><h2 style="font-size:clamp(36px,4.4vw,56px)">Questions</h2><div>{kfaq}</div></div></section>
+<section class="closing" data-arc><div class="wrap"><h2>Let’s get your business online.</h2><p lang="ml" class="ml">ഒരു WhatsApp മെസ്സേജ് മതി. ഞങ്ങൾ ഒരു ദിവസത്തിനകം മറുപടി തരാം.</p><p>Send one message. We reply within one working day.</p><div style="display:flex;flex-wrap:wrap;gap:12px"><a class="btn btn-mint" href="{KWA}">Chat on WhatsApp</a><a class="btn btn-ghost" href="contact.html">Send an enquiry</a></div></div></section>"""
+page("website-kerala.html", "Website design in Kerala from ₹4,999 — Bytevarc, Thrissur", "Websites for Kerala businesses: homestays, clinics, restaurants, shops and more. Malayalam or English, WhatsApp button, Google Maps. ₹4,999 for the first year.", "", kl, extra=ML_FONT)
+
+
 # ---------- About ----------
 ab = page_hero("Small steps. Compounding growth.", "Bytevarc is byte plus arc. Every business grows one digital step at a time: a first website, a smarter WhatsApp, a clean customer list, and one day, cloud that scales.") + '''
 <section class="band"><div class="wrap split">
@@ -243,6 +295,6 @@ page("privacy.html", "Privacy policy — Bytevarc", "How Bytevarc collects and u
 page("404.html", "Page not found — Bytevarc", "This page doesn't exist.", "", page_hero("This page doesn't exist.", 'Head back to the <a href="index.html" style="color:#2EE6A6">home page</a>.'))
 open(os.path.join(OUT, "_redirects"), "w").write("/enterprise /cloud 301\n/enterprise.html /cloud 301\n")
 open(os.path.join(OUT, "robots.txt"), "w").write("User-agent: *\nAllow: /\n\nSitemap: https://bytevarc.in/sitemap.xml\n")
-pages = ["", "services", "cloud", "pricing", "about", "contact", "privacy"]
+pages = ["", "services", "website-kerala", "cloud", "pricing", "about", "contact", "privacy"]
 open(os.path.join(OUT, "sitemap.xml"), "w").write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(f"<url><loc>{SITE}/{p}</loc><lastmod>2026-12-20</lastmod></url>\n" for p in pages) + "</urlset>\n")
 print("built")
