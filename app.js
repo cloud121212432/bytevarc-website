@@ -175,13 +175,13 @@
       shown += (progress - shown) * (reduce ? 1 : 0.08);
       var max = forms.length - 1, p = Math.min(max, Math.max(0, shown)), i0 = Math.floor(p), i1 = Math.min(max, i0 + 1), f = ease(p - i0);
       var A = forms[i0], B = forms[i1];
-      var wide = cam.aspect > 1.1, ox = wide ? (opts.offsetX || 0) : 0, oy = wide ? 0 : (opts.offsetYMobile || 0), sc = wide ? (opts.scale || 1) : 0.7;
+      var wide = cam.aspect > 1.1, ox = wide ? (opts.offsetX || 0) : (opts.offsetXMobile || 0), oy = wide ? 0 : (opts.offsetYMobile || 0), sc = wide ? (opts.scale || 1) : (opts.scaleMobile || 0.5), cs = wide ? 1 : 0.8;
       for (var i = 0; i < N; i++) {
         var s = seeds[i], wob = reduce ? 0 : Math.sin(t * s[1] + s[0]) * 0.06;
         dummy.position.set((A[i][0] + (B[i][0] - A[i][0]) * f) * sc + ox, (A[i][1] + (B[i][1] - A[i][1]) * f) * sc + oy + wob, (A[i][2] + (B[i][2] - A[i][2]) * f) * sc);
         var spin = reduce ? 0 : t * 0.6 * s[1];
         dummy.rotation.set(s[0] + spin, s[0] * 0.7 + spin, 0);
-        var mid = Math.sin(Math.PI * f); dummy.scale.setScalar(1 + mid * 0.35);
+        var mid = Math.sin(Math.PI * f); dummy.scale.setScalar(cs * (1 + mid * 0.35));
         dummy.updateMatrix(); mesh.setMatrixAt(i, dummy.matrix);
       }
       mesh.instanceMatrix.needsUpdate = true;
@@ -203,7 +203,7 @@
   // Home: scroll story
   var story = document.querySelector('.story'), stage = story && story.querySelector('.stage');
   if (stage) {
-    var sc = Scene(stage, { forms: [F_scatter, F_browser, F_chat, F_database, F_arc], rot: [0.3, -0.28, 0.25, 0.7, -0.35], offsetX: 4.0, scale: 0.84, offsetYMobile: 2.4 });
+    var sc = Scene(stage, { forms: [F_scatter, F_browser, F_chat, F_database, F_arc], rot: [0.3, -0.28, 0.25, 0.7, -0.35], offsetX: 4.0, scale: 0.84, offsetYMobile: 2.45, scaleMobile: 0.46, offsetXMobile: 0.05 });
     if (sc) {
       var upd = function () {
         var r = story.getBoundingClientRect(), total = r.height - innerHeight;
@@ -214,7 +214,7 @@
   }
   // Inner pages & closing band: bytes gather into the arc when seen
   document.querySelectorAll('[data-arc]').forEach(function (host) {
-    var s = Scene(host, { forms: [F_scatter, F_arc], rot: [0.2, -0.3], offsetX: 5.4, scale: 0.72, offsetYMobile: 1.6 });
+    var s = Scene(host, { forms: [F_scatter, F_arc], rot: [0.2, -0.3], offsetX: 5.4, scale: 0.72, offsetYMobile: 2.6, scaleMobile: 0.4, offsetXMobile: 0.3 });
     if (!s) return;
     if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { if (es[0].isIntersecting) s.set(1); }, { threshold: 0.3 }).observe(host);
     else s.set(1);

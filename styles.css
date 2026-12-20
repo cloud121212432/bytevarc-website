@@ -184,8 +184,20 @@ footer .legal{grid-column:1/-1;border-top:1px solid var(--night-line);padding-to
   .band-head,.tracks,.plans,.split{grid-template-columns:1fr}
   .stack{grid-template-columns:1fr}
   .process{grid-template-columns:1fr 1fr;row-gap:40px}
-  .stage::after{background:linear-gradient(180deg,rgba(8,18,33,.2) 0%,rgba(8,18,33,.85) 55%,rgba(8,18,33,.95) 100%)}
-  .step{align-items:flex-end;padding-bottom:12vh}
+  .stage::after{background:linear-gradient(180deg,rgba(8,18,33,0) 0%,rgba(8,18,33,0) 44%,rgba(8,18,33,.92) 54%,#081221 64%)}
+  .step{align-items:flex-end;padding-bottom:7vh;padding-bottom:7svh}
+  .step-body{gap:14px}
+  .hero h1{font-size:clamp(34px,10vw,46px)}
+  .hero .lede{font-size:16px}
+  .step h2{font-size:clamp(30px,8.6vw,40px)}
+  .step p{font-size:16px}
+  .step li{font-size:13px;padding:6px 10px}
+  .scroll-hint{display:none}
+  .page-hero .wrap{padding-top:max(46vw,240px);padding-bottom:64px}
+  .page-hero::after,.closing::after{background:linear-gradient(180deg,rgba(8,18,33,0) 0%,rgba(8,18,33,.1) 22%,rgba(8,18,33,.92) 40%,#081221 60%)}
+  .closing .wrap{padding-top:max(52vw,260px)}
+  footer .wrap>div:first-child{grid-column:1/-1}
+  .band-head{margin-bottom:36px;gap:16px}
   footer .wrap{grid-template-columns:1fr 1fr}
 }
 @media (max-width:560px){
