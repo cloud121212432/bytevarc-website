@@ -9,7 +9,7 @@ FAV = "data:image/svg+xml," + MARK.replace('aria-hidden="true" width="34" height
 NAV = [("services.html", "Services"), ("cloud.html", "Cloud"), ("pricing.html", "Pricing"), ("about.html", "About"), ("contact.html", "Contact")]
 
 SITE = "https://bytevarc.in"
-SCHEMA = '{"@context":"https://schema.org","@type":"ProfessionalService","name":"Bytevarc","url":"https://bytevarc.in","logo":"https://bytevarc.in/apple-touch-icon.png","image":"https://bytevarc.in/og.png","email":"services@bytevarc.in","telephone":"+91-9496770894","description":"Websites, WhatsApp automation, customer management and cloud engineering for local businesses and enterprises.","address":{"@type":"PostalAddress","addressLocality":"Thrissur","addressRegion":"Kerala","addressCountry":"IN"},"areaServed":"IN"}'
+SCHEMA = '{"@context":"https://schema.org","@type":"ProfessionalService","name":"Bytevarc","url":"https://bytevarc.in","logo":"https://bytevarc.in/apple-touch-icon.png","image":"https://bytevarc.in/og.png","email":"services@bytevarc.in","telephone":"+91-9496770894","description":"Websites, WhatsApp automation, customer management and cloud engineering for local businesses and enterprises.","address":{"@type":"PostalAddress","addressLocality":"Thrissur","addressRegion":"Kerala","addressCountry":"IN"},"areaServed":"IN","sameAs":["https://www.instagram.com/bytevarc","https://www.linkedin.com/company/bytevarc"]}'
 def head(title, desc, three=True, path="", extra=""):
     url = SITE + "/" + path
     return f'''<!doctype html>
@@ -19,7 +19,7 @@ def head(title, desc, three=True, path="", extra=""):
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{title}</title>
 <meta name="description" content="{desc}">
-<meta name="theme-color" content="#081221">
+<meta name="theme-color" content="#F5F6FB">
 <link rel="icon" href="{FAV}">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="canonical" href="{url}">
@@ -32,7 +32,7 @@ def head(title, desc, three=True, path="", extra=""):
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{SCHEMA}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Manrope:wght@500;600;700;800&family=Syne:wght@700&family=Noto+Sans+Malayalam:wght@500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css?v={V}">
 {extra}</head>'''
 
@@ -41,18 +41,22 @@ def nav(active):
     return f'''<a class="skip" href="#main">Skip to content</a>
 <header class="nav"><div class="wrap">
 <a class="brand" href="index.html" aria-label="Bytevarc home">{MARK}<span>byte<b>varc</b></span></a>
-<nav aria-label="Main"><button class="menu-btn" aria-expanded="false" aria-controls="menu">Menu</button><ul id="menu">{items}<li><a class="btn btn-mint" href="{WA_LINK}">Chat on WhatsApp</a></li></ul></nav>
+<nav aria-label="Main"><button class="menu-btn" aria-expanded="false" aria-controls="menu">Menu</button><ul id="menu">{items}<li><a class="btn btn-primary" href="{WA_LINK}">Chat on WhatsApp</a></li></ul></nav>
 </div></header>'''
 
+IG_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>'
+LI_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9.75h4v11H3v-11Zm6.5 0h3.8v1.5h.06c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.77 2.65 4.77 6.1v5.45h-4v-4.83c0-1.15-.02-2.64-1.6-2.64-1.62 0-1.86 1.26-1.86 2.56v4.91h-4v-11Z"/></svg>'
+SOCIALS = f'<div class="socials"><a href="https://www.instagram.com/bytevarc" rel="me noopener" target="_blank">{IG_SVG}@bytevarc</a><a href="https://www.linkedin.com/company/bytevarc" rel="me noopener" target="_blank">{LI_SVG}LinkedIn</a></div>'
 def foot():
     return f'''<footer><div class="wrap">
-<div><a class="brand" href="index.html">{MARK}<span>byte<b>varc</b></span></a><p style="margin-top:14px;max-width:36ch">Websites, WhatsApp automation and cloud engineering. Based in Thrissur, Kerala. Working across India.</p></div>
-<div><h3>What we do</h3><ul><li><a href="services.html">Local business services</a></li><li><a href="website-kerala.html">Websites in Kerala</a></li><li><a href="website-developer-kerala.html">Website developer Kerala</a></li><li><a href="ecommerce-website-kerala.html">Online stores</a></li><li><a href="whatsapp-business-automation.html">WhatsApp automation</a></li><li><a href="cloud.html">Cloud &amp; DevOps</a></li><li><a href="pricing.html">Pricing</a></li></ul></div>
+<div><a class="brand" href="index.html">{MARK}<span>byte<b>varc</b></span></a><p style="margin-top:14px;max-width:36ch">Websites, WhatsApp automation and cloud engineering for Kerala businesses. Based in Thrissur.</p>
+<div class="contact-mini"><a href="{WA_LINK}">WhatsApp: +91 94967 70894</a><a href="mailto:{EMAIL}">{EMAIL}</a></div>{SOCIALS}</div>
+<div><h3>What we do</h3><ul><li><a href="website-for-business.html">Business websites</a></li><li><a href="ecommerce-website-kerala.html">Online stores</a></li><li><a href="whatsapp-business-automation.html">WhatsApp automation</a></li><li><a href="services.html">All services</a></li><li><a href="cloud.html">Cloud &amp; DevOps</a></li><li><a href="pricing.html">Pricing</a></li></ul></div>
+<div><h3>Websites for</h3><ul><li><a href="website-kerala.html">Kerala businesses</a></li><li><a href="website-developer-kerala.html">Website developer Kerala</a></li><li><a href="web-design-thrissur.html">Thrissur</a></li><li><a href="web-design-kochi.html">Kochi</a></li><li><a href="clinic-website-kerala.html">Clinics</a></li><li><a href="homestay-website-kerala.html">Homestays</a></li></ul></div>
 <div><h3>Company</h3><ul><li><a href="about.html">About</a></li><li><a href="contact.html">Contact</a></li><li><a href="privacy.html">Privacy</a></li></ul></div>
-<div><h3>Websites for</h3><ul><li><a href="website-for-business.html">Your business</a></li><li><a href="web-design-thrissur.html">Thrissur</a></li><li><a href="web-design-kochi.html">Kochi</a></li><li><a href="clinic-website-kerala.html">Clinics</a></li><li><a href="homestay-website-kerala.html">Homestays</a></li></ul></div>
-<div class="legal"><span>© 2026 Bytevarc</span><span>Say it BYTE-vark</span></div>
+<div class="legal"><span>© 2026 Bytevarc · Thrissur, Kerala</span><span>Say it BYTE-vark</span></div>
 </div></footer>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" defer></script>
+<a class="wa-float" href="{WA_LINK}" aria-label="Chat with Bytevarc on WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm4.5 12.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.6.3-.2.2-.8.8-.8 2s.8 2.3.9 2.5c.1.2 1.6 2.5 4 3.5 1.5.6 2 .7 2.8.6.4-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2 0-.1-.2-.2-.5-.3Z"/></svg></a>
 <script src="app.js?v={V}" defer></script>
 </body></html>'''
 
@@ -105,60 +109,109 @@ PROCESS = '''<ol class="process">
 <li><h3>Build &amp; launch</h3><p>We build, test it with you, and go live.</p></li>
 <li><h3>Look after it</h3><p>Hosting, updates and fixes, handled every month.</p></li></ol>'''
 
-CLOSING = f'''<section class="closing" data-arc><div class="wrap"><h2>Let’s build what’s next.</h2><p>Tell us about your business. We reply within one working day.</p><div style="display:flex;flex-wrap:wrap;gap:12px"><a class="btn btn-mint" href="{WA_LINK}">Chat on WhatsApp</a><a class="btn btn-ghost" href="contact.html">Send an enquiry</a></div></div></section>'''
+CLOSING = f'''<section class="closing on-color"><div class="wrap"><h2>Let’s get your business online.</h2><p class="ml" lang="ml">ഒരു WhatsApp മെസ്സേജ് മതി.</p><p>Tell us about your business. We reply within one working day.</p><div style="display:flex;flex-wrap:wrap;gap:12px"><a class="btn btn-mint" href="{WA_LINK}">Chat on WhatsApp</a><a class="btn btn-ghost" href="contact.html">Send an enquiry</a></div></div></section>'''
 
 # ---------- Home ----------
-home = f'''<section class="story" aria-label="What Bytevarc builds">
-<div class="stage" aria-hidden="true"></div>
-<div class="steps">
-<div class="step hero"><div class="wrap"><div class="step-body">
-<h1>We build the digital side of your business.</h1>
-<p class="lede">Websites, WhatsApp automation and customer systems for local businesses, and cloud engineering for teams that need to scale.</p>
-<div class="actions"><a class="btn btn-mint" href="{WA_LINK}">Chat on WhatsApp</a><a class="btn btn-ghost" href="#what">See what we build</a></div>
-<p class="scroll-hint"><span></span>Scroll to see it come together</p>
-</div></div></div>
-<div class="step" id="what"><div class="wrap"><div class="step-body">
-<p class="step-index">Get online <i></i></p>
-<h2>A website that brings enquiries.</h2>
-<p>Fast, mobile-first and built to turn visitors into calls and WhatsApp messages, not just look nice.</p>
-<ul><li>Business websites</li><li>Online stores</li><li>Google profile</li></ul>
-</div></div></div>
-<div class="step"><div class="wrap"><div class="step-body">
-<p class="step-index">Talk to customers <i></i></p>
-<h2>WhatsApp that replies while you work.</h2>
-<p>Instant replies, your catalogue, order updates and broadcasts, all on the app your customers already use.</p>
-<ul><li>Auto-replies</li><li>Catalogue</li><li>Broadcasts</li></ul>
-</div></div></div>
-<div class="step"><div class="wrap"><div class="step-body">
-<p class="step-index">Keep every customer <i></i></p>
-<h2>Every customer, in one place.</h2>
-<p>Names, numbers, orders and follow-ups in one dashboard, so nobody slips through the cracks.</p>
-<ul><li>Simple CRM</li><li>Payments</li><li>Bookings</li></ul>
-</div></div></div>
-<div class="step"><div class="wrap"><div class="step-body">
-<p class="step-index">Grow without limits <i></i></p>
-<h2>Cloud that scales when you do.</h2>
-<p>When you outgrow shared hosting, we move you to AWS and Kubernetes, built the way banks run theirs.</p>
-<ul><li>AWS</li><li>Kubernetes</li><li>CI/CD</li><li>Terraform</li></ul>
-</div></div></div>
+WA_SVG = '<svg class="wa-ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.6.3-.2.2-.8.8-.8 2s.8 2.3.9 2.5c.1.2 1.6 2.5 4 3.5 1.5.6 2 .7 2.8.6.4-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2 0-.1-.2-.2-.5-.3Z"/></svg>'
+def site(theme, name, headline, sub, btn):
+    return f'''<div class="site {theme}"><div class="site-bar"><span>{name}</span><i></i></div><div class="site-photo"></div><div class="site-copy"><b>{headline}</b><span>{sub}</span><span class="site-btn">{btn}</span></div><div class="site-rows"><div></div><div></div></div></div>'''
+
+SAMPLES = [
+ ("t-home", "Valley View", "Wake up above the clouds.", "3 rooms · Kerala meals · 20 min from Kalpetta", "Book on WhatsApp", "Homestays &amp; resorts", "Rooms, photos and booking enquiries from guests in India and the Gulf.", "homestay-website-kerala.html"),
+ ("t-dent", "Smile Dental", "Gentle care for the whole family.", "Mon–Sat · 9 am to 7 pm · Near the bus stand", "Book appointment", "Clinics &amp; doctors", "Doctors, timings and appointment requests that land on your phone.", "clinic-website-kerala.html"),
+ ("t-bake", "Malabar Bakes", "Fresh from the oven, every morning.", "Cakes · snacks · party orders", "Order on WhatsApp", "Bakeries &amp; restaurants", "Menus, photos and orders, found on Google Maps.", "website-for-business.html"),
+ ("t-silk", "Kasavu House", "Onam collection is here.", "Set mundu · sarees · kids' wear", "Ask about a piece", "Textiles &amp; shops", "New arrivals and offers customers can ask about on WhatsApp.", "ecommerce-website-kerala.html"),
+]
+samples_html = "".join(f'''<a class="sample" href="{href}"><span class="sample-tag">Sample design</span><div class="device">{site(t, n, h, s, b)}</div><h3>{title}</h3><p>{desc}</p><span class="more">See how it works for you</span></a>''' for t, n, h, s, b, title, desc, href in SAMPLES)
+
+ICONS = {
+ "web": '<rect x="3" y="4" width="18" height="16" rx="3"/><path d="M3 9h18"/>',
+ "chat": '<path d="M4 18l1.3-3.9A7.5 7.5 0 1 1 9 18.2Z"/><path d="M9 11h6M9 14h4"/>',
+ "users": '<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 14a6 6 0 0 1 3.5 6"/>',
+ "pay": '<rect x="3" y="6" width="18" height="13" rx="3"/><path d="M3 10h18M7 15h4"/>',
+ "pin": '<path d="M12 21s7-6.2 7-11.5a7 7 0 0 0-14 0C5 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/>',
+ "cart": '<path d="M3 4h2.5l2 11h10l2-8H7"/><circle cx="9.5" cy="19.5" r="1.3"/><circle cx="16.5" cy="19.5" r="1.3"/>',
+}
+SVC = [
+ ("web", "Business websites", "Mobile-first sites that turn visitors into calls and WhatsApp messages.", "website-for-business.html"),
+ ("chat", "WhatsApp automation", "Instant replies, catalogues, order updates and broadcasts.", "whatsapp-business-automation.html"),
+ ("cart", "Online stores", "Sell with UPI and card payments, without marketplace commission.", "ecommerce-website-kerala.html"),
+ ("users", "Customer management", "Every customer, order and follow-up in one simple dashboard.", "services.html"),
+ ("pay", "Payments &amp; bookings", "UPI links and online bookings with reminders.", "services.html"),
+ ("pin", "Google &amp; local search", "Show up on Google Maps when people nearby search.", "website-kerala.html"),
+]
+svc_html = "".join(f'<a href="{h}"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true">{ICONS[i]}</svg></span><h3>{t}</h3><p>{d}</p></a>' for i, t, d, h in SVC)
+
+HOME_FAQ = [
+ ("How much does a website cost?", "The Website Starter Package is ₹4,999 for the first year. That covers design, up to 5 pages, domain setup, SSL, a WhatsApp button and hosting."),
+ ("Can my website be in Malayalam?", "Yes. We build in Malayalam, English, or both."),
+ ("Do I need to meet you?", "No. Most clients work with us over WhatsApp and phone. If you’re near Thrissur, we’re happy to meet."),
+ ("Who owns the website?", "You do. The domain, the content and the code are yours, even if you stop working with us."),
+]
+home_faq = "".join(f'<details class="faq"><summary>{html.escape(q)}</summary><p>{html.escape(a)}</p></details>' for q, a in HOME_FAQ)
+
+home = f'''<section class="hero"><div class="wrap">
+<div>
+<h1>Websites that bring you customers on WhatsApp.</h1>
+<p class="lede">We build clean, fast websites for Kerala businesses, so people who find you on Google can message you in one tap. ₹4,999 for the first year, hosting included.</p>
+<p class="ml" lang="ml">നിങ്ങളുടെ ബിസിനസ്സിന് ഒരു വെബ്സൈറ്റ്. മലയാളത്തിലും ഇംഗ്ലീഷിലും.</p>
+<div class="actions"><a class="btn btn-primary" href="{WA_LINK}?text=Hi%20Bytevarc%2C%20I%20want%20a%20website%20for%20my%20business.">{WA_SVG}Chat on WhatsApp</a><a class="btn btn-ghost" href="#samples">See sample designs</a></div>
+<ul class="assure"><li>Fixed price, agreed up front</li><li>You own your domain and site</li><li>Reply within one working day</li></ul>
+</div>
+<div class="hero-art" aria-hidden="true">
+<div class="phone"><div class="notch"></div><div class="screen">{site("t-home", "Valley View", "Wake up above the clouds.", "3 rooms · Kerala meals · 20 min from Kalpetta", "Book on WhatsApp")}</div></div>
+<span class="sample-tag">Sample design</span>
+<div class="chat"><div class="chat-head"><span class="wa-dot"><svg viewBox="0 0 24 24"><path fill="#fff" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Z"/></svg></span>New WhatsApp enquiry<small>now</small></div>
+<p class="bubble">Hi, saw your website. Is a room free 24–26 Jan for 2 adults?</p>
+<p class="bubble">Yes! Sending photos and the rate now 😊</p></div>
+</div>
 </div></section>
 
-<section class="band" aria-labelledby="svc"><div class="wrap">
-<div class="band-head"><h2 id="svc">Two ways we help.</h2><p>Simple digital setup for shops, clinics and restaurants. Serious cloud engineering for teams running at scale. Tap any service for details.</p></div>
-<div class="tracks">
-<div class="track"><h3>For local businesses</h3><p class="for">Get online, get organised</p>{rows(LOCAL)}</div>
-<div class="track"><h3>For growing teams &amp; enterprise</h3><p class="for">Cloud, Kubernetes and DevOps</p>{rows(CLOUD)}</div>
-</div></div></section>
+<section class="band white" aria-labelledby="how"><div class="wrap">
+<div class="band-head"><h2 id="how">How your website gets you customers.</h2><p>Most customers search on their phone, check your site, then message. We set up every step of that for you.</p></div>
+<ol class="journey">
+<li><div class="frame" aria-hidden="true"><div class="g-search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>dental clinic near me</div><div class="g-result"><small>smiledental.in</small><b>Smile Dental – Family Dentist</b><span>Open today · 9 am to 7 pm · Book an appointment on WhatsApp</span></div></div><h3>They find you on Google</h3><p>Your website and Google Maps profile show up when people nearby search.</p></li>
+<li><div class="frame" aria-hidden="true"><div class="mini-browser"><div class="dots"><i></i><i></i><i></i></div>{site("t-dent", "Smile Dental", "Gentle care for the whole family.", "Mon–Sat · 9 am to 7 pm", "Book appointment")}</div></div><h3>They see what you offer</h3><p>Clear services, timings, photos and location. No confusion, no hunting.</p></li>
+<li><div class="frame chatframe" aria-hidden="true"><p class="bubble">Hi, can I book a cleaning for Saturday morning?</p><p class="bubble">Yes, 10:30 is free. Shall I book it?</p></div><h3>They message you</h3><p>One tap opens WhatsApp with you. You reply from your phone, as you already do.</p></li>
+</ol></div></section>
 
-<section class="band" style="background:var(--paper)" aria-labelledby="price"><div class="wrap">
-<div class="band-head"><h2 id="price">Simple pricing.</h2><p>One clear package to get you online. Everything else, we quote for your business.</p></div>
+<section class="band" id="samples" aria-labelledby="sm"><div class="wrap">
+<div class="band-head"><h2 id="sm">What your website could look like.</h2><p>Every site is designed around your business, your customers and your photos. These samples show the style for a few Kerala favourites.</p></div>
+<div class="samples">{samples_html}</div>
+<p class="samples-note">Sample designs made by Bytevarc to show the style. Business names are examples.</p>
+</div></section>
+
+<section class="band white" aria-labelledby="price"><div class="wrap">
+<div class="band-head"><h2 id="price">One clear price to get online.</h2><p>No hidden charges. Need WhatsApp automation, a store or a CRM too? We send a fixed quote after a quick chat.</p></div>
 {PLANS}</div></section>
 
-<section class="band" aria-labelledby="how"><div class="wrap">
-<div class="band-head"><h2 id="how">How it works.</h2><p>Four steps from first call to a system that keeps running.</p></div>
+<section class="band" aria-labelledby="more"><div class="wrap">
+<div class="band-head"><h2 id="more">Need more than a website?</h2><p>We set up the tools that help you reply faster, sell online and keep every customer.</p></div>
+<div class="svc-grid">{svc_html}</div>
+<div class="cloud-strip"><div><h3>Cloud &amp; DevOps for growing teams</h3><p>AWS, Kubernetes, CI/CD and Terraform, built the way banks run their platforms.</p></div><a class="btn" href="cloud.html">See cloud services</a></div>
+</div></section>
+
+<section class="band white" aria-labelledby="who"><div class="wrap founder">
+<div><h2 id="who">Built by an engineer, not a sales team.</h2>
+<div class="person"><span class="avatar" aria-hidden="true">A</span><div><b>Athul</b><span>Founder, Bytevarc · Thrissur</span></div></div></div>
+<div class="founder-copy">
+<p>I spend my days running cloud and Kubernetes platforms for banking, enterprise and government clients, where downtime isn’t an option.</p>
+<p>Bytevarc brings that same care to local businesses. When you message us, you talk to the person who builds your site.</p>
+<ul class="certs"><li>HashiCorp Certified: Terraform Associate</li><li>AWS Certified Cloud Practitioner</li><li>4+ years in cloud engineering</li></ul>
+<ul class="promises">
+<li><b>Fixed price</b><span>You know the full cost before we start.</span></li>
+<li><b>You own it</b><span>Your domain, your content and your code, always.</span></li>
+<li><b>Real replies</b><span>WhatsApp answers within one working day.</span></li>
+</ul></div>
+</div></section>
+
+<section class="band" aria-labelledby="hw"><div class="wrap">
+<div class="band-head"><h2 id="hw">From first message to live site.</h2><p>Four simple steps. You stay in the loop on WhatsApp the whole way.</p></div>
 {PROCESS}</div></section>
+
+<section class="band white"><div class="wrap split"><h2>Questions</h2><div>{home_faq}</div></div></section>
 {CLOSING}'''
-page("index.html", "Bytevarc — Websites, WhatsApp automation & cloud | Thrissur, Kerala", "Bytevarc builds websites, WhatsApp automation and customer systems for local businesses, and cloud, Kubernetes and DevOps for growing teams.", "", home)
+page("index.html", "Bytevarc — Website Design in Kerala from ₹4,999 | Websites, WhatsApp & Cloud", "Websites that bring customers on WhatsApp for Kerala businesses. Mobile-first design, Google Maps, hosting included. ₹4,999 for the first year. Based in Thrissur.", "", home)
 
 # ---------- Services ----------
 svc = page_hero("Get online. Get organised.", "Everything a local business needs to be found, reply fast and keep every customer, set up and looked after by one team.") + f'''
@@ -274,7 +327,7 @@ page("about.html", "About — Bytevarc", "Bytevarc is a Thrissur, Kerala based d
 ct = page_hero("Tell us about your business.", "We reply within one working day with next steps or a fixed quote.") + f'''
 <section class="band"><div class="wrap split">
 <div class="contact-lines"><h2 style="font-size:clamp(32px,4vw,48px);margin-bottom:8px">Talk to us</h2>
-<p>WhatsApp: <a href="{WA_LINK}">+91 94967 70894</a></p><p>Email: <a href="mailto:{EMAIL}">{EMAIL}</a></p><p>Thrissur, Kerala. Working with clients across India.</p></div>
+<p>WhatsApp: <a href="{WA_LINK}">+91 94967 70894</a></p><p>Email: <a href="mailto:{EMAIL}">{EMAIL}</a></p><p>Thrissur, Kerala. Working with clients across India.</p>{SOCIALS}</div>
 <form class="enquiry" novalidate>
 <div class="two"><label class="field">Your name<input name="name" autocomplete="name" required></label><label class="field">Phone or WhatsApp<input name="phone" type="tel" autocomplete="tel" required></label></div>
 <label class="field">Business name<input name="business" autocomplete="organization"></label>
