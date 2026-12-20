@@ -204,6 +204,9 @@ SEO = [
   related=["website-kerala", "website-for-business", "whatsapp-business-automation"]),
 ]
 
+from seo_more import MORE
+SEO += MORE
+
 TITLES = {"website-kerala": "Websites for Kerala businesses"}
 for p in SEO:
     TITLES[p["slug"]] = p["h1"].rstrip(".?")
