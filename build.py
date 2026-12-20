@@ -1,4 +1,5 @@
-import html, os
+import html, os, time
+V = str(int(time.time()))
 OUT = os.path.dirname(os.path.abspath(__file__))
 WA = ""  # WhatsApp number with country code, digits only, e.g. 919876543210
 WA_LINK = f"https://wa.me/{WA}" if WA else "contact.html"
@@ -19,7 +20,7 @@ def head(title, desc, three=True):
 <link rel="icon" href="{FAV}">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="styles.css?v={V}">
 </head>'''
 
 def nav(active):
@@ -38,7 +39,7 @@ def foot():
 <div class="legal"><span>© 2026 Bytevarc</span><span>Say it BYTE-vark</span></div>
 </div></footer>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" defer></script>
-<script src="app.js" defer></script>
+<script src="app.js?v={V}" defer></script>
 </body></html>'''
 
 def page(fn, title, desc, active, body):
