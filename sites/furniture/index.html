@@ -34,6 +34,46 @@ iframe{max-width:100%}
 .navtoggle{display:none}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 
+/* ---------- motion layer ---------- */
+@view-transition{navigation:auto}
+::view-transition-old(root){animation:vt-out .35s cubic-bezier(.4,0,.2,1) both}
+::view-transition-new(root){animation:vt-in .55s cubic-bezier(.2,.7,.2,1) both}
+@keyframes vt-out{to{opacity:0;transform:translateY(-14px) scale(.99);filter:blur(4px)}}
+@keyframes vt-in{from{opacity:0;transform:translateY(22px)}}
+.prog{position:fixed;top:0;left:0;height:3px;width:100%;transform-origin:0 50%;transform:scaleX(0);background:var(--accent,#2EE6A6);z-index:100;pointer-events:none}
+html.mo [data-r]{opacity:0;transform:translateY(34px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s)}
+html.mo [data-r].in{opacity:1;transform:none}
+html.mo [data-r="l"]{transform:translateX(-40px)}html.mo [data-r="r"]{transform:translateX(40px)}
+html.mo [data-r="z"]{transform:scale(.92)}
+html.mo .wipe{clip-path:inset(0 0 100% 0);transition:clip-path 1.3s cubic-bezier(.7,0,.2,1)}
+html.mo .wipe.in{clip-path:inset(0 0 0 0)}
+html.mo .wipe img{transform:scale(1.18);transition:transform 1.8s cubic-bezier(.2,.7,.2,1)}
+html.mo .wipe.in img{transform:scale(1)}
+html,body{overflow-x:clip}
+.wd{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.08em;margin-bottom:-.08em}
+.wd>span{display:inline-block;transform:translateY(110%) rotate(4deg);transition:transform 1s cubic-bezier(.2,.8,.2,1);transition-delay:var(--d,0s)}
+html.ready .wd>span{transform:none}
+html:not(.mo) .wd>span{transform:none}
+.hfade{opacity:0;transform:translateY(18px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,.5s)}
+html.ready .hfade,html:not(.mo) .hfade{opacity:1;transform:none}
+.zoomwrap{overflow:hidden}
+.zoomwrap img{transition:transform .9s cubic-bezier(.2,.7,.2,1)}
+.zoomwrap:hover img{transform:scale(1.06)}
+.btn{transition:transform .25s cubic-bezier(.2,.7,.2,1),box-shadow .25s,background-color .25s,color .25s;will-change:transform}
+.btn:hover{transform:translateY(-3px);box-shadow:0 10px 24px -8px rgba(0,0,0,.35)}
+.btn:active{transform:translateY(0) scale(.97)}
+.btn .wa{transition:transform .35s cubic-bezier(.3,1.6,.5,1)}.btn:hover .wa{transform:rotate(-14deg) scale(1.15)}
+header.nav{transition:box-shadow .3s,background-color .3s,transform .4s cubic-bezier(.2,.7,.2,1)}
+body.scrolled header.nav{box-shadow:0 8px 30px -12px rgba(0,0,0,.25)}
+.fab{animation:fabin .7s 1.2s cubic-bezier(.3,1.5,.5,1) both}
+.fab:after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:0 0 0 0 rgba(37,211,102,.6);animation:ping 2.4s 2s infinite}
+@keyframes fabin{from{transform:translateY(120px) scale(.6)}}
+@keyframes ping{70%{box-shadow:0 0 0 16px rgba(37,211,102,0)}100%{box-shadow:0 0 0 0 rgba(37,211,102,0)}}
+.marq{display:flex;width:max-content;animation:marq 28s linear infinite}
+.marq:hover{animation-play-state:paused}
+@keyframes marq{to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){html.mo [data-r],html.mo .wipe,html.mo .wipe img{opacity:1!important;transform:none!important;clip-path:none!important}.marq{animation:none}}
+
 :root{--blk:#1B1714;--wal:#4A3022;--sage:#8A9A7B;--bone:#EDE8E1;--muted:#6A5F56;--line:#D6CEC3;--focus:#4A3022}
 body{font:400 16px/1.65 "Instrument Sans",system-ui,sans-serif;color:var(--blk);background:var(--bone)}
 h1,h2,h3{font-family:"Instrument Serif",Georgia,serif;font-weight:400;line-height:1;letter-spacing:-.01em}
@@ -53,7 +93,20 @@ nav a{text-decoration:none}nav a[aria-current]{color:var(--wal);text-decoration:
 .hero p{color:var(--muted);font-size:18px;max-width:40ch}
 .hero .acts{display:flex;gap:12px;margin-top:22px;flex-wrap:wrap}
 .scene{position:relative}
+.sc{overflow:hidden;animation:scin 1.5s .3s cubic-bezier(.8,0,.2,1) both}
+@keyframes scin{from{clip-path:inset(0 50% 0 50%)}to{clip-path:inset(0 0 0 0)}}
 .scene img{width:100%;aspect-ratio:21/9;object-fit:cover}
+.tag{opacity:0;animation:tagin .7s cubic-bezier(.3,1.6,.5,1) both}.tag:nth-of-type(1){animation-delay:1.7s}.tag:nth-of-type(2){animation-delay:2s}
+@keyframes tagin{from{opacity:0;transform:scale(.4)}to{opacity:1}}
+.tag:before{animation:hot 2s 2.4s infinite}@keyframes hot{0%{box-shadow:0 0 0 0 rgba(255,255,255,.8)}80%,100%{box-shadow:0 0 0 18px rgba(255,255,255,0)}}
+.tag span{transition:transform .3s cubic-bezier(.3,1.6,.5,1)}.tag:hover span{transform:translateX(6px) scale(1.04)}
+.rooms a{transition:background .4s}.rooms a img{transition:transform .9s cubic-bezier(.2,.7,.2,1)}.rooms a{overflow:hidden}.rooms a:hover img{transform:scale(1.07) rotate(-1deg)}
+.rooms h3{transition:transform .4s cubic-bezier(.2,.7,.2,1)}.rooms a:hover h3{transform:translateX(8px)}
+.card{overflow:hidden}.card img{transition:transform 1s cubic-bezier(.2,.7,.2,1)}.card:hover img{transform:scale(1.06)}
+.card .row a{background:linear-gradient(currentColor,currentColor) 0 100%/0 1px no-repeat;transition:background-size .35s;text-decoration:none}.card:hover .row a{background-size:100% 1px}
+.card[hidden]{display:none}.card{animation:cin .5s cubic-bezier(.2,.7,.2,1)}@keyframes cin{from{opacity:0;transform:translateY(16px)}}
+.proc li{border-top-color:transparent;position:relative}.proc li:after{content:"";position:absolute;top:-2px;left:0;right:0;height:2px;background:var(--wal);transform:scaleX(0);transform-origin:0;transition:transform 1s calc(var(--d) + .2s) cubic-bezier(.7,0,.2,1)}.proc li.in:after{transform:none}
+nav a{transition:color .3s}nav a:hover{color:var(--wal)}
 .tag{position:absolute;display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--blk)}
 .tag:before{content:"";width:18px;height:18px;border-radius:50%;background:#fff;box-shadow:0 0 0 6px rgba(255,255,255,.35)}
 .tag span{background:#fff;padding:8px 12px;font-size:14px;line-height:1.3;box-shadow:0 6px 20px rgba(0,0,0,.15)}
@@ -122,9 +175,9 @@ form.f .two{gap:12px}
 <header class="nav"><div class="w"><a class="brand" href="/">Chavara <i>Woodworks</i></a>
 <nav aria-label="Main"><button class="navtoggle" aria-expanded="false" aria-controls="m">Menu</button><ul id="m"><li><a href="/" aria-current=page>Home</a></li><li><a href="/catalogue">Catalogue</a></li><li><a href="/made-to-order">Made to order</a></li><li><a href="/showroom">Showroom</a></li></ul></nav>
 <a class="btn d" href="https://wa.me/919496770894?text=%5BSample%20site%20demo%5D%20Hi%20Chavara%20Woodworks%2C%20I%27m%20looking%20for%20furniture." target="_blank" rel="noopener"><svg class="wa" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm4.5 12.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.6.3-.2.2-.8.8-.8 2s.8 2.3.9 2.5c.1.2 1.6 2.5 4 3.5 1.5.6 2 .7 2.8.6.4-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2 0-.1-.2-.2-.5-.3Z"/></svg> WhatsApp</a></div></header><main>
-<section class="hero"><div class="w"><div class="top"><h1>Solid wood furniture, <i>made in Kunnamkulam</i></h1><div><p>Teak, rosewood and mango wood furniture from our own workshop. Buy from the showroom or get a piece made to your size.</p>
+<section class="hero"><div class="w"><div class="top"><h1 data-split>Solid wood furniture, <i>made in Kunnamkulam</i></h1><div class="hfade" style="--d:.9s"><p>Teak, rosewood and mango wood furniture from our own workshop. Buy from the showroom or get a piece made to your size.</p>
 <div class="acts"><a class="btn d" href="/catalogue">Browse catalogue</a><a class="btn ln" href="/made-to-order">Get it made to size</a></div></div></div>
-<div class="scene"><img src="https://images.unsplash.com/photo-1758977404039-6e834be8eca8?w=1600&q=70&auto=format&fit=crop&h=686" srcset="https://images.unsplash.com/photo-1758977404039-6e834be8eca8?w=800&q=70&auto=format&fit=crop&h=343 800w, https://images.unsplash.com/photo-1758977404039-6e834be8eca8?w=1600&q=70&auto=format&fit=crop&h=686 1600w, https://images.unsplash.com/photo-1758977404039-6e834be8eca8?w=2000&q=70&auto=format&fit=crop&h=858 2000w" sizes="100vw" width="1600" height="686" alt="A teak dining table with six upholstered chairs" fetchpriority="high" decoding="async">
+<div class="scene"><div class="sc"><img data-px=".08" src="https://images.unsplash.com/photo-1758977404039-6e834be8eca8?w=1600&q=70&auto=format&fit=crop&h=686" srcset="https://images.unsplash.com/photo-1758977404039-6e834be8eca8?w=800&q=70&auto=format&fit=crop&h=343 800w, https://images.unsplash.com/photo-1758977404039-6e834be8eca8?w=1600&q=70&auto=format&fit=crop&h=686 1600w, https://images.unsplash.com/photo-1758977404039-6e834be8eca8?w=2000&q=70&auto=format&fit=crop&h=858 2000w" sizes="100vw" width="1600" height="686" alt="A teak dining table with six upholstered chairs" fetchpriority="high" decoding="async"></div>
 <a class="tag" href="/catalogue" style="left:34%;top:52%"><span><b>Kunnam dining table</b>Teak · ₹68,500</span></a>
 <a class="tag" href="/catalogue" style="left:62%;top:30%"><span><b>Upholstered chair</b>₹6,200 each</span></a></div></div></section>
 <section><div class="w"><div class="sh"><h2>Shop by room</h2><a class="btn ln" href="/catalogue">Full catalogue</a></div><div class="rooms"><a href="/catalogue"><img src="https://images.unsplash.com/photo-1611269154421-4e27233ac5c7?w=400&q=70&auto=format&fit=crop&h=400" srcset="https://images.unsplash.com/photo-1611269154421-4e27233ac5c7?w=200&q=70&auto=format&fit=crop&h=200 200w, https://images.unsplash.com/photo-1611269154421-4e27233ac5c7?w=400&q=70&auto=format&fit=crop&h=400 400w, https://images.unsplash.com/photo-1611269154421-4e27233ac5c7?w=800&q=70&auto=format&fit=crop&h=800 800w" sizes="(max-width:920px) 50vw, 300px" width="400" height="400" alt="Dining" loading="lazy" decoding="async"><h3>Dining</h3><span>Tables, chairs, benches</span></a><a href="/catalogue"><img src="https://images.unsplash.com/photo-1777513538143-8525eb3943f6?w=400&q=70&auto=format&fit=crop&h=400" srcset="https://images.unsplash.com/photo-1777513538143-8525eb3943f6?w=200&q=70&auto=format&fit=crop&h=200 200w, https://images.unsplash.com/photo-1777513538143-8525eb3943f6?w=400&q=70&auto=format&fit=crop&h=400 400w, https://images.unsplash.com/photo-1777513538143-8525eb3943f6?w=800&q=70&auto=format&fit=crop&h=800 800w" sizes="(max-width:920px) 50vw, 300px" width="400" height="400" alt="Living" loading="lazy" decoding="async"><h3>Living</h3><span>Sofas, coffee tables, easy chairs</span></a><a href="/catalogue"><img src="https://images.unsplash.com/photo-1544691560-fc2053d97726?w=400&q=70&auto=format&fit=crop&h=400" srcset="https://images.unsplash.com/photo-1544691560-fc2053d97726?w=200&q=70&auto=format&fit=crop&h=200 200w, https://images.unsplash.com/photo-1544691560-fc2053d97726?w=400&q=70&auto=format&fit=crop&h=400 400w, https://images.unsplash.com/photo-1544691560-fc2053d97726?w=800&q=70&auto=format&fit=crop&h=800 800w" sizes="(max-width:920px) 50vw, 300px" width="400" height="400" alt="Bedroom" loading="lazy" decoding="async"><h3>Bedroom</h3><span>Cots, wardrobes, drawers</span></a><a href="/catalogue"><img src="https://images.unsplash.com/photo-1719899913493-1e508c3833e8?w=400&q=70&auto=format&fit=crop&h=400" srcset="https://images.unsplash.com/photo-1719899913493-1e508c3833e8?w=200&q=70&auto=format&fit=crop&h=200 200w, https://images.unsplash.com/photo-1719899913493-1e508c3833e8?w=400&q=70&auto=format&fit=crop&h=400 400w, https://images.unsplash.com/photo-1719899913493-1e508c3833e8?w=800&q=70&auto=format&fit=crop&h=800 800w" sizes="(max-width:920px) 50vw, 300px" width="400" height="400" alt="Small pieces" loading="lazy" decoding="async"><h3>Small pieces</h3><span>Side tables, stools, shelves</span></a></div></div></section>
@@ -143,5 +196,31 @@ document.querySelectorAll('form[data-wa]').forEach(f=>f.addEventListener('submit
 const lines=[f.dataset.wa];f.querySelectorAll('[name]').forEach(el=>{if(el.value.trim())lines.push(el.dataset.label+': '+el.value.trim())});
 window.open('https://wa.me/919496770894?text='+encodeURIComponent(lines.join('\n')),'_blank','noopener')}));
 document.querySelectorAll('.navtoggle').forEach(b=>b.addEventListener('click',()=>{const n=document.getElementById(b.getAttribute('aria-controls'));const o=b.getAttribute('aria-expanded')==='true';b.setAttribute('aria-expanded',!o);n.classList.toggle('open',!o)}));
+</script>
+<script>window.REVEAL='.sh>*,.rooms>a,.teak .w>div>h2,.teak .w>div>p,.specs>div,.card,.promise>div,.proc li,.two>*,.pt h1,.pt p,.fil,.info>*,footer .w>div';window.WIPE='.teak .w>img';window.COUNT='.specs b'</script>
+<script>
+(()=>{const H=document.documentElement;const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const bar=document.createElement('div');bar.className='prog';document.body.appendChild(bar);
+if(rm){H.classList.add('ready');return}
+H.classList.add('mo');
+// split hero heading into words
+document.querySelectorAll('[data-split]').forEach(h=>{let i=0;const walk=n=>{[...n.childNodes].forEach(c=>{if(c.nodeType===3){const f=document.createDocumentFragment();c.textContent.split(/(\s+)/).forEach(t=>{if(!t)return;if(/^\s+$/.test(t)){f.append(t);return}const o=document.createElement('span');o.className='wd';const s=document.createElement('span');s.textContent=t;s.style.setProperty('--d',(0.12+i++*0.07)+'s');o.append(s);f.append(o)});c.replaceWith(f)}else if(c.nodeType===1)walk(c)})};walk(h)});
+// auto-tag reveals
+const SEL=window.REVEAL||'';
+document.querySelectorAll(SEL).forEach(el=>{if(el.closest('[data-noreveal]'))return;if(!el.hasAttribute('data-r'))el.setAttribute('data-r','');const sib=[...el.parentElement.children].filter(x=>x.matches(SEL));const k=sib.indexOf(el);el.style.setProperty('--d',(Math.min(k,6)*0.09)+'s')});
+document.querySelectorAll(window.WIPE||'_').forEach(el=>el.classList.add('wipe'));
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);if(e.target._count)e.target._count()}}),{rootMargin:'0px 0px -8% 0px',threshold:.08});
+document.querySelectorAll('[data-r],.wipe').forEach(el=>io.observe(el));
+// counters
+document.querySelectorAll(window.COUNT||'_').forEach(el=>{const t=el.textContent;const m=t.match(/[\d,.]+/);if(!m)return;const raw=m[0];const n=parseFloat(raw.replace(/,/g,''));if(!n)return;const dec=(raw.split('.')[1]||'').length;const pre=t.slice(0,m.index),post=t.slice(m.index+raw.length);const fmt=v=>dec?v.toFixed(dec):Math.round(v).toLocaleString('en-IN');el.textContent=pre+fmt(0)+post;el._count=()=>{const t0=performance.now(),D=1600;const f=now=>{const p=Math.min(1,(now-t0)/D);el.textContent=pre+fmt(n*(1-Math.pow(1-p,4)))+post;if(p<1)requestAnimationFrame(f)};requestAnimationFrame(f)};if(!el.hasAttribute('data-r'))el.setAttribute('data-r','');io.observe(el)});
+// parallax + progress + header state
+const px=[...document.querySelectorAll('[data-px]')];let tick=false;
+const upd=()=>{tick=false;const y=scrollY,h=innerHeight;const max=document.documentElement.scrollHeight-h;bar.style.transform='scaleX('+(max>0?y/max:0)+')';document.body.classList.toggle('scrolled',y>40);
+px.forEach(el=>{const r=el.parentElement.getBoundingClientRect();if(r.bottom<0||r.top>h)return;const sp=parseFloat(el.dataset.px)||.15;el.style.transform='translate3d(0,'+((r.top+r.height/2-h/2)*-sp).toFixed(1)+'px,0) scale('+(1+sp)+')'})};
+addEventListener('scroll',()=>{if(!tick){tick=true;requestAnimationFrame(upd)}},{passive:true});upd();
+// tilt on [data-tilt]
+document.querySelectorAll('[data-tilt]').forEach(el=>{el.style.transition='transform .4s cubic-bezier(.2,.7,.2,1)';el.addEventListener('pointermove',e=>{const r=el.getBoundingClientRect();const x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;el.style.transform=`perspective(900px) rotateY(${x*8}deg) rotateX(${-y*8}deg)`});el.addEventListener('pointerleave',()=>el.style.transform='')});
+requestAnimationFrame(()=>requestAnimationFrame(()=>H.classList.add('ready')));
+})();
 </script>
 </body></html>
