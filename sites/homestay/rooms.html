@@ -27,8 +27,9 @@ h1,h2,h3,.disp{font-family:var(--disp);font-weight:var(--dw,500);letter-spacing:
 .bvbar .r{display:flex;gap:14px;align-items:center}.bvbar .home{text-decoration:underline;opacity:.8}
 @media (max-width:700px){.bvbar .home,.bvbar .t2{display:none}}
 /* nav */
-.nav{position:fixed;left:50%;top:calc(var(--bar,40px) + 14px);transform:translateX(-50%);z-index:80;width:min(1120px,100% - 24px);display:flex;align-items:center;gap:18px;padding:9px 9px 9px 20px;border-radius:999px;background:rgba(var(--bgr),.42);backdrop-filter:blur(18px) saturate(1.5);-webkit-backdrop-filter:blur(18px) saturate(1.5);border:1px solid rgba(255,255,255,.12);box-shadow:0 10px 40px -10px rgba(0,0,0,.5);transition:top .5s cubic-bezier(.2,.8,.2,1),transform .5s cubic-bezier(.2,.8,.2,1)}
-body.sc .nav{top:12px}body.hide .nav{transform:translate(-50%,-140%)}
+.nav{position:fixed;left:50%;top:calc(var(--bar,40px) + 14px);transform:translateX(-50%);z-index:80;width:min(1120px,100% - 24px);display:flex;align-items:center;gap:18px;padding:9px 9px 9px 20px;border-radius:999px;background:rgba(var(--bgr),.42);backdrop-filter:blur(18px) saturate(1.5);-webkit-backdrop-filter:blur(18px) saturate(1.5);border:1px solid rgba(255,255,255,.12);box-shadow:0 10px 40px -10px rgba(0,0,0,.5);animation:navin 1s .2s cubic-bezier(.2,.8,.2,1) backwards;transition:top .5s cubic-bezier(.2,.8,.2,1),transform .5s cubic-bezier(.2,.8,.2,1)}
+@keyframes navin{from{opacity:0;transform:translate(-50%,-30px)}}
+body.scrolled .nav{top:12px}body.hide .nav{transform:translate(-50%,-140%)}
 .brand{display:flex;align-items:center;gap:10px;font-family:var(--disp);font-size:21px;font-weight:var(--dw,500);margin-right:auto;white-space:nowrap}
 .brand .mk{width:30px;height:30px;border-radius:50%;background:var(--ac);color:var(--bg);display:grid;place-items:center;font:700 15px var(--body)}
 .nav ul{display:flex;list-style:none;gap:4px}
@@ -59,7 +60,7 @@ body.mo-open .mmenu a{opacity:1;transform:none}
 .loader b{position:absolute;bottom:40px;left:50%;transform:translateX(-50%);font:500 13px var(--body);color:var(--mu);letter-spacing:.06em}
 html:not(.js) .loader,html.noload .loader{display:none}
 /* hero */
-.hero{position:relative;height:100svh;min-height:640px;overflow:hidden;margin-top:calc(var(--bar,40px) * -1)}
+.hero{position:relative;height:calc(100svh - var(--bar,40px));min-height:600px;overflow:hidden}
 .hero-media{position:absolute;inset:0;overflow:hidden;will-change:transform,border-radius;transform-origin:50% 0}
 .hero-media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.12);transition:opacity 1.6s ease}
 .hero-media img.on{opacity:1;animation:kb 9s linear both}
@@ -168,7 +169,7 @@ footer.f{padding:90px 0 40px;border-top:1px solid var(--line);margin-top:clamp(7
 .fbot a{color:var(--fg);text-decoration:underline}
 @media (max-width:800px){.fg{grid-template-columns:1fr 1fr}.fg>div:first-child{grid-column:span 2}.stats{grid-template-columns:1fr 1fr;row-gap:30px}}
 /* page hero */
-.phero{position:relative;height:min(78svh,720px);min-height:480px;overflow:hidden;margin-top:calc(var(--bar,40px) * -1)}
+.phero{position:relative;height:min(74svh,700px);min-height:460px;overflow:hidden}
 .phero .hero-media img{opacity:1}
 .phero .hero-in{padding-bottom:56px}
 .phero h1{font-size:clamp(52px,9vw,150px);max-width:14ch}
@@ -256,7 +257,7 @@ document.querySelectorAll('.chips').forEach(c=>c.querySelectorAll('button').forE
 // hero slideshow
 document.querySelectorAll('.hero-media[data-slides]').forEach(m=>{const im=[...m.querySelectorAll('img')],bars=[...document.querySelectorAll('.slidectl .bars span')],num=document.querySelector('.slidectl .cur-n');let k=0;const go=i=>{im.forEach((x,j)=>x.classList.toggle('on',j===i));bars.forEach((x,j)=>{x.classList.remove('on');void x.offsetWidth;if(j===i)x.classList.add('on')});if(num)num.textContent=String(i+1).padStart(2,'0')};go(0);if(im.length>1)setInterval(()=>{k=(k+1)%im.length;go(k)},6000)});
 // nav state
-let ly=0;addEventListener('scroll',()=>{const y=scrollY;B.classList.toggle('sc',y>30);B.classList.toggle('hide',y>ly&&y>500&&!B.classList.contains('mo-open'));ly=y},{passive:true});
+let ly=0;addEventListener('scroll',()=>{const y=scrollY;B.classList.toggle('scrolled',y>30);B.classList.toggle('hide',y>ly&&y>500&&!B.classList.contains('mo-open'));ly=y},{passive:true});
 // bento spotlight
 document.querySelectorAll('.tile').forEach(t=>t.addEventListener('pointermove',e=>{const r=t.getBoundingClientRect();t.style.setProperty('--mx',(e.clientX-r.left)+'px');t.style.setProperty('--my',(e.clientY-r.top)+'px')}));
 const cta=document.querySelector('.cta');if(cta)cta.addEventListener('pointermove',e=>{const r=cta.getBoundingClientRect();cta.style.setProperty('--bx',(e.clientX-r.left)+'px');cta.style.setProperty('--by',(e.clientY-r.top)+'px')});
@@ -279,7 +280,7 @@ document.querySelectorAll('[data-count]').forEach(el=>{const t=el.textContent,m=
 const h1=document.querySelector('.hero h1,.phero h1');const chars=h1?splitChars(h1):[];
 const intro=()=>{done();const tl=gsap.timeline({defaults:{ease:'power4.out'}});
  if(chars.length)tl.from(chars,{yPercent:115,rotate:6,duration:1.25,stagger:.022},0);
- tl.from('.hero .pill,.phero .pill',{autoAlpha:0,y:20,duration:.8},.2).from('.hero-row,.phero p',{autoAlpha:0,y:30,duration:1},.55).from('.nav',{y:-40,autoAlpha:0,duration:1},.1).from('.hero-media img.on,.phero .hero-media img',{scale:1.35,duration:2.2,ease:'power3.out'},0);};
+ tl.from('.hero .pill,.phero .pill',{autoAlpha:0,y:20,duration:.8},.2).from('.hero-row,.phero p',{autoAlpha:0,y:30,duration:1},.55).from('.hero-media img.on,.phero .hero-media img',{scale:1.35,duration:2.2,ease:'power3.out'},0);};
 const ld=document.querySelector('.loader');
 if(ld&&!RM&&!sessionStorage.getItem('ld')){sessionStorage.setItem('ld',1);const s=ld.querySelectorAll('span i');gsap.timeline().from(s,{yPercent:120,duration:.8,stagger:.03,ease:'power4.out'}).to(s,{yPercent:-120,duration:.6,stagger:.02,ease:'power4.in'},'+=.35').to(ld,{clipPath:'inset(0 0 100% 0)',duration:.9,ease:'power4.inOut'},'-=.2').add(intro,'-=.55').add(()=>ld.remove())}else{if(ld)ld.remove();RM?done():intro()}
 if(RM){return}
