@@ -1,5 +1,5 @@
 // Serves bytevarc.in/sites/<name>/ on <name>.bytevarc.in
-const SITES = new Set(["homestay", "dental", "physio", "bakery", "textiles", "furniture"].flatMap(n => [n, n + "2", n + "3"]));
+const SITES = new Set(["homestay", "dental", "physio", "bakery", "textiles", "furniture", "restaurant", "jewellery", "salon", "mobile", "gym", "grocery", "tuition", "builder"].flatMap(n => [n, n + "2", n + "3"]));
 
 export async function onRequest(ctx) {
   const url = new URL(ctx.request.url);
