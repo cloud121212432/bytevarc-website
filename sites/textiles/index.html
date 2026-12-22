@@ -34,11 +34,67 @@ iframe{max-width:100%}
 .navtoggle{display:none}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 
+/* ---------- motion layer ---------- */
+@view-transition{navigation:auto}
+::view-transition-old(root){animation:vt-out .35s cubic-bezier(.4,0,.2,1) both}
+::view-transition-new(root){animation:vt-in .55s cubic-bezier(.2,.7,.2,1) both}
+@keyframes vt-out{to{opacity:0;transform:translateY(-14px) scale(.99);filter:blur(4px)}}
+@keyframes vt-in{from{opacity:0;transform:translateY(22px)}}
+.prog{position:fixed;top:0;left:0;height:3px;width:100%;transform-origin:0 50%;transform:scaleX(0);background:var(--accent,#2EE6A6);z-index:100;pointer-events:none}
+html.mo [data-r]{opacity:0;transform:translateY(34px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s)}
+html.mo [data-r].in{opacity:1;transform:none}
+html.mo [data-r="l"]{transform:translateX(-40px)}html.mo [data-r="r"]{transform:translateX(40px)}
+html.mo [data-r="z"]{transform:scale(.92)}
+html.mo .wipe{clip-path:inset(0 0 100% 0);transition:clip-path 1.3s cubic-bezier(.7,0,.2,1)}
+html.mo .wipe.in{clip-path:inset(0 0 0 0)}
+html.mo .wipe img{transform:scale(1.18);transition:transform 1.8s cubic-bezier(.2,.7,.2,1)}
+html.mo .wipe.in img{transform:scale(1)}
+html,body{overflow-x:clip}
+.wd{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.08em;margin-bottom:-.08em}
+.wd>span{display:inline-block;transform:translateY(110%) rotate(4deg);transition:transform 1s cubic-bezier(.2,.8,.2,1);transition-delay:var(--d,0s)}
+html.ready .wd>span{transform:none}
+html:not(.mo) .wd>span{transform:none}
+.hfade{opacity:0;transform:translateY(18px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,.5s)}
+html.ready .hfade,html:not(.mo) .hfade{opacity:1;transform:none}
+.zoomwrap{overflow:hidden}
+.zoomwrap img{transition:transform .9s cubic-bezier(.2,.7,.2,1)}
+.zoomwrap:hover img{transform:scale(1.06)}
+.btn{transition:transform .25s cubic-bezier(.2,.7,.2,1),box-shadow .25s,background-color .25s,color .25s;will-change:transform}
+.btn:hover{transform:translateY(-3px);box-shadow:0 10px 24px -8px rgba(0,0,0,.35)}
+.btn:active{transform:translateY(0) scale(.97)}
+.btn .wa{transition:transform .35s cubic-bezier(.3,1.6,.5,1)}.btn:hover .wa{transform:rotate(-14deg) scale(1.15)}
+header.nav{transition:box-shadow .3s,background-color .3s,transform .4s cubic-bezier(.2,.7,.2,1)}
+body.scrolled header.nav{box-shadow:0 8px 30px -12px rgba(0,0,0,.25)}
+.fab{animation:fabin .7s 1.2s cubic-bezier(.3,1.5,.5,1) both}
+.fab:after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:0 0 0 0 rgba(37,211,102,.6);animation:ping 2.4s 2s infinite}
+@keyframes fabin{from{transform:translateY(120px) scale(.6)}}
+@keyframes ping{70%{box-shadow:0 0 0 16px rgba(37,211,102,0)}100%{box-shadow:0 0 0 0 rgba(37,211,102,0)}}
+.marq{display:flex;width:max-content;animation:marq 28s linear infinite}
+.marq:hover{animation-play-state:paused}
+@keyframes marq{to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){html.mo [data-r],html.mo .wipe,html.mo .wipe img{opacity:1!important;transform:none!important;clip-path:none!important}.marq{animation:none}}
+
 :root{--mar:#5E0B15;--gold:#C9A227;--ivory:#FAF6EC;--ink:#2A1A12;--muted:#6B5A4E;--line:#E5DAC2;--focus:#5E0B15}
 body{font:400 16px/1.7 Jost,system-ui,sans-serif;color:var(--ink);background:var(--ivory)}
 h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:500;line-height:1.02;letter-spacing:-.01em}
 .w{width:min(1200px,100% - 40px);margin-inline:auto}
-.kasavu{height:14px;background:linear-gradient(var(--gold) 0 4px,transparent 4px 6px,var(--gold) 6px 8px,transparent 8px 10px,var(--mar) 10px 14px)}
+.kasavu{height:14px;position:relative;overflow:hidden;background:linear-gradient(var(--gold) 0 4px,transparent 4px 6px,var(--gold) 6px 8px,transparent 8px 10px,var(--mar) 10px 14px)}
+.kasavu:after{content:"";position:absolute;inset:0 auto 0 0;width:30%;background:linear-gradient(90deg,transparent,rgba(255,250,220,.95),transparent);animation:shim 4.5s ease-in-out infinite}
+@keyframes shim{from{transform:translateX(-100%)}to{transform:translateX(420%)}}
+.arches img{animation:arch 1.4s cubic-bezier(.7,0,.2,1) both}
+.arches img:nth-child(1){animation-delay:.35s}.arches img:nth-child(2){animation-delay:.15s}.arches img:nth-child(3){animation-delay:.55s}
+@keyframes arch{from{clip-path:inset(100% 0 0 0 round 999px 999px 0 0);transform:translateY(40px)}to{clip-path:inset(0 0 0 0 round 999px 999px 0 0)}}
+.arches{perspective:900px}.arches img{transition:transform .7s cubic-bezier(.2,.7,.2,1)}.arches:hover img:nth-child(1){transform:translateX(-10px) rotate(-3deg)}.arches:hover img:nth-child(3){transform:translateX(10px) rotate(3deg)}.arches:hover img:nth-child(2){transform:translateY(-10px)}
+.sh h2{position:relative;display:inline-block}.sh h2:after{content:"";display:block;height:2px;background:var(--gold);margin:14px auto 0;width:80px;transform:scaleX(0);transition:transform 1.2s .4s cubic-bezier(.7,0,.2,1)}.sh h2.in:after{transform:none}
+.cats a img,.prod img{transition:transform 1s cubic-bezier(.2,.7,.2,1)}.cats a{overflow:hidden}.cats a:hover img,.prod:hover img{transform:scale(1.05)}
+.cats a>img{display:block}.cats a{position:relative}
+.prod{position:relative}.prod .ph{overflow:hidden}
+.bridal ul li{opacity:0;transform:translateX(-14px);transition:.6s cubic-bezier(.2,.7,.2,1)}.bridal ul.in li{opacity:1;transform:none}
+.bridal ul.in li:nth-child(2){transition-delay:.12s}.bridal ul.in li:nth-child(3){transition-delay:.24s}.bridal ul.in li:nth-child(4){transition-delay:.36s}
+.bridal li:before{transform:scaleX(0);transform-origin:0;transition:transform .6s .3s}.bridal ul.in li:before{transform:none}
+.chips button{transition:background .3s,color .3s,transform .2s}.chips button:hover{transform:translateY(-2px)}
+.prod[hidden]{display:none}.prod{animation:pin .5s cubic-bezier(.2,.7,.2,1)}@keyframes pin{from{opacity:0;transform:translateY(16px)}}
+nav a{background:linear-gradient(var(--gold),var(--gold)) 0 100%/0 1px no-repeat;transition:background-size .4s}nav a:hover{background-size:100% 1px}
 header.nav .w{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:18px 0}
 .brand{text-decoration:none;text-align:center;font:600 30px "Cormorant Garamond",serif;line-height:1}
 .brand small{display:block;font:500 11px Jost,sans-serif;letter-spacing:.2em;color:var(--muted);margin-top:4px}
@@ -128,8 +184,8 @@ form.f .two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 <div class="bvbar" role="note"><div class="in"><span><b>Sample website</b> by Bytevarc<span class="t2"> · Ponnoolu Silks is a made-up business</span></span><span class="r"><a class="home" href="https://bytevarc.in/samples/">More samples</a><a class="get" href="https://wa.me/919496770894?text=Hi%20Bytevarc%2C%20I%20saw%20the%20textile%20shop%20sample%20at%20textiles.bytevarc.in.%20I%20want%20a%20website%20like%20this%20for%20my%20business." target="_blank" rel="noopener"><svg class="wa" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm4.5 12.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.6.3-.2.2-.8.8-.8 2s.8 2.3.9 2.5c.1.2 1.6 2.5 4 3.5 1.5.6 2 .7 2.8.6.4-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2 0-.1-.2-.2-.5-.3Z"/></svg> Get this website</a></span></div></div>
 <div class="kasavu"></div><header class="nav"><div class="w"><nav aria-label="Main"><button class="navtoggle" aria-expanded="false" aria-controls="m">Menu</button><ul id="m"><li><a href="/" aria-current=page>Home</a></li><li><a href="/collections">Sarees</a></li><li><a href="/bridal">Bridal</a></li><li><a href="/visit">Visit the shop</a></li></ul></nav>
 <a class="brand" href="/">Ponnoolu Silks<small>THRISSUR · SINCE 1978</small></a><a class="btn m hr" href="https://wa.me/919496770894?text=%5BSample%20site%20demo%5D%20Hi%20Ponnoolu%20Silks%2C%20I%27d%20like%20to%20see%20some%20sarees." target="_blank" rel="noopener"><svg class="wa" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm4.5 12.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.6.3-.2.2-.8.8-.8 2s.8 2.3.9 2.5c.1.2 1.6 2.5 4 3.5 1.5.6 2 .7 2.8.6.4-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2 0-.1-.2-.2-.5-.3Z"/></svg> Video call shopping</a></div></header><main>
-<section class="hero"><div class="w"><div><h1>Sarees woven for every occasion</h1><p>Kasavu, Kanchipuram and soft silk sarees in Thrissur since 1978. Can’t come to the shop? We’ll show you sarees on a WhatsApp video call.</p>
-<div class="acts"><a class="btn m" href="/collections">See sarees</a><a class="btn l" href="https://wa.me/919496770894?text=%5BSample%20site%20demo%5D%20Hi%20Ponnoolu%20Silks%2C%20I%27d%20like%20to%20see%20some%20sarees." target="_blank" rel="noopener"><svg class="wa" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm4.5 12.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.6.3-.2.2-.8.8-.8 2s.8 2.3.9 2.5c.1.2 1.6 2.5 4 3.5 1.5.6 2 .7 2.8.6.4-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2 0-.1-.2-.2-.5-.3Z"/></svg> Video call shopping</a></div></div>
+<section class="hero"><div class="w"><div><h1 data-split>Sarees woven for every occasion</h1><p class="hfade" style="--d:.8s">Kasavu, Kanchipuram and soft silk sarees in Thrissur since 1978. Can’t come to the shop? We’ll show you sarees on a WhatsApp video call.</p>
+<div class="acts hfade" style="--d:.95s"><a class="btn m" href="/collections">See sarees</a><a class="btn l" href="https://wa.me/919496770894?text=%5BSample%20site%20demo%5D%20Hi%20Ponnoolu%20Silks%2C%20I%27d%20like%20to%20see%20some%20sarees." target="_blank" rel="noopener"><svg class="wa" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm4.5 12.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.6.3-.2.2-.8.8-.8 2s.8 2.3.9 2.5c.1.2 1.6 2.5 4 3.5 1.5.6 2 .7 2.8.6.4-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2 0-.1-.2-.2-.5-.3Z"/></svg> Video call shopping</a></div></div>
 <div class="arches"><img src="https://images.unsplash.com/photo-1619516388835-2b60acc4049e?w=320&q=70&auto=format&fit=crop&h=528" srcset="https://images.unsplash.com/photo-1619516388835-2b60acc4049e?w=160&q=70&auto=format&fit=crop&h=264 160w, https://images.unsplash.com/photo-1619516388835-2b60acc4049e?w=320&q=70&auto=format&fit=crop&h=528 320w, https://images.unsplash.com/photo-1619516388835-2b60acc4049e?w=640&q=70&auto=format&fit=crop&h=1056 640w" sizes="22vw" width="320" height="528" alt="Kerala kasavu saree" fetchpriority="high" decoding="async"><img src="https://images.unsplash.com/photo-1678705730064-a7ecbab4b3fb?w=400&q=70&auto=format&fit=crop&h=600" srcset="https://images.unsplash.com/photo-1678705730064-a7ecbab4b3fb?w=200&q=70&auto=format&fit=crop&h=300 200w, https://images.unsplash.com/photo-1678705730064-a7ecbab4b3fb?w=400&q=70&auto=format&fit=crop&h=600 400w, https://images.unsplash.com/photo-1678705730064-a7ecbab4b3fb?w=800&q=70&auto=format&fit=crop&h=1200 800w" sizes="28vw" width="400" height="600" alt="White and red silk saree" fetchpriority="high" decoding="async"><img src="https://images.unsplash.com/photo-1617627143750-d86bc21e42bb?w=320&q=70&auto=format&fit=crop&h=528" srcset="https://images.unsplash.com/photo-1617627143750-d86bc21e42bb?w=160&q=70&auto=format&fit=crop&h=264 160w, https://images.unsplash.com/photo-1617627143750-d86bc21e42bb?w=320&q=70&auto=format&fit=crop&h=528 320w, https://images.unsplash.com/photo-1617627143750-d86bc21e42bb?w=640&q=70&auto=format&fit=crop&h=1056 640w" sizes="22vw" width="320" height="528" alt="Pink and orange soft silk saree" fetchpriority="high" decoding="async"></div></div></section>
 <section style="padding-top:0"><div class="w"><div class="sh"><h2>Shop by collection</h2></div><div class="cats"><a href="/collections"><img src="https://images.unsplash.com/photo-1619516388835-2b60acc4049e?w=380&q=70&auto=format&fit=crop&h=507" srcset="https://images.unsplash.com/photo-1619516388835-2b60acc4049e?w=190&q=70&auto=format&fit=crop&h=254 190w, https://images.unsplash.com/photo-1619516388835-2b60acc4049e?w=380&q=70&auto=format&fit=crop&h=507 380w, https://images.unsplash.com/photo-1619516388835-2b60acc4049e?w=760&q=70&auto=format&fit=crop&h=1014 760w" sizes="(max-width:920px) 50vw, 280px" width="380" height="507" alt="Kerala kasavu" loading="lazy" decoding="async"><h3>Kerala kasavu</h3><span>Set sarees & set mundu</span></a><a href="/collections"><img src="https://images.unsplash.com/photo-1610030469983-98e550d6193c?w=380&q=70&auto=format&fit=crop&h=507" srcset="https://images.unsplash.com/photo-1610030469983-98e550d6193c?w=190&q=70&auto=format&fit=crop&h=254 190w, https://images.unsplash.com/photo-1610030469983-98e550d6193c?w=380&q=70&auto=format&fit=crop&h=507 380w, https://images.unsplash.com/photo-1610030469983-98e550d6193c?w=760&q=70&auto=format&fit=crop&h=1014 760w" sizes="(max-width:920px) 50vw, 280px" width="380" height="507" alt="Pure silk" loading="lazy" decoding="async"><h3>Pure silk</h3><span>Kanchipuram, Banarasi, soft silk</span></a><a href="/bridal"><img src="https://images.unsplash.com/photo-1679006831648-7c9ea12e5807?w=380&q=70&auto=format&fit=crop&h=507" srcset="https://images.unsplash.com/photo-1679006831648-7c9ea12e5807?w=190&q=70&auto=format&fit=crop&h=254 190w, https://images.unsplash.com/photo-1679006831648-7c9ea12e5807?w=380&q=70&auto=format&fit=crop&h=507 380w, https://images.unsplash.com/photo-1679006831648-7c9ea12e5807?w=760&q=70&auto=format&fit=crop&h=1014 760w" sizes="(max-width:920px) 50vw, 280px" width="380" height="507" alt="Bridal" loading="lazy" decoding="async"><h3>Bridal</h3><span>Wedding & engagement</span></a><a href="/collections"><img src="https://images.unsplash.com/photo-1610030469668-8e9f641aaf27?w=380&q=70&auto=format&fit=crop&h=507" srcset="https://images.unsplash.com/photo-1610030469668-8e9f641aaf27?w=190&q=70&auto=format&fit=crop&h=254 190w, https://images.unsplash.com/photo-1610030469668-8e9f641aaf27?w=380&q=70&auto=format&fit=crop&h=507 380w, https://images.unsplash.com/photo-1610030469668-8e9f641aaf27?w=760&q=70&auto=format&fit=crop&h=1014 760w" sizes="(max-width:920px) 50vw, 280px" width="380" height="507" alt="Daily wear" loading="lazy" decoding="async"><h3>Daily wear</h3><span>Cotton, crepe, organza</span></a></div></div></section>
 <section class="bridal"><div class="w"><img src="https://images.unsplash.com/photo-1679006831648-7c9ea12e5807?w=600&q=70&auto=format&fit=crop&h=750" srcset="https://images.unsplash.com/photo-1679006831648-7c9ea12e5807?w=300&q=70&auto=format&fit=crop&h=375 300w, https://images.unsplash.com/photo-1679006831648-7c9ea12e5807?w=600&q=70&auto=format&fit=crop&h=750 600w, https://images.unsplash.com/photo-1679006831648-7c9ea12e5807?w=1200&q=70&auto=format&fit=crop&h=1500 1200w" sizes="(max-width:920px) 100vw, 560px" width="600" height="750" alt="Bride in a mint tissue silk saree with temple jewellery" loading="lazy" decoding="async">
@@ -151,5 +207,31 @@ document.querySelectorAll('form[data-wa]').forEach(f=>f.addEventListener('submit
 const lines=[f.dataset.wa];f.querySelectorAll('[name]').forEach(el=>{if(el.value.trim())lines.push(el.dataset.label+': '+el.value.trim())});
 window.open('https://wa.me/919496770894?text='+encodeURIComponent(lines.join('\n')),'_blank','noopener')}));
 document.querySelectorAll('.navtoggle').forEach(b=>b.addEventListener('click',()=>{const n=document.getElementById(b.getAttribute('aria-controls'));const o=b.getAttribute('aria-expanded')==='true';b.setAttribute('aria-expanded',!o);n.classList.toggle('open',!o)}));
+</script>
+<script>window.REVEAL='.sh h2,.sh p,.cats a,.bridal .w>div>h2,.bridal .w>div>p,.bridal .w>div>a,.bridal ul,.loom>div>*,.voices blockquote,.prod,.steps li,.vg>*,.pt h1,.pt p,.chips,footer .w>div';window.WIPE='.bridal .w>img,.loom>img';window.COUNT='.loom dt'</script>
+<script>
+(()=>{const H=document.documentElement;const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const bar=document.createElement('div');bar.className='prog';document.body.appendChild(bar);
+if(rm){H.classList.add('ready');return}
+H.classList.add('mo');
+// split hero heading into words
+document.querySelectorAll('[data-split]').forEach(h=>{let i=0;const walk=n=>{[...n.childNodes].forEach(c=>{if(c.nodeType===3){const f=document.createDocumentFragment();c.textContent.split(/(\s+)/).forEach(t=>{if(!t)return;if(/^\s+$/.test(t)){f.append(t);return}const o=document.createElement('span');o.className='wd';const s=document.createElement('span');s.textContent=t;s.style.setProperty('--d',(0.12+i++*0.07)+'s');o.append(s);f.append(o)});c.replaceWith(f)}else if(c.nodeType===1)walk(c)})};walk(h)});
+// auto-tag reveals
+const SEL=window.REVEAL||'';
+document.querySelectorAll(SEL).forEach(el=>{if(el.closest('[data-noreveal]'))return;if(!el.hasAttribute('data-r'))el.setAttribute('data-r','');const sib=[...el.parentElement.children].filter(x=>x.matches(SEL));const k=sib.indexOf(el);el.style.setProperty('--d',(Math.min(k,6)*0.09)+'s')});
+document.querySelectorAll(window.WIPE||'_').forEach(el=>el.classList.add('wipe'));
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);if(e.target._count)e.target._count()}}),{rootMargin:'0px 0px -8% 0px',threshold:.08});
+document.querySelectorAll('[data-r],.wipe').forEach(el=>io.observe(el));
+// counters
+document.querySelectorAll(window.COUNT||'_').forEach(el=>{const t=el.textContent;const m=t.match(/[\d,.]+/);if(!m)return;const raw=m[0];const n=parseFloat(raw.replace(/,/g,''));if(!n)return;const dec=(raw.split('.')[1]||'').length;const pre=t.slice(0,m.index),post=t.slice(m.index+raw.length);const fmt=v=>dec?v.toFixed(dec):Math.round(v).toLocaleString('en-IN');el.textContent=pre+fmt(0)+post;el._count=()=>{const t0=performance.now(),D=1600;const f=now=>{const p=Math.min(1,(now-t0)/D);el.textContent=pre+fmt(n*(1-Math.pow(1-p,4)))+post;if(p<1)requestAnimationFrame(f)};requestAnimationFrame(f)};if(!el.hasAttribute('data-r'))el.setAttribute('data-r','');io.observe(el)});
+// parallax + progress + header state
+const px=[...document.querySelectorAll('[data-px]')];let tick=false;
+const upd=()=>{tick=false;const y=scrollY,h=innerHeight;const max=document.documentElement.scrollHeight-h;bar.style.transform='scaleX('+(max>0?y/max:0)+')';document.body.classList.toggle('scrolled',y>40);
+px.forEach(el=>{const r=el.parentElement.getBoundingClientRect();if(r.bottom<0||r.top>h)return;const sp=parseFloat(el.dataset.px)||.15;el.style.transform='translate3d(0,'+((r.top+r.height/2-h/2)*-sp).toFixed(1)+'px,0) scale('+(1+sp)+')'})};
+addEventListener('scroll',()=>{if(!tick){tick=true;requestAnimationFrame(upd)}},{passive:true});upd();
+// tilt on [data-tilt]
+document.querySelectorAll('[data-tilt]').forEach(el=>{el.style.transition='transform .4s cubic-bezier(.2,.7,.2,1)';el.addEventListener('pointermove',e=>{const r=el.getBoundingClientRect();const x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;el.style.transform=`perspective(900px) rotateY(${x*8}deg) rotateX(${-y*8}deg)`});el.addEventListener('pointerleave',()=>el.style.transform='')});
+requestAnimationFrame(()=>requestAnimationFrame(()=>H.classList.add('ready')));
+})();
 </script>
 </body></html>
