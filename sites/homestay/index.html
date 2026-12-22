@@ -34,6 +34,46 @@ iframe{max-width:100%}
 .navtoggle{display:none}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 
+/* ---------- motion layer ---------- */
+@view-transition{navigation:auto}
+::view-transition-old(root){animation:vt-out .35s cubic-bezier(.4,0,.2,1) both}
+::view-transition-new(root){animation:vt-in .55s cubic-bezier(.2,.7,.2,1) both}
+@keyframes vt-out{to{opacity:0;transform:translateY(-14px) scale(.99);filter:blur(4px)}}
+@keyframes vt-in{from{opacity:0;transform:translateY(22px)}}
+.prog{position:fixed;top:0;left:0;height:3px;width:100%;transform-origin:0 50%;transform:scaleX(0);background:var(--accent,#2EE6A6);z-index:100;pointer-events:none}
+html.mo [data-r]{opacity:0;transform:translateY(34px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s)}
+html.mo [data-r].in{opacity:1;transform:none}
+html.mo [data-r="l"]{transform:translateX(-40px)}html.mo [data-r="r"]{transform:translateX(40px)}
+html.mo [data-r="z"]{transform:scale(.92)}
+html.mo .wipe{clip-path:inset(0 0 100% 0);transition:clip-path 1.3s cubic-bezier(.7,0,.2,1)}
+html.mo .wipe.in{clip-path:inset(0 0 0 0)}
+html.mo .wipe img{transform:scale(1.18);transition:transform 1.8s cubic-bezier(.2,.7,.2,1)}
+html.mo .wipe.in img{transform:scale(1)}
+html,body{overflow-x:clip}
+.wd{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.08em;margin-bottom:-.08em}
+.wd>span{display:inline-block;transform:translateY(110%) rotate(4deg);transition:transform 1s cubic-bezier(.2,.8,.2,1);transition-delay:var(--d,0s)}
+html.ready .wd>span{transform:none}
+html:not(.mo) .wd>span{transform:none}
+.hfade{opacity:0;transform:translateY(18px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,.5s)}
+html.ready .hfade,html:not(.mo) .hfade{opacity:1;transform:none}
+.zoomwrap{overflow:hidden}
+.zoomwrap img{transition:transform .9s cubic-bezier(.2,.7,.2,1)}
+.zoomwrap:hover img{transform:scale(1.06)}
+.btn{transition:transform .25s cubic-bezier(.2,.7,.2,1),box-shadow .25s,background-color .25s,color .25s;will-change:transform}
+.btn:hover{transform:translateY(-3px);box-shadow:0 10px 24px -8px rgba(0,0,0,.35)}
+.btn:active{transform:translateY(0) scale(.97)}
+.btn .wa{transition:transform .35s cubic-bezier(.3,1.6,.5,1)}.btn:hover .wa{transform:rotate(-14deg) scale(1.15)}
+header.nav{transition:box-shadow .3s,background-color .3s,transform .4s cubic-bezier(.2,.7,.2,1)}
+body.scrolled header.nav{box-shadow:0 8px 30px -12px rgba(0,0,0,.25)}
+.fab{animation:fabin .7s 1.2s cubic-bezier(.3,1.5,.5,1) both}
+.fab:after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:0 0 0 0 rgba(37,211,102,.6);animation:ping 2.4s 2s infinite}
+@keyframes fabin{from{transform:translateY(120px) scale(.6)}}
+@keyframes ping{70%{box-shadow:0 0 0 16px rgba(37,211,102,0)}100%{box-shadow:0 0 0 0 rgba(37,211,102,0)}}
+.marq{display:flex;width:max-content;animation:marq 28s linear infinite}
+.marq:hover{animation-play-state:paused}
+@keyframes marq{to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){html.mo [data-r],html.mo .wipe,html.mo .wipe img{opacity:1!important;transform:none!important;clip-path:none!important}.marq{animation:none}}
+
 :root{--ink:#18231D;--green:#1E3A2B;--lat:#A3432B;--gold:#E8B04B;--wash:#E9EDE4;--muted:#55635A;--line:#CBD3C6;--focus:#A3432B}
 body{font:400 17px/1.65 Figtree,system-ui,sans-serif;color:var(--ink);background:var(--wash)}
 h1,h2,h3{font-family:"Young Serif",Georgia,serif;font-weight:400;line-height:1.1;letter-spacing:-.005em}
@@ -49,7 +89,16 @@ nav a[aria-current]{border-color:var(--gold)}
 .btn{display:inline-flex;align-items:center;gap:8px;font:700 15px Figtree,sans-serif;text-decoration:none;padding:13px 20px;border-radius:6px;border:0;cursor:pointer}
 .btn.p{background:var(--gold);color:#2A1D05}.btn.g{background:var(--green);color:#fff}.btn.o{background:transparent;color:inherit;box-shadow:inset 0 0 0 2px currentColor}
 .hero{background:var(--green);position:relative;min-height:min(92vh,820px);display:flex;align-items:flex-end;color:#fff;overflow:hidden}
-.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;animation:kb 22s ease-out both}
+@keyframes kb{from{transform:scale(1.18) translateY(-2%)}to{transform:scale(1)}}
+.ripple{position:absolute;left:0;right:0;bottom:0;height:120px;z-index:1;opacity:.35;pointer-events:none}
+.ripple path{animation:rip 7s ease-in-out infinite alternate}.ripple path:nth-child(2){animation-duration:9s;animation-delay:-3s}
+@keyframes rip{to{transform:translateX(-60px)}}
+.tl div:before{transition:transform .6s cubic-bezier(.3,1.6,.5,1) calc(var(--d) + .6s);transform:scale(0)}.tl div.in:before{transform:scale(1)}
+.tl div.in:before{box-shadow:0 0 0 0 rgba(232,176,75,.6);animation:dot 2.6s 2s infinite}@keyframes dot{70%{box-shadow:0 0 0 12px rgba(232,176,75,0)}}
+.room{transition:transform .4s,box-shadow .4s}.room:hover{box-shadow:0 30px 50px -24px rgba(20,40,28,.45)}
+.strip img{transition:transform .9s cubic-bezier(.2,.7,.2,1),filter .6s}.strip:hover img{filter:saturate(.7) brightness(.85)}.strip img:hover{filter:none;transform:scale(1.03);z-index:2;position:relative}
+.brand svg{transition:transform .6s cubic-bezier(.3,1.6,.5,1)}.brand:hover svg{transform:rotate(-12deg) scale(1.1)}
 .hero:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,20,14,.55) 0,rgba(10,20,14,0) 28%,rgba(10,20,14,.15) 55%,rgba(10,20,14,.82) 100%)}
 .hero .w{position:relative;z-index:2;padding-bottom:36px}
 .hero .place{font-weight:600;letter-spacing:.02em;opacity:.92;margin-bottom:10px}
@@ -80,6 +129,7 @@ section{padding:clamp(64px,9vw,112px) 0}
 .room .pr a{font-weight:700;color:var(--lat)}
 .day{background:var(--green);color:#EAF0E6}
 .day h2{color:#fff}
+.tl{position:relative}.tl:after{content:"";position:absolute;left:0;right:0;top:-2px;height:2px;background:var(--gold);transform:scaleX(var(--tl,0));transform-origin:0 50%;transition:transform 2s cubic-bezier(.6,0,.2,1)}.tl.in{--tl:1}
 .tl{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:40px;border-top:2px solid rgba(232,176,75,.6)}
 .tl div{padding:22px 22px 0 0;position:relative}
 .tl div:before{content:"";position:absolute;top:-8px;left:0;width:14px;height:14px;border-radius:50%;background:var(--gold)}
@@ -152,9 +202,10 @@ form.f .two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 <nav aria-label="Main"><button class="navtoggle" aria-expanded="false" aria-controls="m">Menu</button><ul id="m"><li><a href="/" aria-current=page>Home</a></li><li><a href="/rooms">Rooms & rates</a></li><li><a href="/stay">Gallery & things to do</a></li><li><a href="/contact">Contact</a></li></ul></nav>
 <a class="btn p" href="https://wa.me/919496770894?text=%5BSample%20site%20demo%5D%20Hi%20Kayal%20Veedu%2C%20I%27d%20like%20to%20check%20room%20availability." target="_blank" rel="noopener"><svg class="wa" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm4.5 12.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.6.3-.2.2-.8.8-.8 2s.8 2.3.9 2.5c.1.2 1.6 2.5 4 3.5 1.5.6 2 .7 2.8.6.4-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2 0-.1-.2-.2-.5-.3Z"/></svg> Check dates</a></div></header>
 <main>
-<section class="hero" style="padding:0"><img src="https://images.unsplash.com/photo-1677559401235-fe6d5ba9a4df?w=1600&q=70&auto=format&fit=crop&h=1000" srcset="https://images.unsplash.com/photo-1677559401235-fe6d5ba9a4df?w=800&q=70&auto=format&fit=crop&h=500 800w, https://images.unsplash.com/photo-1677559401235-fe6d5ba9a4df?w=1600&q=70&auto=format&fit=crop&h=1000 1600w, https://images.unsplash.com/photo-1677559401235-fe6d5ba9a4df?w=2000&q=70&auto=format&fit=crop&h=1250 2000w" sizes="100vw" width="1600" height="1000" alt="Kayal Veedu, a traditional tiled-roof Kerala house in a coconut garden" fetchpriority="high" decoding="async">
-<div class="w"><p class="place">Kumarakom · Vembanad backwaters</p><h1>Stay in a real Kerala home</h1>
-<form class="book" data-wa="[Sample site demo] Hi Kayal Veedu, please check availability:">
+<section class="hero" style="padding:0"><img class="kb" src="https://images.unsplash.com/photo-1677559401235-fe6d5ba9a4df?w=1600&q=70&auto=format&fit=crop&h=1000" srcset="https://images.unsplash.com/photo-1677559401235-fe6d5ba9a4df?w=800&q=70&auto=format&fit=crop&h=500 800w, https://images.unsplash.com/photo-1677559401235-fe6d5ba9a4df?w=1600&q=70&auto=format&fit=crop&h=1000 1600w, https://images.unsplash.com/photo-1677559401235-fe6d5ba9a4df?w=2000&q=70&auto=format&fit=crop&h=1250 2000w" sizes="100vw" width="1600" height="1000" alt="Kayal Veedu, a traditional tiled-roof Kerala house in a coconut garden" fetchpriority="high" decoding="async">
+<svg class="ripple" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true"><path d="M-80 60 Q 100 30 280 60 T 640 60 T 1000 60 T 1360 60 T 1720 60 V120 H-80Z" fill="#E9EDE4" opacity=".5"/><path d="M-80 80 Q 140 55 340 80 T 740 80 T 1140 80 T 1540 80 V120 H-80Z" fill="#E9EDE4" opacity=".6"/></svg>
+<div class="w"><p class="place hfade" style="--d:.1s">Kumarakom · Vembanad backwaters</p><h1 data-split>Stay in a real Kerala home</h1>
+<form class="book hfade" style="--d:.9s" data-wa="[Sample site demo] Hi Kayal Veedu, please check availability:">
 <label>Check-in<input type="date" name="in" data-label="Check-in" required></label>
 <label>Check-out<input type="date" name="out" data-label="Check-out" required></label>
 <label>Guests<select name="g" data-label="Guests"><option>2 adults</option><option>2 adults + 1 child</option><option>Family of 4</option><option>Group of 6+</option></select></label>
@@ -165,7 +216,7 @@ form.f .two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 <p><a class="btn g" href="/rooms" style="margin-top:12px">See rooms & rates</a></p></div>
 <div class="facts"><div><b>3</b><span>rooms only, so it never feels crowded</span></div><div><b>2 min</b><span>walk to our private jetty</span></div><div><b>4.9</b><span>average from 210 guest reviews</span></div><div><b>12 km</b><span>from Kottayam railway station</span></div></div></div></section>
 
-<section style="padding-top:0"><div class="w"><div class="head"><h2>Rooms</h2><a class="btn o" href="/rooms">All details</a></div><div class="rooms"><article class="room"><img src="https://images.unsplash.com/photo-1625721838087-c46e51c89558?w=600&q=70&auto=format&fit=crop&h=450" srcset="https://images.unsplash.com/photo-1625721838087-c46e51c89558?w=300&q=70&auto=format&fit=crop&h=225 300w, https://images.unsplash.com/photo-1625721838087-c46e51c89558?w=600&q=70&auto=format&fit=crop&h=450 600w, https://images.unsplash.com/photo-1625721838087-c46e51c89558?w=1200&q=70&auto=format&fit=crop&h=900 1200w" sizes="(max-width:900px) 100vw, 380px" width="600" height="450" alt="Kayal Room" loading="lazy" decoding="async"><div class="b"><h3>Kayal Room</h3><p>Lake-facing, the original bedroom of the house with a teak four-poster and a private verandah.</p><div class="pr"><span><b>₹4,200</b> <small>/ night</small></span><a href="/rooms">Details</a></div></div></article><article class="room"><img src="https://images.unsplash.com/photo-1765547090903-348b711f0eee?w=600&q=70&auto=format&fit=crop&h=450" srcset="https://images.unsplash.com/photo-1765547090903-348b711f0eee?w=300&q=70&auto=format&fit=crop&h=225 300w, https://images.unsplash.com/photo-1765547090903-348b711f0eee?w=600&q=70&auto=format&fit=crop&h=450 600w, https://images.unsplash.com/photo-1765547090903-348b711f0eee?w=1200&q=70&auto=format&fit=crop&h=900 1200w" sizes="(max-width:900px) 100vw, 380px" width="600" height="450" alt="Thatched Cottage" loading="lazy" decoding="async"><div class="b"><h3>Thatched Cottage</h3><p>A separate cottage in the coconut garden. Quiet, cool and closest to the canoe jetty.</p><div class="pr"><span><b>₹3,600</b> <small>/ night</small></span><a href="/rooms">Details</a></div></div></article><article class="room"><img src="https://images.unsplash.com/photo-1768487422639-7ba3900d0f02?w=600&q=70&auto=format&fit=crop&h=450" srcset="https://images.unsplash.com/photo-1768487422639-7ba3900d0f02?w=300&q=70&auto=format&fit=crop&h=225 300w, https://images.unsplash.com/photo-1768487422639-7ba3900d0f02?w=600&q=70&auto=format&fit=crop&h=450 600w, https://images.unsplash.com/photo-1768487422639-7ba3900d0f02?w=1200&q=70&auto=format&fit=crop&h=900 1200w" sizes="(max-width:900px) 100vw, 380px" width="600" height="450" alt="Family Suite" loading="lazy" decoding="async"><div class="b"><h3>Family Suite</h3><p>Two connected rooms upstairs with wooden floors. Good for families and small groups.</p><div class="pr"><span><b>₹6,500</b> <small>/ night</small></span><a href="/rooms">Details</a></div></div></article></div></div></section>
+<section style="padding-top:0"><div class="w"><div class="head"><h2>Rooms</h2><a class="btn o" href="/rooms">All details</a></div><div class="rooms"><article class="room" data-tilt><div class="zoomwrap"><img src="https://images.unsplash.com/photo-1625721838087-c46e51c89558?w=600&q=70&auto=format&fit=crop&h=450" srcset="https://images.unsplash.com/photo-1625721838087-c46e51c89558?w=300&q=70&auto=format&fit=crop&h=225 300w, https://images.unsplash.com/photo-1625721838087-c46e51c89558?w=600&q=70&auto=format&fit=crop&h=450 600w, https://images.unsplash.com/photo-1625721838087-c46e51c89558?w=1200&q=70&auto=format&fit=crop&h=900 1200w" sizes="(max-width:900px) 100vw, 380px" width="600" height="450" alt="Kayal Room" loading="lazy" decoding="async"></div><div class="b"><h3>Kayal Room</h3><p>Lake-facing, the original bedroom of the house with a teak four-poster and a private verandah.</p><div class="pr"><span><b>₹4,200</b> <small>/ night</small></span><a href="/rooms">Details</a></div></div></article><article class="room" data-tilt><div class="zoomwrap"><img src="https://images.unsplash.com/photo-1765547090903-348b711f0eee?w=600&q=70&auto=format&fit=crop&h=450" srcset="https://images.unsplash.com/photo-1765547090903-348b711f0eee?w=300&q=70&auto=format&fit=crop&h=225 300w, https://images.unsplash.com/photo-1765547090903-348b711f0eee?w=600&q=70&auto=format&fit=crop&h=450 600w, https://images.unsplash.com/photo-1765547090903-348b711f0eee?w=1200&q=70&auto=format&fit=crop&h=900 1200w" sizes="(max-width:900px) 100vw, 380px" width="600" height="450" alt="Thatched Cottage" loading="lazy" decoding="async"></div><div class="b"><h3>Thatched Cottage</h3><p>A separate cottage in the coconut garden. Quiet, cool and closest to the canoe jetty.</p><div class="pr"><span><b>₹3,600</b> <small>/ night</small></span><a href="/rooms">Details</a></div></div></article><article class="room" data-tilt><div class="zoomwrap"><img src="https://images.unsplash.com/photo-1768487422639-7ba3900d0f02?w=600&q=70&auto=format&fit=crop&h=450" srcset="https://images.unsplash.com/photo-1768487422639-7ba3900d0f02?w=300&q=70&auto=format&fit=crop&h=225 300w, https://images.unsplash.com/photo-1768487422639-7ba3900d0f02?w=600&q=70&auto=format&fit=crop&h=450 600w, https://images.unsplash.com/photo-1768487422639-7ba3900d0f02?w=1200&q=70&auto=format&fit=crop&h=900 1200w" sizes="(max-width:900px) 100vw, 380px" width="600" height="450" alt="Family Suite" loading="lazy" decoding="async"></div><div class="b"><h3>Family Suite</h3><p>Two connected rooms upstairs with wooden floors. Good for families and small groups.</p><div class="pr"><span><b>₹6,500</b> <small>/ night</small></span><a href="/rooms">Details</a></div></div></article></div></div></section>
 
 <section class="day"><div class="w"><h2 style="font-size:clamp(30px,4vw,48px)">A day at Kayal Veedu</h2>
 <div class="tl"><div><time>6:30 am</time><h3>Canoe at sunrise</h3><p>Paddle out with Babu chettan while the lake is still and the birds are out.</p></div>
@@ -192,5 +243,31 @@ document.querySelectorAll('form[data-wa]').forEach(f=>f.addEventListener('submit
 const lines=[f.dataset.wa];f.querySelectorAll('[name]').forEach(el=>{if(el.value.trim())lines.push(el.dataset.label+': '+el.value.trim())});
 window.open('https://wa.me/919496770894?text='+encodeURIComponent(lines.join('\n')),'_blank','noopener')}));
 document.querySelectorAll('.navtoggle').forEach(b=>b.addEventListener('click',()=>{const n=document.getElementById(b.getAttribute('aria-controls'));const o=b.getAttribute('aria-expanded')==='true';b.setAttribute('aria-expanded',!o);n.classList.toggle('open',!o)}));
+</script>
+<script>window.REVEAL='.intro>div>*,.facts>div,.head,.rooms>*,.day h2,.tl,.tl>div,.strip>img,.quotes>*,section h2,.cta,.rrow,.note,.gal figure,.exp>div,.ct>*,.ph h1,.ph p,footer .w>div';window.WIPE='.strip img:first-child';window.COUNT='.facts b'</script>
+<script>
+(()=>{const H=document.documentElement;const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const bar=document.createElement('div');bar.className='prog';document.body.appendChild(bar);
+if(rm){H.classList.add('ready');return}
+H.classList.add('mo');
+// split hero heading into words
+document.querySelectorAll('[data-split]').forEach(h=>{let i=0;const walk=n=>{[...n.childNodes].forEach(c=>{if(c.nodeType===3){const f=document.createDocumentFragment();c.textContent.split(/(\s+)/).forEach(t=>{if(!t)return;if(/^\s+$/.test(t)){f.append(t);return}const o=document.createElement('span');o.className='wd';const s=document.createElement('span');s.textContent=t;s.style.setProperty('--d',(0.12+i++*0.07)+'s');o.append(s);f.append(o)});c.replaceWith(f)}else if(c.nodeType===1)walk(c)})};walk(h)});
+// auto-tag reveals
+const SEL=window.REVEAL||'';
+document.querySelectorAll(SEL).forEach(el=>{if(el.closest('[data-noreveal]'))return;if(!el.hasAttribute('data-r'))el.setAttribute('data-r','');const sib=[...el.parentElement.children].filter(x=>x.matches(SEL));const k=sib.indexOf(el);el.style.setProperty('--d',(Math.min(k,6)*0.09)+'s')});
+document.querySelectorAll(window.WIPE||'_').forEach(el=>el.classList.add('wipe'));
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);if(e.target._count)e.target._count()}}),{rootMargin:'0px 0px -8% 0px',threshold:.08});
+document.querySelectorAll('[data-r],.wipe').forEach(el=>io.observe(el));
+// counters
+document.querySelectorAll(window.COUNT||'_').forEach(el=>{const t=el.textContent;const m=t.match(/[\d,.]+/);if(!m)return;const raw=m[0];const n=parseFloat(raw.replace(/,/g,''));if(!n)return;const dec=(raw.split('.')[1]||'').length;const pre=t.slice(0,m.index),post=t.slice(m.index+raw.length);const fmt=v=>dec?v.toFixed(dec):Math.round(v).toLocaleString('en-IN');el.textContent=pre+fmt(0)+post;el._count=()=>{const t0=performance.now(),D=1600;const f=now=>{const p=Math.min(1,(now-t0)/D);el.textContent=pre+fmt(n*(1-Math.pow(1-p,4)))+post;if(p<1)requestAnimationFrame(f)};requestAnimationFrame(f)};if(!el.hasAttribute('data-r'))el.setAttribute('data-r','');io.observe(el)});
+// parallax + progress + header state
+const px=[...document.querySelectorAll('[data-px]')];let tick=false;
+const upd=()=>{tick=false;const y=scrollY,h=innerHeight;const max=document.documentElement.scrollHeight-h;bar.style.transform='scaleX('+(max>0?y/max:0)+')';document.body.classList.toggle('scrolled',y>40);
+px.forEach(el=>{const r=el.parentElement.getBoundingClientRect();if(r.bottom<0||r.top>h)return;const sp=parseFloat(el.dataset.px)||.15;el.style.transform='translate3d(0,'+((r.top+r.height/2-h/2)*-sp).toFixed(1)+'px,0) scale('+(1+sp)+')'})};
+addEventListener('scroll',()=>{if(!tick){tick=true;requestAnimationFrame(upd)}},{passive:true});upd();
+// tilt on [data-tilt]
+document.querySelectorAll('[data-tilt]').forEach(el=>{el.style.transition='transform .4s cubic-bezier(.2,.7,.2,1)';el.addEventListener('pointermove',e=>{const r=el.getBoundingClientRect();const x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;el.style.transform=`perspective(900px) rotateY(${x*8}deg) rotateX(${-y*8}deg)`});el.addEventListener('pointerleave',()=>el.style.transform='')});
+requestAnimationFrame(()=>requestAnimationFrame(()=>H.classList.add('ready')));
+})();
 </script>
 </body></html>
