@@ -131,7 +131,7 @@ section.s{padding:clamp(90px,13vw,180px) 0}
 .tile h3{font-size:clamp(24px,2.2vw,34px);margin-bottom:8px}
 .tile p{color:rgba(255,255,255,.72);font-size:15.5px;max-width:40ch}
 .tile .ic{width:46px;height:46px;border-radius:14px;background:rgba(var(--acr),.15);color:var(--ac);display:grid;place-items:center;font-size:22px;margin-bottom:auto}
-.tile .big-n{font-family:var(--disp);font-size:clamp(60px,7vw,110px);color:var(--ac);line-height:1;margin-bottom:auto}
+.tile .big-n{white-space:nowrap;font-family:var(--disp);font-size:clamp(52px,5.6vw,96px);color:var(--ac);line-height:1;margin-bottom:auto}
 @media (max-width:899px){.bento{grid-template-columns:1fr 1fr}.tile.big{grid-column:span 2;grid-row:span 1;min-height:340px}.tile.wide{grid-column:span 2}.tile.tall{grid-row:span 1}}
 @media (max-width:560px){.bento{grid-template-columns:1fr}.tile.big,.tile.wide{grid-column:auto}}
 /* stack */
@@ -291,7 +291,7 @@ if(document.querySelector('.phero')){gsap.to('.phero .hero-media img',{yPercent:
 const mm=gsap.matchMedia();
 mm.add('(min-width: 900px)',()=>{document.querySelectorAll('.hz').forEach(s=>{const tr=s.querySelector('.hz-track');const dist=()=>Math.max(0,tr.scrollWidth-innerWidth+48);gsap.to(tr,{x:()=>-dist(),ease:'none',scrollTrigger:{trigger:s,start:'top top',end:()=>'+='+dist(),pin:true,scrub:1,invalidateOnRefresh:true,anticipatePin:1}});s.querySelectorAll('.hz-card img').forEach(i=>gsap.fromTo(i,{scale:1.25},{scale:1,ease:'none',scrollTrigger:{trigger:s,start:'top top',end:()=>'+='+dist(),scrub:true}}))})});
 // stacking cards
-const sc=gsap.utils.toArray('.sc');sc.forEach((c,i)=>{if(i===sc.length-1)return;gsap.to(c,{scale:.9-.0*(i),filter:'brightness(.55)',ease:'none',scrollTrigger:{trigger:sc[i+1],start:'top bottom',end:'top '+(110+(i+1)*22)+'px',scrub:true}})});
+const sc=gsap.utils.toArray('.sc');sc.forEach((c,i)=>{if(i===sc.length-1)return;const top=parseFloat(getComputedStyle(c).top)||110;gsap.to(c,{scale:.92,filter:'brightness(.6)',ease:'none',scrollTrigger:{trigger:c,start:'top '+top+'px',end:()=>'+='+c.offsetHeight,scrub:true,invalidateOnRefresh:true}})});
 // marquee velocity skew
 const mq=document.querySelectorAll('.mq .tr');if(mq.length){let sk=gsap.quickTo(mq,'skewX',{duration:.5,ease:'power3'});ScrollTrigger.create({onUpdate:s=>sk(gsap.utils.clamp(-12,12,s.getVelocity()/-300))})}
 // parallax images
