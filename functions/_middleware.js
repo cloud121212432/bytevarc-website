@@ -94,11 +94,15 @@ async function opensPage(ctx, url) {
 
 export async function onRequest(ctx) {
   const url = new URL(ctx.request.url);
-  const host = url.hostname.toLowerCase();
+  let host = url.hostname.toLowerCase();
+  // the wildcard Worker forwards *.bytevarc.in to bytevarc.pages.dev with the real host in X-BV-Host
+  const fwd = (ctx.request.headers.get("X-BV-Host") || "").toLowerCase();
+  const forwarded = host.endsWith(".pages.dev") && /^[a-z0-9-]+\.bytevarc\.in$/.test(fwd);
+  if (forwarded) { host = fwd; url.hostname = fwd; }
   if ((host === "bytevarc.in" || host === "www.bytevarc.in") && url.pathname === "/opens") return opensPage(ctx, url);
   const sub = host.endsWith(".bytevarc.in") ? host.slice(0, -".bytevarc.in".length) : "";
   const d = INFO[sub];
-  if (!d) return ctx.next();
+  if (!d) return forwarded ? Response.redirect("https://bytevarc.in/samples/", 302) : ctx.next();
   if (url.pathname === "/__bv/demo.js") {
     const t = new URL(url); t.pathname = "/bv-demo.js"; t.search = "";
     return ctx.env.ASSETS.fetch(new Request(t, ctx.request));
