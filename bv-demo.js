@@ -50,6 +50,7 @@
     ".bved [data-bved]:focus{outline:2px solid #5B3DF5;background:rgba(91,61,245,.08)}" +
     ".bvtb{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(14px + env(safe-area-inset-bottom));z-index:2147482000;background:#16133D;color:#fff;border-radius:999px;padding:8px 8px 8px 16px;display:flex;gap:8px;align-items:center;box-shadow:0 10px 30px rgba(0,0,0,.3);font:600 13.5px/1.2 system-ui,sans-serif;max-width:calc(100% - 24px)}" +
     ".bvtb button{border:0;border-radius:999px;padding:9px 14px;font:700 13.5px system-ui;cursor:pointer;white-space:nowrap}" +
+    ".bvx h2,.bvx p{text-align:left!important}.bvx .tag{display:table!important;float:none!important}.bvx .amt{text-align:center!important}.bvx .note{width:100%!important;max-width:none!important}.bvx .opt{text-align:left!important}" +
     ".bvtb .ok{background:#2EE6A6;color:#0b0b14}.bvtb .rs{background:rgba(255,255,255,.14);color:#fff}" +
     ".bved .fab{display:none!important}";
   var st = document.createElement("style"); st.textContent = css; document.head.appendChild(st);
@@ -83,8 +84,8 @@
   function openPanel() {
     var lang;
     if (isML) lang = '<a class="opt" href="' + otherLangHref() + '"><span class="ic">EN</span><span><b>Switch to English</b><span>See this same website in English.</span></span></a>';
-    else if (hasML) lang = '<a class="opt" href="' + otherLangHref() + '"><span class="ic" style="font-size:16px">മ</span><span><b>See it in Malayalam</b><span>The full website in Malayalam, with a switch for customers.</span></span></a>';
-    else lang = '<a class="opt" href="https://restaurant6.bytevarc.in/ml/"><span class="ic" style="font-size:16px">മ</span><span><b>Malayalam version</b><span>Any site can come in Malayalam too. Open an example.</span></span></a>';
+    else if (hasML) lang = '<a class="opt" href="' + otherLangHref() + '"><span class="ic" style="font-size:15px;font-weight:800">ML</span><span><b>See it in Malayalam</b><span>The full website in Malayalam, with a switch for customers.</span></span></a>';
+    else lang = '<a class="opt" href="https://restaurant6.bytevarc.in/ml/"><span class="ic" style="font-size:15px;font-weight:800">ML</span><span><b>Malayalam version</b><span>Any site can come in Malayalam too. Open an example.</span></span></a>';
     var s = sheet('<h2>Try what your website can do</h2><p>These work on any website we make.</p>' + lang +
       '<button class="opt" data-a="upi"><span class="ic">₹</span><span><b>Take payments by UPI</b><span>Customers pay advance or full amount from GPay, PhonePe or Paytm.</span></span></button>' +
       '<button class="opt" data-a="edit"><span class="ic">✎</span><span><b>Change it yourself</b><span>Edit prices, menu items or offers from your phone. Try it here.</span></span></button>' +
