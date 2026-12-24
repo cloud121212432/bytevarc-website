@@ -42,12 +42,68 @@ function recolour(h, col) {
   return h.replace("</head>", `<style>:root{--ac:#${col};--acr:${r},${g},${b};--onac:${on}}</style></head>`);
 }
 
+const OPENS_HASH = "590eb4be4897d7186ebd11e5a604bb26992d00a85b4d5a32008fe22decea8962";
+const DEMO_TAG = '<script src="/__bv/demo.js" defer></script>';
+
+async function seen(ctx, sub) {
+  if (ctx.request.method !== "POST") return new Response(null, { status: 405 });
+  const kv = ctx.env.BV_OPENS;
+  const name = clean(cookie(ctx.request, "bvn"), 40);
+  if (!kv || !name) return new Response(null, { status: 204 });
+  let b = {};
+  try { const t = await ctx.request.text(); if (t.length < 600) b = JSON.parse(t); } catch (e) {}
+  const ev = b.e === "wa" ? "wa" : "open";
+  const ts = Date.now();
+  const meta = { s: sub, n: name, t: clean(cookie(ctx.request, "bvt"), 30), e: ev, p: clean(String(b.p || "/"), 60), ts };
+  await kv.put("o:" + ts + ":" + Math.random().toString(36).slice(2, 8), "", { metadata: meta, expirationTtl: 60 * 60 * 24 * 120 });
+  return new Response(null, { status: 204 });
+}
+
+async function opensPage(ctx, url) {
+  const k = url.searchParams.get("k") || "";
+  const dg = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(k));
+  const hex = [...new Uint8Array(dg)].map(b => b.toString(16).padStart(2, "0")).join("");
+  if (!k || hex !== OPENS_HASH) return new Response("Not found", { status: 404 });
+  const kv = ctx.env.BV_OPENS;
+  const rows = {};
+  if (kv) {
+    let cursor, n = 0;
+    do {
+      const r = await kv.list({ prefix: "o:", cursor });
+      for (const k of r.keys) {
+        const m = k.metadata; if (!m) continue;
+        const id = m.s + "|" + m.n.toLowerCase();
+        const x = rows[id] || (rows[id] = { s: m.s, n: m.n, t: m.t, first: m.ts, last: m.ts, open: 0, wa: 0, pages: new Set() });
+        x.first = Math.min(x.first, m.ts); x.last = Math.max(x.last, m.ts);
+        if (m.e === "wa") x.wa++; else { x.open++; x.pages.add(m.p); }
+        if (m.t) x.t = m.t;
+      }
+      cursor = r.list_complete ? null : r.cursor;
+    } while (cursor && ++n < 10);
+  }
+  const fmt = ts => new Date(ts).toLocaleString("en-IN", { timeZone: "Asia/Kolkata", day: "numeric", month: "short", hour: "numeric", minute: "2-digit" });
+  const list = Object.values(rows).sort((a, b) => b.last - a.last);
+  const tr = list.map(x => `<tr${x.wa ? ' class="hot"' : ""}><td><b>${esc(x.n)}</b>${x.t ? "<br><small>" + esc(x.t) + "</small>" : ""}</td><td><a href="https://${esc(x.s)}.bytevarc.in/" target="_blank" rel="noopener">${esc(x.s)}</a></td><td>${x.open}</td><td>${x.wa ? "<b>Yes, " + x.wa + "×</b>" : "No"}</td><td>${fmt(x.last)}</td><td>${fmt(x.first)}</td><td><small>${[...x.pages].map(esc).join(", ")}</small></td></tr>`).join("");
+  const body = `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Preview opens — Bytevarc</title>
+<style>body{font:15px/1.5 system-ui,sans-serif;margin:0;background:#F5F6FB;color:#16133D}main{max-width:1100px;margin:auto;padding:24px 16px}h1{font-size:26px;margin:0 0 4px}p{color:#55557A;margin:0 0 18px}
+.tw{overflow-x:auto;background:#fff;border:1px solid #E3E4EF;border-radius:16px}table{border-collapse:collapse;width:100%;min-width:720px}th,td{text-align:left;padding:12px 14px;border-bottom:1px solid #E3E4EF;vertical-align:top}th{font-size:13px;color:#55557A}tr.hot td{background:#DDFBEF}small{color:#55557A}a{color:#4327D8}</style></head>
+<body><main><h1>Who opened their preview</h1><p>${list.length} shop${list.length === 1 ? "" : "s"} so far. Green rows tapped a WhatsApp button on their preview: call them first. Times are IST.</p>
+<div class="tw"><table><thead><tr><th>Shop</th><th>Sample</th><th>Visits</th><th>Tapped WhatsApp</th><th>Last seen</th><th>First seen</th><th>Pages</th></tr></thead><tbody>${tr || '<tr><td colspan="7">No opens yet. They show up here once someone opens a preview link you sent.</td></tr>'}</tbody></table></div></main></body></html>`;
+  return new Response(body, { headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "private, no-store", "X-Robots-Tag": "noindex" } });
+}
+
 export async function onRequest(ctx) {
   const url = new URL(ctx.request.url);
   const host = url.hostname.toLowerCase();
+  if ((host === "bytevarc.in" || host === "www.bytevarc.in") && url.pathname === "/opens") return opensPage(ctx, url);
   const sub = host.endsWith(".bytevarc.in") ? host.slice(0, -".bytevarc.in".length) : "";
   const d = INFO[sub];
   if (!d) return ctx.next();
+  if (url.pathname === "/__bv/demo.js") {
+    const t = new URL(url); t.pathname = "/bv-demo.js"; t.search = "";
+    return ctx.env.ASSETS.fetch(new Request(t, ctx.request));
+  }
+  if (url.pathname === "/__bv/seen") return seen(ctx, sub);
 
   // personalisation: query wins, then cookie; ?name= (empty) clears it
   const hasQ = url.searchParams.has("name");
@@ -79,11 +135,16 @@ export async function onRequest(ctx) {
   if (res.status === 404) return Response.redirect("https://" + host + "/", 302);
 
   const type = res.headers.get("Content-Type") || "";
-  if (!type.includes("text/html") || (!name && !hasQ && !col && !hasC)) return res;
+  if (!type.includes("text/html")) return res;
+  const plain = !name && !hasQ && !col && !hasC;
 
   const headers = new Headers(res.headers);
   headers.delete("Content-Length");
   headers.delete("ETag");
+  if (plain) {
+    const b = await res.text();
+    return new Response(b.replace("</body>", DEMO_TAG + "</body>"), { status: res.status, headers });
+  }
   headers.set("Cache-Control", "private, no-store");
   if (hasQ) {
     const opt = "; Path=/; Max-Age=2592000; Secure; SameSite=Lax";
@@ -94,5 +155,6 @@ export async function onRequest(ctx) {
   let body = await res.text();
   if (name) body = personalise(body, d, name, town);
   if (col) body = recolour(body, col);
+  body = body.replace("</body>", DEMO_TAG + "</body>");
   return new Response(body, { status: res.status, headers });
 }
