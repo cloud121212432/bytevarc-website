@@ -20,7 +20,36 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Manrope:wght@500;600;700;800&family=Syne:wght@700&family=Noto+Sans+Malayalam:wght@500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css?v=1797772785">
-</head>
+<style>
+.calc{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);gap:20px;align-items:start}
+.calc-list{background:var(--white);border:1px solid var(--line);border-radius:24px;padding:clamp(18px,3vw,28px)}
+.calc-row{display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:center;padding:16px 4px;border-top:1px solid var(--line)}
+.calc-row:first-child{border-top:0}
+.calc-row input[type=checkbox]{width:24px;height:24px;accent-color:var(--violet);padding:0}
+.calc-row b{display:block;font:700 17px/1.3 var(--display)}
+.calc-row span{color:var(--ink-2);font-size:15px;line-height:1.4;display:block}
+.calc-row .amt{font:700 17px var(--display);white-space:nowrap}
+.calc-row.base{cursor:default}
+.calc-row.base .tick{width:24px;height:24px;border-radius:6px;background:var(--violet);display:grid;place-items:center}
+.stepper{display:inline-flex;align-items:center;border:1.5px solid var(--line);border-radius:999px;overflow:hidden}
+.stepper button{width:38px;height:38px;border:0;background:var(--bg);font:700 20px var(--body);color:var(--ink);cursor:pointer}
+.stepper output{min-width:34px;text-align:center;font-weight:700}
+.calc-sum{position:sticky;top:96px;background:var(--ink);color:#fff;border-radius:24px;padding:clamp(22px,3vw,32px)}
+.calc-sum h3{color:#fff;font-size:20px}
+.calc-sum .total{font:800 clamp(44px,5vw,60px)/1 var(--display);letter-spacing:-.03em;margin:14px 0 4px}
+.calc-sum .sub{color:rgba(255,255,255,.7);font-size:15px}
+.calc-sum ul{list-style:none;margin:18px 0;display:grid;gap:6px;font-size:15px}
+.calc-sum li{display:flex;justify-content:space-between;gap:10px}
+.calc-sum label{display:flex;gap:10px;align-items:flex-start;margin:6px 0 18px;font-size:15px;line-height:1.45}
+.calc-sum label input{width:20px;height:20px;accent-color:var(--mint);padding:0;flex:none;margin-top:2px}
+.calc-sum .btn{width:100%;justify-content:center}
+.care{margin-top:20px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:center;background:var(--mint-soft);border-radius:24px;padding:clamp(24px,3.5vw,40px)}
+.care h3{font-size:26px}
+.care ul{margin-top:14px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 24px;padding-left:20px}
+.care .price{font:800 clamp(40px,4.5vw,56px)/1 var(--display);letter-spacing:-.03em;white-space:nowrap;text-align:right}
+.care .price small{display:block;font:600 16px var(--body);letter-spacing:0;color:var(--ink-2);margin-top:6px}
+@media (max-width:860px){.calc{grid-template-columns:1fr}.calc-sum{position:static}.care{grid-template-columns:1fr}.care .price{text-align:left}.care ul{grid-template-columns:1fr}}
+</style></head>
 <body data-wa="919496770894">
 <a class="skip" href="#main">Skip to content</a>
 <header class="nav"><div class="wrap">
@@ -28,7 +57,7 @@
 <nav aria-label="Main"><button class="menu-btn" aria-expanded="false" aria-controls="menu">Menu</button><ul id="menu"><li><a href="services.html">Services</a></li><li><a href="cloud.html">Cloud</a></li><li><a href="pricing.html" aria-current="page">Pricing</a></li><li><a href="about.html">About</a></li><li><a href="contact.html">Contact</a></li><li><a class="btn btn-primary" href="https://wa.me/919496770894">Chat on WhatsApp</a></li></ul></nav>
 </div></header>
 <main id="main">
-<section class="page-hero" data-arc><div class="wrap"><h1>Simple pricing.</h1><p>One clear package to get you online. Everything else, we quote for your business after a free call.</p></div></section>
+<section class="page-hero" data-arc><div class="wrap"><h1>Simple pricing.</h1><p>One clear package to get you online. Add only what you need, and see the price before you message us.</p></div></section>
 <section class="band"><div class="wrap"><div class="plans">
 <article class="plan light"><h3>Website Starter Package</h3><p class="price">₹4,999<small> / year</small></p><p class="per-month">That’s about ₹417 a month</p><p class="note">Everything a local business needs to get online and start getting enquiries.</p>
 <ul><li>Up to 5-page mobile-friendly website</li><li>Domain and SSL setup</li><li>WhatsApp chat button and enquiry form</li><li>Google Business profile</li><li>1 year of hosting included</li></ul>
@@ -37,7 +66,19 @@
 <ul><li>Free 30-minute call</li><li>Fixed-price quote within a day</li><li>Project or monthly plans</li><li>Cloud Starter hosting from ₹417/month, billed ₹5,000/year</li></ul>
 <a class="btn btn-mint" href="https://wa.me/919496770894">Chat on WhatsApp</a></article>
 </div></div></section>
-<section class="band" style="background:var(--paper);padding-top:0;padding-top:clamp(60px,8vw,100px)"><div class="wrap split"><h2 style="font-size:clamp(36px,4.4vw,56px)">Questions</h2><div><details class="faq"><summary>Do I own my website?</summary><p>Yes. You own the domain, the content and the code. We can hand everything over at any time.</p></details><details class="faq"><summary>How long does a website take?</summary><p>You see the first draft within 3 days of sending your details and photos. It goes live as soon as you approve it. Bigger projects get a timeline in the quote.</p></details><details class="faq"><summary>What does ₹4,999 a year cover?</summary><p>Your website, domain and SSL setup, hosting and small updates for 12 months. That works out to about ₹417 a month.</p></details><details class="faq"><summary>What happens after the first year?</summary><p>Renew the Starter Package for another year, or move to a plan that fits how you’ve grown.</p></details><details class="faq"><summary>Can you work with my existing website?</summary><p>Yes. We can redesign it, move it or add features.</p></details><details class="faq"><summary>Do you work outside Kerala?</summary><p>Yes. We work with clients across India, online.</p></details></div></div></section>
+<section class="band" id="calculator" style="padding-top:0"><div class="wrap">
+<h2 style="font-size:clamp(32px,4vw,48px);margin-bottom:10px">Work out your price</h2>
+<p style="color:var(--ink-2);max-width:56ch;margin-bottom:28px">Tick what you need. The total is the price for the first year. Send it to us on WhatsApp and we confirm it the same day.</p>
+<div class="calc"><div class="calc-list"><div class="calc-row base"><span class="tick" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.5"><path d="M4 12l5 5L20 6"/></svg></span><div><b>Website Starter Package</b><span>5 pages, domain, SSL, hosting for a year, WhatsApp button, Google profile</span></div><span class="amt">₹4,999</span></div><div class="calc-row"><div class="stepper" role="group" aria-label="Extra pages"><button type="button" data-step="-1" aria-label="One page less">−</button><output id="c-pages" data-price="500" data-name="Extra pages">0</output><button type="button" data-step="1" aria-label="One page more">+</button></div><div><b>Extra pages</b><span>Beyond the 5 included, ₹500 each</span></div><span class="amt" id="amt-pages">₹0</span></div><label class="calc-row"><input type="checkbox" data-price="1500" data-name="WhatsApp ordering or booking"><div><b>WhatsApp ordering or booking</b><span>Customers pick items or a time and it arrives on your WhatsApp</span></div><span class="amt">+₹1,500</span></label><label class="calc-row"><input type="checkbox" data-price="1500" data-name="Malayalam version"><div><b>Malayalam version</b><span>The whole site in Malayalam too, with a switch</span></div><span class="amt">+₹1,500</span></label><label class="calc-row"><input type="checkbox" data-price="2000" data-name="UPI payments"><div><b>UPI payments</b><span>A Pay button that opens GPay, PhonePe or Paytm to pay you directly</span></div><span class="amt">+₹2,000</span></label><label class="calc-row"><input type="checkbox" data-price="4000" data-name="Online store"><div><b>Online store</b><span>Product catalogue with a cart, up to 100 products</span></div><span class="amt">+₹4,000</span></label><label class="calc-row"><input type="checkbox" data-price="1000" data-name="Logo design"><div><b>Logo design</b><span>A simple logo in 3 options</span></div><span class="amt">+₹1,000</span></label></div>
+<aside class="calc-sum" aria-live="polite"><h3>Your website</h3><p class="total" id="c-total">₹4,999</p><p class="sub">first year, then ₹4,999 a year to renew</p>
+<ul id="c-lines"></ul>
+<label><input type="checkbox" id="c-care">Add the care plan, ₹499 a month: we make your changes and post offers for you</label>
+<a class="btn btn-mint" id="c-send" href="https://wa.me/919496770894" target="_blank" rel="noopener" style="background:var(--mint);color:var(--ink)">Send this on WhatsApp</a></aside></div>
+<div class="care" id="care-plan"><div><h3>Care plan</h3><p style="color:var(--ink-2);margin-top:6px;max-width:58ch">For owners who want their website kept fresh without thinking about it. Add it any time, cancel any month.</p>
+<ul><li>Unlimited small changes: prices, menus, photos, timings</li><li>2 offer posters a month for WhatsApp and Instagram</li><li>Weekly posts on your Google Business profile</li><li>Priority WhatsApp support, reply within hours</li></ul></div>
+<p class="price">₹499<small>a month</small></p></div>
+</div></section>
+<section class="band" style="background:var(--paper);padding-top:0;padding-top:clamp(60px,8vw,100px)"><div class="wrap split"><h2 style="font-size:clamp(36px,4.4vw,56px)">Questions</h2><div><details class="faq"><summary>Do I own my website?</summary><p>Yes. You own the domain, the content and the code. We can hand everything over at any time.</p></details><details class="faq"><summary>How long does a website take?</summary><p>You see the first draft within 3 days of sending your details and photos. It goes live as soon as you approve it. Bigger projects get a timeline in the quote.</p></details><details class="faq"><summary>What does ₹4,999 a year cover?</summary><p>Your website, domain and SSL setup, hosting and small updates for 12 months. That works out to about ₹417 a month.</p></details><details class="faq"><summary>What happens after the first year?</summary><p>Renew the Starter Package for another year, or move to a plan that fits how you’ve grown.</p></details><details class="faq"><summary>What is the care plan?</summary><p>An optional ₹499 a month add-on. We make any small changes you send on WhatsApp, design 2 offer posters a month and post on your Google Business profile every week. Cancel any month.</p></details><details class="faq"><summary>Is the calculator price final?</summary><p>Yes, for the features listed. If you need something not on the list, we send a fixed quote before starting.</p></details><details class="faq"><summary>Can you work with my existing website?</summary><p>Yes. We can redesign it, move it or add features.</p></details><details class="faq"><summary>Do you work outside Kerala?</summary><p>Yes. We work with clients across India, online.</p></details></div></div></section>
 <section class="closing on-color"><div class="wrap"><h2>Let’s get your business online.</h2><p class="ml" lang="ml">ഒരു WhatsApp മെസ്സേജ് മതി.</p><p>Tell us about your business. We reply within one working day.</p><div style="display:flex;flex-wrap:wrap;gap:12px"><a class="btn btn-mint" href="https://wa.me/919496770894">Chat on WhatsApp</a><a class="btn btn-ghost" href="contact.html">Send an enquiry</a></div></div></section>
 </main>
 <footer><div class="wrap">
@@ -50,4 +91,25 @@
 </div></footer>
 <a class="wa-float" href="https://wa.me/919496770894" aria-label="Chat with Bytevarc on WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm4.5 12.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.6.3-.2.2-.8.8-.8 2s.8 2.3.9 2.5c.1.2 1.6 2.5 4 3.5 1.5.6 2 .7 2.8.6.4-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2 0-.1-.2-.2-.5-.3Z"/></svg></a>
 <script src="app.js?v=1797772785" defer></script>
+<script>
+(function(){
+  var fmt=function(n){return '₹'+n.toLocaleString('en-IN')};
+  var boxes=[].slice.call(document.querySelectorAll('.calc-row input[type=checkbox]'));
+  var pages=document.getElementById('c-pages'), care=document.getElementById('c-care');
+  function update(){
+    var n=+pages.value||0, total=4999, lines=[['Website Starter Package',4999]];
+    var pAmt=n*(+pages.dataset.price); document.getElementById('amt-pages').textContent=fmt(pAmt);
+    if(n){lines.push([n+' extra page'+(n>1?'s':''),pAmt]);total+=pAmt}
+    boxes.forEach(function(b){if(b.checked){lines.push([b.dataset.name,+b.dataset.price]);total+=+b.dataset.price}});
+    document.getElementById('c-total').textContent=fmt(total);
+    document.getElementById('c-lines').innerHTML=lines.map(function(l){return '<li><span>'+l[0]+'</span><span>'+fmt(l[1])+'</span></li>'}).join('')+(care.checked?'<li><span>Care plan</span><span>₹499/month</span></li>':'');
+    var msg='Hi Bytevarc, I worked out my website price on your site:\n'+lines.map(function(l){return '• '+l[0]+': '+fmt(l[1])}).join('\n')+'\nTotal for the first year: '+fmt(total)+(care.checked?'\nI also want the care plan (₹499/month).':'')+'\nMy business: ';
+    document.getElementById('c-send').href='https://wa.me/919496770894?text='+encodeURIComponent(msg);
+  }
+  document.querySelectorAll('.stepper button').forEach(function(b){b.addEventListener('click',function(){pages.value=Math.max(0,Math.min(20,(+pages.value||0)+(+b.dataset.step)));pages.textContent=pages.value;update()})});
+  pages.value=0;
+  boxes.concat([care]).forEach(function(b){b.addEventListener('change',update)});
+  update();
+})();
+</script>
 </body></html>

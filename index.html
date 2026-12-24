@@ -20,7 +20,18 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Manrope:wght@500;600;700;800&family=Syne:wght@700&family=Noto+Sans+Malayalam:wght@500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css?v=1797772785">
-</head>
+<style>
+.check{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center;background:var(--white);border:1px solid var(--line);border-radius:28px;padding:clamp(24px,4vw,52px)}
+.check h2{font-size:clamp(30px,3.8vw,46px)}
+.check ol{margin:18px 0 0 20px;display:grid;gap:8px;color:var(--ink-2)}
+.check form{display:grid;gap:14px}
+.check label{display:grid;gap:6px;font-weight:700;font-size:15px}
+.check .btn{justify-content:center}
+.check small{color:var(--ink-3);font-size:13px}
+.check input{font:500 16px var(--body);padding:14px 16px;border:1.5px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);width:100%}
+.check input:focus{outline:none;border-color:var(--violet);background:#fff}
+@media (max-width:860px){.check{grid-template-columns:1fr}}
+</style></head>
 <body data-wa="919496770894">
 <a class="skip" href="#main">Skip to content</a>
 <header class="nav"><div class="wrap">
@@ -105,6 +116,15 @@
 <li><h3>Look after it</h3><p>Hosting, updates and fixes, handled every month.</p></li></ol></div></section>
 
 <section class="band white"><div class="wrap split"><h2>Questions</h2><div><details class="faq"><summary>How much does a website cost?</summary><p>The Website Starter Package is ₹4,999 for the first year. That covers design, up to 5 pages, domain setup, SSL, a WhatsApp button and hosting.</p></details><details class="faq"><summary>Can my website be in Malayalam?</summary><p>Yes. We build in Malayalam, English, or both.</p></details><details class="faq"><summary>Do I need to meet you?</summary><p>No. Most clients work with us over WhatsApp and phone. If you’re near Thrissur, we’re happy to meet.</p></details><details class="faq"><summary>Who owns the website?</summary><p>You do. The domain, the content and the code are yours, even if you stop working with us.</p></details></div></div></section>
+<section class="band" id="free-check"><div class="wrap"><div class="check">
+<div><h2>Free website check</h2><p style="color:var(--ink-2);margin-top:10px;max-width:48ch">Send us your Google Maps listing or your current website. Within a day you get 3 things to fix, free, on WhatsApp. No need to buy anything.</p>
+<ol><li>Is your shop easy to find on Google?</li><li>Do customers see your timings, photos and phone number?</li><li>Does your website work well on a phone?</li></ol></div>
+<form id="chk"><label>Business name<input name="b" required autocomplete="organization" placeholder="Eg. Sree Krishna Bakery"></label>
+<label>Town<input name="t" autocomplete="address-level2" placeholder="Eg. Thrissur"></label>
+<label>Google Maps link or website<input name="u" required inputmode="url" placeholder="Paste the link here"></label>
+<button class="btn btn-primary" type="submit">Send for a free check</button><small>Opens WhatsApp with your details filled in.</small></form>
+</div></div></section>
+<script>document.getElementById('chk').addEventListener('submit',function(e){e.preventDefault();var f=e.target;var m='Hi Bytevarc, please do a free website check for my business.\nBusiness: '+f.b.value+'\nTown: '+f.t.value+'\nLink: '+f.u.value;window.open('https://wa.me/919496770894?text='+encodeURIComponent(m),'_blank','noopener')});</script>
 <section class="closing on-color"><div class="wrap"><h2>Let’s get your business online.</h2><p class="ml" lang="ml">ഒരു WhatsApp മെസ്സേജ് മതി.</p><p>Tell us about your business. We reply within one working day.</p><div style="display:flex;flex-wrap:wrap;gap:12px"><a class="btn btn-mint" href="https://wa.me/919496770894">Chat on WhatsApp</a><a class="btn btn-ghost" href="contact.html">Send an enquiry</a></div></div></section>
 </main>
 <footer><div class="wrap">
