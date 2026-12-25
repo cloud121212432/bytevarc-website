@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#141518">
+<title>Bookings — Groom Room</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F2F1EE;--card:#fff;--ink:#141518;--mu:#676B73;--line:#DEDCD6;--red:#D62839;--blue:#1D4E89;--ok:#1F7A4D;--hr:22px}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.4 Archivo,system-ui,sans-serif}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.top{background:var(--ink);color:#fff;padding:12px 16px;display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center}
+.top h1{margin:0;font-stretch:70%;font-weight:900;font-size:28px;line-height:1}
+.top h1 small{display:block;font-stretch:100%;font-weight:500;font-size:13px;color:#9EA2AA}
+.nav{display:flex;align-items:center;gap:6px}
+.nav button{border:1.5px solid #3A3D44;background:#1F2126;color:#fff;border-radius:10px;padding:7px 11px;font-weight:700}
+.nav b{min-width:150px;text-align:center}
+.tools{display:flex;gap:6px;flex-wrap:wrap;margin-left:auto}
+.tb{border:1.5px solid #3A3D44;background:#1F2126;color:#fff;border-radius:10px;padding:8px 12px;font-weight:600}
+.tb.hot{background:#fff;color:var(--ink);border-color:#fff}
+.stats{display:flex;gap:10px;flex-wrap:wrap;padding:12px 16px 0;max-width:1100px;margin:auto}
+.stats div{background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:8px 14px;font-size:13px;color:var(--mu)}
+.stats b{display:block;color:var(--ink);font-size:20px;font-weight:800}
+.seed{max-width:1100px;margin:10px auto 0;padding:0 16px}
+.seed div{background:#FFF4D6;border:1.5px solid #F0D58A;border-radius:12px;padding:10px 14px;display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+.seed button{border:0;background:var(--ink);color:#fff;border-radius:10px;padding:8px 12px;font-weight:700}
+.wrap{max-width:1100px;margin:12px auto 30px;padding:0 16px}
+.board{display:grid;grid-template-columns:52px repeat(3,1fr);background:var(--card);border:1.5px solid var(--line);border-radius:16px;overflow:hidden}
+.colh{position:sticky;top:0;z-index:3;background:var(--card);border-bottom:1.5px solid var(--line);padding:10px 8px;font-weight:800;font-stretch:80%;font-size:17px;text-align:center}
+.colh small{display:block;font-stretch:100%;font-weight:500;font-size:12px;color:var(--mu)}
+.times{position:relative;border-right:1px solid var(--line)}
+.times span:first-child{transform:none}.times span{position:absolute;right:6px;font-size:11px;color:var(--mu);transform:translateY(-50%);font-variant-numeric:tabular-nums}
+.lane{position:relative;border-right:1px solid var(--line);background:repeating-linear-gradient(to bottom,transparent 0 calc(var(--hr)*4 - 1px),#ECEAE5 calc(var(--hr)*4 - 1px) calc(var(--hr)*4))}
+.lane:last-child{border-right:0}
+.lane .slot{position:absolute;left:0;right:0;border:0;background:transparent;padding:0}
+.lane .slot:hover{background:rgba(29,78,137,.07)}
+.lunch{position:absolute;left:0;right:0;background:repeating-linear-gradient(135deg,rgba(214,40,57,.12) 0 8px,transparent 8px 16px,rgba(29,78,137,.12) 16px 24px,transparent 24px 32px);display:grid;place-items:center;font-size:12px;color:var(--mu);font-weight:600;pointer-events:none}
+.bk{position:absolute;left:4px;right:4px;border-radius:9px;padding:4px 7px;overflow:hidden;text-align:left;border:1.5px solid var(--ink);background:#fff;font-size:13px;line-height:1.2;z-index:1}
+.bk b{display:block;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bk span{color:var(--mu);font-size:12px;white-space:nowrap}
+.bk.new{box-shadow:0 0 0 3px var(--red)}
+.bk.arrived{background:var(--blue);border-color:var(--blue);color:#fff}.bk.arrived span{color:#D6E2F2}
+.bk.done{background:#E7E6E2;border-color:#D3D1CB;color:#5E6168}
+.bk.noshow,.bk.cancelled{background:transparent;border-style:dashed;border-color:#B9BBBF;color:#9A9DA3}.bk.noshow b,.bk.cancelled b{text-decoration:line-through}
+.bk.block{background:repeating-linear-gradient(135deg,#F7F6F3 0 7px,#E9E7E2 7px 14px);border-color:#C9C7C1;color:var(--mu)}
+.bk .tag{display:inline-block;font-size:10.5px;font-weight:700;border:1px solid currentColor;border-radius:4px;padding:0 4px;margin-left:4px;vertical-align:1px}
+.now{position:absolute;left:0;right:0;height:2px;background:var(--red);z-index:2;pointer-events:none}
+.now::before{content:"";position:absolute;left:-4px;top:-4px;width:10px;height:10px;border-radius:50%;background:var(--red)}
+dialog{border:0;border-radius:18px;padding:20px;width:min(420px,calc(100% - 24px));background:var(--card);color:var(--ink)}
+dialog::backdrop{background:rgba(20,21,24,.55)}
+dialog h2{margin:0 0 2px;font-stretch:75%;font-weight:900;font-size:28px;line-height:1}
+dialog .sub{margin:0 0 12px;color:var(--mu)}
+.dr{display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px dashed var(--line)}
+.dr span:first-child{color:var(--mu)}
+.da{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
+.da button,.da a{border:2px solid var(--ink);background:#fff;border-radius:10px;padding:10px;font-weight:700;text-align:center;text-decoration:none;color:var(--ink)}
+.da .p{background:var(--ink);color:#fff}
+.da .w{border-color:var(--ok);color:var(--ok)}
+.da .x{border-color:var(--line);color:var(--red)}
+.da .full{grid-column:1/-1}
+label{display:block;font-weight:600;font-size:14px;margin:10px 0 4px}
+select,input{width:100%;border:2px solid var(--line);border-radius:10px;padding:9px 10px;background:#fff}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:#EDEBE6;border-radius:12px;padding:4px}
+.seg button{border:0;background:none;border-radius:9px;padding:8px;font-weight:700}
+.seg button[aria-pressed=true]{background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips button{border:2px solid var(--line);background:#fff;border-radius:999px;padding:6px 10px;font-weight:600;font-size:14px}
+.chips button[aria-pressed=true]{border-color:var(--ink);background:var(--ink);color:#fff}
+.err{color:var(--red);font-weight:600;min-height:1.2em;margin:8px 0 0}
+.qr{display:grid;place-items:center;background:#fff;padding:8px}
+.qr svg{width:220px;height:220px}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--red);color:#fff;font-weight:800;padding:12px 18px;border-radius:12px;display:none;z-index:30;box-shadow:0 6px 20px rgba(0,0,0,.2)}
+.foot{max-width:1100px;margin:0 auto 30px;padding:0 16px;color:var(--mu);font-size:13px}
+.foot button{border:1.5px solid var(--line);background:#fff;border-radius:8px;padding:5px 9px;font-weight:600;margin-left:6px}
+@media (max-width:640px){.nav b{min-width:0}.board{grid-template-columns:40px repeat(3,1fr)}.bk{left:2px;right:2px;padding:3px 4px;font-size:12px}.bk span{font-size:11px}.colh{font-size:15px;padding:8px 2px}.times span{font-size:10px;right:3px}}
+</style>
+</head>
+<body>
+<div class="top">
+<h1>Groom Room<small>Bookings</small></h1>
+<div class="nav"><button id="prev" aria-label="Previous day">‹</button><b id="dayL" aria-live="polite"></b><button id="next" aria-label="Next day">›</button><button id="tod">Today</button></div>
+<div class="tools"><button class="tb" id="addBtn">Add walk-in</button><button class="tb" id="blkBtn">Block time</button><button class="tb" id="qrBtn">Booking QR</button><button class="tb hot" id="snd">Turn on sound</button></div>
+</div>
+<div class="stats">
+<div><b id="sN">0</b>Bookings</div><div><b id="sV">₹0</b>Expected</div><div><b id="sD">₹0</b>Done so far</div><div><b id="sF">—</b>Next free</div><div><b id="sX">0</b>Missed</div>
+</div>
+<div class="seed" id="seed" hidden><div><span><b>Empty day.</b> Add sample bookings to see how a busy day looks.</span><button id="seedBtn">Add sample bookings</button></div></div>
+<div class="wrap"><div class="board" id="board"></div></div>
+<p class="foot">Demo by <a href="/book/">Bytevarc</a>. Tap an empty time to add a walk-in. Tap a booking to mark it arrived, done or missed, or to send a WhatsApp reminder. Demo bookings are deleted after 2 days. <button id="reset">Start a fresh demo</button></p>
+
+<dialog id="dd" aria-labelledby="ddh"></dialog>
+<dialog id="ad" aria-labelledby="adh">
+<h2 id="adh">Add</h2><p class="sub">Customers booking online see this time as taken.</p>
+<div class="seg" role="group" aria-label="Type"><button data-k="walkin" aria-pressed="true">Walk-in</button><button data-k="block" aria-pressed="false">Break / block</button></div>
+<label for="aB">Barber</label><select id="aB"></select>
+<label for="aT">Start time</label><select id="aT"></select>
+<div id="aSvcW"><label>Service</label><div class="chips" id="aSvc"></div>
+<label for="aN">Name (optional)</label><input id="aN" maxlength="40" placeholder="Walk-in">
+<label for="aP">Phone (optional)</label><input id="aP" type="tel" maxlength="15"></div>
+<div id="aDurW" hidden><label for="aD">How long</label><select id="aD"><option value="15">15 min</option><option value="30" selected>30 min</option><option value="60">1 hour</option><option value="120">2 hours</option><option value="240">Half day</option><option value="660">Whole day (leave)</option></select>
+<label for="aR">Reason (optional)</label><input id="aR" maxlength="40" placeholder="Tea break"></div>
+<p class="err" id="aE" role="alert"></p>
+<div class="da"><button class="p" id="aSave">Add to the day</button><button id="aX">Close</button></div>
+</dialog>
+<dialog id="qd" aria-labelledby="qdh"><h2 id="qdh">Book online</h2><p class="sub">Print this for the counter and mirror, or share the link on WhatsApp and Instagram.</p><div class="qr" id="qr"></div><div class="da"><a class="p" id="qOpen" target="_blank" rel="noopener">Open booking page</a><button id="qCopy">Copy link</button><button class="full" id="qX">Close</button></div></dialog>
+<div class="toast" id="toast" role="status"></div>
+
+<script src="salon.js"></script>
+<script src="/order/qrcode.js"></script>
+<script>
+const $ = s => document.querySelector(s);
+const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const HR = 22, Y = m => (m - GR.open) / 15 * HR, BAR = Object.keys(GR.barbers);
+let salon, day = GR.todayIST(), today = day, nowMin = 0, list = [], since = Date.now(), timer, sound = false, newIds = new Set(), addKind = "walkin", aSvc = new Set(["cut"]);
+
+async function getSalon(fresh) {
+  try { salon = JSON.parse(localStorage.getItem("gr_salon") || "null"); } catch (e) {}
+  if (!salon || fresh) { salon = await GR.api("salon", { method: "POST" }); localStorage.setItem("gr_salon", JSON.stringify(salon)); }
+}
+const bookUrl = () => location.origin + "/book/pick?r=" + salon.r;
+const H = { "X-Owner-Key": "", "Content-Type": "application/json" };
+
+async function poll() {
+  clearTimeout(timer);
+  try {
+    const d = await GR.api(`day?r=${salon.r}&day=${day}&since=${since}`, { headers: { "X-Owner-Key": salon.k } });
+    list = d.bookings; today = d.today; nowMin = d.nowMin;
+    if (d.fresh.length) {
+      since = Math.max(...d.fresh.map(f => f.created));
+      d.fresh.forEach(f => newIds.add(f.id));
+      const f = d.fresh[d.fresh.length - 1];
+      toast(`New booking: ${f.name}, ${GR.dayLabel(f.day, today)} ${GR.time(f.start)} with ${GR.barbers[f.barber][0]}`); ding();
+    }
+    draw();
+  } catch (e) { if (/Owner key/.test(e.message)) { await getSalon(true); } }
+  timer = setTimeout(poll, document.hidden ? 15000 : 4000);
+}
+
+function draw() {
+  $("#dayL").textContent = GR.dayLabel(day, today);
+  const tot = (GR.close - GR.open) / 15 * HR;
+  let h = `<div class="colh" aria-hidden="true"></div>` + BAR.map(b => `<div class="colh">${GR.barbers[b][0]}<small>${list.filter(x => x.barber === b && !["cancelled", "noshow"].includes(x.status) && x.kind !== "block").length} booked</small></div>`).join("");
+  h += `<div class="times" style="height:${tot}px">` + Array.from({ length: (GR.close - GR.open) / 60 + 1 }, (_, i) => `<span style="top:${i * 4 * HR}px">${GR.time(GR.open + i * 60).replace(" ", "")}</span>`).join("") + `</div>`;
+  for (const b of BAR) {
+    let lane = `<div class="lunch" style="top:${Y(GR.lunch[0])}px;height:${Y(GR.lunch[1]) - Y(GR.lunch[0])}px">Lunch, closed</div>`;
+    for (let m = GR.open; m < GR.close; m += 15) if (!(m >= GR.lunch[0] && m < GR.lunch[1])) lane += `<button class="slot" style="top:${Y(m)}px;height:${HR}px" data-add="${b}|${m}" aria-label="Add at ${GR.time(m)} with ${GR.barbers[b][0]}"></button>`;
+    for (const x of list.filter(x => x.barber === b && x.status !== "cancelled")) {
+      const cls = x.kind === "block" ? "block" : x.status;
+      const svc = x.services.map(s => GR.services[s][0]).join(" + ");
+      lane += `<button class="bk ${cls}${newIds.has(x.id) ? " new" : ""}" style="top:${Y(x.start) + 1}px;height:${x.dur / 15 * HR - 2}px" data-id="${x.id}"><b>${esc(x.name)}${x.kind === "walkin" ? '<span class="tag">WALK-IN</span>' : ""}</b>${x.dur >= 30 ? `<span>${GR.time(x.start)} · ${esc(svc || "Blocked")}</span>` : ""}</button>`;
+    }
+    if (day === today && nowMin >= GR.open && nowMin <= GR.close) lane += `<div class="now" style="top:${Y(nowMin)}px"></div>`;
+    h += `<div class="lane" style="height:${tot}px">${lane}</div>`;
+  }
+  $("#board").innerHTML = h;
+  const real = list.filter(x => x.kind !== "block" && !["cancelled", "noshow"].includes(x.status));
+  $("#sN").textContent = real.length;
+  $("#sV").textContent = GR.rs(real.reduce((a, x) => a + x.price, 0));
+  $("#sD").textContent = GR.rs(real.filter(x => x.status === "done").reduce((a, x) => a + x.price, 0));
+  $("#sX").textContent = list.filter(x => x.status === "noshow").length;
+  $("#sF").textContent = nextFree();
+  $("#seed").hidden = !(day === today && list.length < 3);
+}
+function nextFree() {
+  const from = day === today ? Math.ceil(Math.max(nowMin, GR.open) / 15) * 15 : GR.open;
+  for (let m = from; m + 30 <= GR.close; m += 15) {
+    if (m < GR.lunch[1] && m + 30 > GR.lunch[0]) continue;
+    const b = BAR.find(b => !list.some(x => x.barber === b && !["cancelled", "noshow"].includes(x.status) && x.start < m + 30 && x.start + x.dur > m));
+    if (b) return GR.time(m) + ", " + GR.barbers[b][0];
+  }
+  return "Full";
+}
+
+function details(x) {
+  newIds.delete(x.id);
+  const ph = (x.phone || "").replace(/\D/g, "").slice(-10), svc = x.services.map(s => GR.services[s][0]).join(" + ");
+  const rem = `Hi ${x.name}, reminder from Groom Room: your ${svc.toLowerCase()} is ${x.day === today ? "today" : "on " + GR.dayLabel(x.day, today)} at ${GR.time(x.start)} with ${GR.barbers[x.barber][0]}. Reply if you can't make it.`;
+  const st = { booked: "Booked", arrived: "In the chair", done: "Done", noshow: "Missed (no-show)", cancelled: "Cancelled" }[x.status];
+  $("#dd").innerHTML = `<h2 id="ddh">${esc(x.name)}</h2><p class="sub">${x.kind === "block" ? "Blocked time" : st + (x.kind === "walkin" ? " · walk-in" : " · booked online")}</p>
+<div class="dr"><span>When</span><span>${esc(GR.dayLabel(x.day, today))}, ${GR.time(x.start)}–${GR.time(x.start + x.dur)}</span></div>
+<div class="dr"><span>Barber</span><span>${GR.barbers[x.barber][0]}</span></div>
+${x.kind !== "block" ? `<div class="dr"><span>${esc(svc)}</span><span>${GR.rs(x.price)}</span></div>` : ""}
+${x.phone ? `<div class="dr"><span>Phone</span><span><a href="tel:${esc(x.phone)}">${esc(x.phone)}</a></span></div>` : ""}
+<div class="da">
+${x.kind === "block" ? `<button class="x full" data-st="cancelled">Remove block</button>` : `
+${x.status === "booked" ? `<button class="p" data-st="arrived">Arrived</button><button data-st="done">Done</button>` : x.status === "arrived" ? `<button class="p full" data-st="done">Done</button>` : `<button class="full" data-st="booked">Undo, back to booked</button>`}
+${ph.length === 10 && x.status === "booked" ? `<a class="w full" href="https://wa.me/91${ph}?text=${encodeURIComponent(rem)}" target="_blank" rel="noopener">Send WhatsApp reminder</a>` : ""}
+${x.status === "booked" ? `<button class="x" data-st="noshow">Didn't come</button><button class="x" data-st="cancelled">Cancel</button>` : ""}`}
+<button class="full" id="ddx">Close</button></div>`;
+  $("#dd").showModal();
+  $("#ddx").onclick = () => $("#dd").close();
+  $("#dd").querySelectorAll("[data-st]").forEach(b => b.onclick = async () => {
+    b.disabled = true;
+    try { await GR.api("set", { method: "POST", headers: { "X-Owner-Key": salon.k }, body: JSON.stringify({ r: salon.r, id: x.id, status: b.dataset.st }) }); x.status = b.dataset.st; } catch (e) { toast(e.message); }
+    $("#dd").close(); draw(); poll();
+  });
+}
+
+function openAdd(kind, barber, start) {
+  addKind = kind;
+  document.querySelectorAll("[data-k]").forEach(b => b.setAttribute("aria-pressed", b.dataset.k === kind));
+  $("#aSvcW").hidden = kind === "block"; $("#aDurW").hidden = kind !== "block";
+  $("#aB").innerHTML = BAR.map(b => `<option value="${b}">${GR.barbers[b][0]}</option>`).join("");
+  if (barber) $("#aB").value = barber;
+  const opts = [];
+  for (let m = GR.open; m < GR.close; m += 15) if (!(m >= GR.lunch[0] && m < GR.lunch[1])) opts.push(m);
+  const def = start != null ? start : day === today ? opts.find(m => m >= nowMin) || opts[0] : opts[0];
+  $("#aT").innerHTML = opts.map(m => `<option value="${m}"${m === def ? " selected" : ""}>${GR.time(m)}</option>`).join("");
+  $("#aSvc").innerHTML = Object.entries(GR.services).map(([id, [n, d]]) => `<button data-sv="${id}" aria-pressed="${aSvc.has(id)}">${n} · ${d}m</button>`).join("");
+  $("#aE").textContent = ""; $("#aN").value = ""; $("#aP").value = ""; $("#aR").value = "";
+  $("#ad").showModal();
+}
+$("#ad").addEventListener("click", e => {
+  const k = e.target.closest("[data-k]"); if (k) openAdd(k.dataset.k, $("#aB").value, +$("#aT").value);
+  const s = e.target.closest("[data-sv]"); if (s) { aSvc.has(s.dataset.sv) ? aSvc.delete(s.dataset.sv) : aSvc.add(s.dataset.sv); s.setAttribute("aria-pressed", aSvc.has(s.dataset.sv)); }
+});
+$("#aSave").onclick = async () => {
+  const b = { r: salon.r, kind: addKind, day, barber: $("#aB").value, start: +$("#aT").value };
+  if (addKind === "block") Object.assign(b, { dur: +$("#aD").value, name: $("#aR").value || ($("#aD").value === "660" ? "Leave" : "Break") });
+  else Object.assign(b, { services: [...aSvc], name: $("#aN").value, phone: $("#aP").value });
+  if (addKind === "block" && b.start + b.dur > GR.close) b.dur = GR.close - b.start;
+  try { await GR.api("add", { method: "POST", headers: { "X-Owner-Key": salon.k }, body: JSON.stringify(b) }); $("#ad").close(); poll(); }
+  catch (e) { $("#aE").textContent = e.message; }
+};
+$("#aX").onclick = () => $("#ad").close();
+
+$("#board").addEventListener("click", e => {
+  const bk = e.target.closest("[data-id]"); if (bk) return details(list.find(x => x.id === bk.dataset.id));
+  const s = e.target.closest("[data-add]"); if (s) { const [b, m] = s.dataset.add.split("|"); openAdd("walkin", b, +m); }
+});
+$("#addBtn").onclick = () => openAdd("walkin");
+$("#blkBtn").onclick = () => openAdd("block");
+const go = d => { day = d; list = []; draw(); poll(); };
+$("#prev").onclick = () => go(GR.addDays(day, -1));
+$("#next").onclick = () => go(GR.addDays(day, 1));
+$("#tod").onclick = () => go(today);
+$("#qrBtn").onclick = () => { const q = qrcode(0, "M"); q.addData(bookUrl()); q.make(); $("#qr").innerHTML = q.createSvgTag({ cellSize: 4, margin: 2, scalable: true }); $("#qOpen").href = bookUrl(); $("#qd").showModal(); };
+$("#qCopy").onclick = async () => { try { await navigator.clipboard.writeText(bookUrl()); $("#qCopy").textContent = "Copied"; } catch (e) { prompt("Copy this link", bookUrl()); } };
+$("#qX").onclick = () => $("#qd").close();
+$("#seedBtn").onclick = async () => { $("#seedBtn").disabled = true; try { await GR.api("seed", { method: "POST", headers: { "X-Owner-Key": salon.k }, body: JSON.stringify({ r: salon.r }) }); } catch (e) { toast(e.message); } poll(); };
+$("#reset").onclick = async () => { await getSalon(true); since = Date.now(); go(today); };
+
+let ac;
+function ding() { if (navigator.vibrate) navigator.vibrate([150, 80, 150]); if (!sound || !ac) return; const t = ac.currentTime; [[988, 0], [1319, .15]].forEach(([f, d]) => { const o = ac.createOscillator(), g = ac.createGain(); o.frequency.value = f; o.connect(g); g.connect(ac.destination); g.gain.setValueAtTime(.0001, t + d); g.gain.exponentialRampToValueAtTime(.3, t + d + .02); g.gain.exponentialRampToValueAtTime(.0001, t + d + .5); o.start(t + d); o.stop(t + d + .55); }); }
+$("#snd").onclick = () => { sound = !sound; if (sound) { ac = ac || new (window.AudioContext || window.webkitAudioContext)(); ac.resume(); ding(); } $("#snd").textContent = sound ? "Sound on" : "Turn on sound"; $("#snd").classList.toggle("hot", !sound); };
+function toast(m) { const t = $("#toast"); t.textContent = m; t.style.display = "block"; clearTimeout(t._t); t._t = setTimeout(() => t.style.display = "none", 5000); }
+document.addEventListener("visibilitychange", () => { if (!document.hidden) poll(); });
+
+(async () => {
+  try { await getSalon(); } catch (e) { $("#board").innerHTML = `<p style="padding:20px">${esc(e.message)}</p>`; return; }
+  draw(); await poll();
+  if (day === today) { const y = Y(Math.max(GR.open, nowMin - 60)); if (y > 200) scrollTo({ top: $("#board").offsetTop + y - 80 }); }
+  if (new URLSearchParams(location.search).has("qr")) $("#qrBtn").click();
+})();
+</script>
+</body>
+</html>

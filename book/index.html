@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Online booking for salons and barber shops in Kerala — Bytevarc</title>
+<meta name="description" content="Let customers book a haircut slot from their phone. No waiting, no double bookings, WhatsApp reminders and a live day view for every barber. Try the live demo.">
+<meta name="theme-color" content="#141518">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F2F1EE;--card:#fff;--ink:#141518;--mu:#676B73;--line:#DEDCD6;--red:#D62839;--blue:#1D4E89}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Archivo,system-ui,sans-serif}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.top{display:flex;justify-content:space-between;align-items:center;max-width:1000px;margin:auto;padding:16px 20px}
+.top a{text-decoration:none;font-weight:800}
+.top .wa{background:var(--ink);color:#fff;border-radius:999px;padding:8px 16px;font-weight:700;font-size:15px}
+.hero{max-width:1000px;margin:auto;padding:24px 20px 36px;display:grid;grid-template-columns:1.15fr .85fr;gap:36px;align-items:center}
+h1{font-stretch:66%;font-weight:900;font-size:clamp(52px,9vw,92px);line-height:.88;margin:0 0 18px;letter-spacing:-.01em}
+.lead{font-size:19px;color:#3A3D44;margin:0 0 24px;max-width:32em}
+.cta{display:flex;flex-wrap:wrap;gap:10px}
+.cta a{text-decoration:none;border-radius:14px;padding:14px 20px;font-weight:800}
+.cta .p{background:var(--red);color:#fff}
+.cta .s{border:2px solid var(--ink)}
+.phone{background:var(--ink);border-radius:28px;padding:14px;color:#fff;position:relative}
+.phone::before{content:"";position:absolute;left:-10px;top:24px;bottom:24px;width:10px;border-radius:6px 0 0 6px;background:repeating-linear-gradient(135deg,var(--red) 0 8px,#fff 8px 16px,var(--blue) 16px 24px,#fff 24px 32px)}
+.phone .s{background:#fff;color:var(--ink);border-radius:18px;padding:16px}
+.phone b{display:block;font-stretch:70%;font-weight:900;font-size:26px}
+.phone .g{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:10px}
+.phone .g span{border:2px solid var(--line);border-radius:10px;text-align:center;padding:7px 0;font-weight:700;font-size:14px}
+.phone .g .x{color:#A9ACB2;border-style:dashed;text-decoration:line-through}
+.phone .g .on{background:var(--red);border-color:var(--red);color:#fff}
+.phone p{margin:10px 0 0;font-size:14px;color:var(--mu)}
+section{max-width:1000px;margin:auto;padding:28px 20px}
+h2{font-stretch:72%;font-weight:900;font-size:38px;line-height:1;margin:0 0 16px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;list-style:none;padding:0;margin:0;counter-reset:s}
+.steps li{background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:18px;counter-increment:s}
+.steps li::before{content:counter(s);display:inline-grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--ink);color:#fff;font-weight:800;margin-bottom:8px}
+.steps b{display:block;font-size:19px}
+.steps span{color:var(--mu)}
+.gets{columns:2;gap:30px;padding-left:20px}
+.gets li{margin-bottom:8px;break-inside:avoid}
+.fit{background:var(--card);border-left:5px solid var(--red);border-radius:0 14px 14px 0;padding:16px 20px}
+.fit p{margin:0}
+footer{text-align:center;color:var(--mu);font-size:14px;padding:30px 20px 40px}
+@media (max-width:760px){.hero{grid-template-columns:1fr}.steps{grid-template-columns:1fr}.gets{columns:1}}
+</style>
+</head>
+<body>
+<div class="top"><a href="/">Bytevarc</a><a class="wa" href="https://wa.me/919496770894?text=Hi%20Bytevarc%2C%20I%20saw%20the%20salon%20booking%20demo.%20I%20want%20this%20for%20my%20shop." target="_blank" rel="noopener">WhatsApp us</a></div>
+<div class="hero">
+<div>
+<h1>No waiting. Just book a slot.</h1>
+<p class="lead">Customers pick a haircut, a barber and a free time from their phone. Your shop sees every booking on one screen, sends WhatsApp reminders, and nobody sits for an hour on a Sunday morning.</p>
+<div class="cta"><a class="p" href="salon?qr=1">Try the live demo</a><a class="s" href="pick">See the booking page</a></div>
+</div>
+<div class="phone" aria-hidden="true"><div class="s"><b>Sunday, 28 Dec</b>Haircut + beard with Ajmal
+<div class="g"><span class="x">9:30</span><span class="x">9:45</span><span>10:00</span><span class="x">10:15</span><span class="on">10:30</span><span>10:45</span></div>
+<p>Taken times are crossed out, so two people never get the same slot.</p></div></div>
+</div>
+<section>
+<h2>Try it in one minute</h2>
+<ol class="steps">
+<li><b>Open the shop screen</b><span>On a laptop or tablet. It shows each barber's day.</span></li>
+<li><b>Scan the booking QR</b><span>With your phone. Pick a haircut and a time.</span></li>
+<li><b>See it appear</b><span>The booking pops onto the barber's column with a sound.</span></li>
+</ol>
+</section>
+<section>
+<h2>What your salon gets</h2>
+<ul class="gets">
+<li>A booking page with your services, prices and barbers</li>
+<li>Only free times are shown. No double bookings</li>
+<li>Customers can pick a barber or take the first free one</li>
+<li>Add walk-ins and block breaks or leave in two taps</li>
+<li>One-tap WhatsApp reminder to cut no-shows</li>
+<li>Customers can cancel themselves, so the slot opens up</li>
+<li>Mark arrived, done or missed. See the day's takings</li>
+<li>QR code for the counter, the mirror and your Instagram bio</li>
+</ul>
+</section>
+<section><div class="fit"><p><b>Works for barber shops, beauty parlours, spas, tattoo studios and makeup artists.</b> We set up your services, staff and timings, and print your QR codes. Bookings come straight to you, with no app for customers to install.</p></div></section>
+<footer>Made by <a href="/">Bytevarc</a>, Thrissur. Groom Room in the demo is a made-up salon.</footer>
+</body>
+</html>

@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#141518">
+<title>Your booking — Groom Room</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F2F1EE;--card:#fff;--ink:#141518;--mu:#676B73;--line:#DEDCD6;--red:#D62839;--blue:#1D4E89;--ok:#1F7A4D}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 Archivo,system-ui,sans-serif}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.demo{background:var(--ink);color:#C9CBD0;font-size:13px;padding:7px 16px;text-align:center}.demo a{color:#fff}
+main{max-width:520px;margin:auto;padding:18px 16px 40px}
+.ticket{background:var(--card);border-radius:20px;overflow:hidden;border:1.5px solid var(--line)}
+.ticket .top{background:var(--ink);color:#fff;padding:18px 18px 16px;position:relative}
+.ticket .top::after{content:"";position:absolute;left:0;right:0;bottom:-6px;height:12px;background:repeating-linear-gradient(135deg,var(--red) 0 8px,#fff 8px 16px,var(--blue) 16px 24px,#fff 24px 32px)}
+.st{font-weight:700;color:#B9BCC3;font-size:15px}
+.st.ok{color:#7EE2A8}.st.x{color:#FF8A95}
+.when{font-stretch:68%;font-weight:900;font-size:40px;line-height:.95;margin:6px 0 2px}
+.top p{margin:0;color:#D5D7DB}
+.body{padding:24px 18px 18px}
+.row{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px dashed var(--line)}
+.row span:first-child{color:var(--mu)}
+.row:last-child{border:0;font-weight:800}
+.acts{display:grid;gap:8px;margin-top:16px}
+.acts button,.acts a{display:block;text-align:center;text-decoration:none;border:2px solid var(--ink);background:#fff;color:var(--ink);border-radius:12px;padding:12px;font-weight:700}
+.acts .p{background:var(--ink);color:#fff}
+.acts .x{border-color:var(--line);color:var(--red)}
+.sure{display:none;background:#FFF0F1;border-radius:12px;padding:12px;margin-top:8px}
+.sure.on{display:block}
+.sure p{margin:0 0 8px}
+.sure div{display:flex;gap:8px}
+.sure button{flex:1;border-radius:10px;padding:10px;font-weight:700;border:2px solid var(--red);background:var(--red);color:#fff}
+.sure button+button{background:#fff;color:var(--ink);border-color:var(--line)}
+.note{color:var(--mu);font-size:14px;margin-top:16px}
+.err{text-align:center;color:var(--mu);padding:40px 0}
+</style>
+</head>
+<body>
+<div class="demo">Demo by <a href="https://bytevarc.in/book/">Bytevarc</a>. Groom Room is a made-up salon.</div>
+<main id="m"><p class="err">Loading your booking…</p></main>
+<script src="salon.js"></script>
+<script>
+const $ = s => document.querySelector(s);
+const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const P = new URLSearchParams(location.search), R = P.get("r") || "", ID = P.get("id") || "";
+let o;
+const ST = { booked: ["You're booked ✓", "ok"], arrived: ["You're in the chair", "ok"], done: ["All done. See you next time!", "ok"], noshow: ["Marked as missed", "x"], cancelled: ["Booking cancelled", "x"] };
+async function load() {
+  try { o = await GR.api(`get?r=${encodeURIComponent(R)}&id=${encodeURIComponent(ID)}`); }
+  catch (e) { $("#m").innerHTML = `<p class="err">${esc(e.message)}<br><a href="pick?r=${encodeURIComponent(R)}">Book a time</a></p>`; return; }
+  GR.remember(R, ID, o.day, o.start);
+  const [st, cls] = ST[o.status] || ST.booked;
+  const upcoming = o.status === "booked" && (o.day > o.today || o.day === o.today && o.start > o.nowMin);
+  $("#m").innerHTML = `<div class="ticket"><div class="top"><div class="st ${cls}">${st}</div>
+<div class="when">${esc(GR.dayLabel(o.day, o.today))}<br>${GR.time(o.start)}</div><p>with ${esc(GR.barbers[o.barber][0])} · about ${o.dur} min</p></div>
+<div class="body">${o.services.map(s => `<div class="row"><span>${GR.services[s][0]}</span><span>${GR.rs(GR.services[s][2])}</span></div>`).join("")}
+<div class="row"><span>Pay at the salon</span><span>${GR.rs(o.price)}</span></div>
+<div class="acts">
+${upcoming ? `<button class="p" id="cal">Add to my calendar</button><button id="share">Save on WhatsApp</button><a href="https://maps.google.com/?q=Round+South+Thrissur" target="_blank" rel="noopener">Directions</a><button class="x" id="cx">Cancel booking</button>
+<div class="sure" id="sure"><p>Cancel ${esc(GR.dayLabel(o.day, o.today))}, ${GR.time(o.start)}? The time becomes free for others.</p><div><button id="yes">Yes, cancel</button><button id="no">Keep it</button></div></div>` : ""}
+<a href="pick?r=${encodeURIComponent(R)}">${o.status === "cancelled" ? "Pick another time" : "Book another visit"}</a>
+</div>
+${upcoming ? `<p class="note">Running late or can't make it? Cancel here so someone else can take the slot. This page stays on your phone: open the booking link again any time.</p>` : ""}
+</div></div>`;
+  if (!upcoming) return;
+  $("#cal").onclick = () => {
+    const d = o.day.replace(/-/g, ""), t = m => String(Math.floor(m / 60)).padStart(2, "0") + String(m % 60).padStart(2, "0") + "00";
+    const ics = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Bytevarc//Groom Room demo//EN", "BEGIN:VEVENT", "UID:" + ID + "@bytevarc.in", "DTSTAMP:" + new Date().toISOString().replace(/[-:]/g, "").slice(0, 15) + "Z",
+      "DTSTART;TZID=Asia/Kolkata:" + d + "T" + t(o.start), "DTEND;TZID=Asia/Kolkata:" + d + "T" + t(o.start + o.dur),
+      "SUMMARY:" + o.services.map(s => GR.services[s][0]).join(" + ") + " at Groom Room", "LOCATION:Round South\\, Thrissur", "DESCRIPTION:With " + GR.barbers[o.barber][0] + ". Booking: " + location.href,
+      "BEGIN:VALARM", "TRIGGER:-PT1H", "ACTION:DISPLAY", "DESCRIPTION:Haircut in 1 hour", "END:VALARM", "END:VEVENT", "END:VCALENDAR"].join("\r\n");
+    const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([ics], { type: "text/calendar" })); a.download = "groom-room-booking.ics"; a.click();
+  };
+  $("#share").onclick = () => { const t = `My Groom Room booking: ${GR.dayLabel(o.day, o.today)}, ${GR.time(o.start)} with ${GR.barbers[o.barber][0]}. ${location.href}`; navigator.share ? navigator.share({ text: t }).catch(() => {}) : window.open("https://wa.me/?text=" + encodeURIComponent(t), "_blank", "noopener"); };
+  $("#cx").onclick = () => { $("#sure").classList.add("on"); $("#yes").focus(); };
+  $("#no").onclick = () => $("#sure").classList.remove("on");
+  $("#yes").onclick = async () => { $("#yes").disabled = true; try { await GR.api("cancel", { method: "POST", body: JSON.stringify({ r: R, id: ID }) }); } catch (e) {} load(); };
+}
+load();
+setInterval(() => { if (!document.hidden && o && o.status === "booked") load(); }, 30000);
+</script>
+</body>
+</html>
