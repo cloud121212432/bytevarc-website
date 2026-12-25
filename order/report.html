@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#23211C">
+<title>Sales report — Kalavara Kitchen</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&display=swap" rel="stylesheet">
+<style>
+:root{--leaf:#1F3D2B;--bar:#2E6B4A;--barh:#1F3D2B;--turm:#E8A317;--paper:#FBF6EA;--card:#fff;--ink:#1A1A17;--mu:#6B675C;--line:#E6DDC8;--grid:#EEE7D6;--counter:#23211C;--chil:#B23A28}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.45 "Bricolage Grotesque",system-ui,sans-serif}
+button,input{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--turm);outline-offset:2px}
+.top{background:var(--counter);color:var(--paper);padding:14px 18px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+.top h1{margin:0;font-size:20px;font-weight:800}
+.top h1 small{display:block;font-weight:500;font-size:13px;color:#A59E8C}
+.top a{color:var(--paper);border:1.5px solid #4A453B;border-radius:10px;padding:8px 12px;text-decoration:none;font-weight:600}
+main{max-width:1080px;margin:auto;padding:18px 18px 50px}
+.filters{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:18px}
+.filters button{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:7px 14px;font-weight:600;cursor:pointer}
+.filters button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.custom{display:none;gap:6px;align-items:center}
+.custom.on{display:flex}
+.custom input{border:1.5px solid var(--line);border-radius:10px;padding:6px 8px;background:#fff}
+.filters .dl{margin-left:auto;background:var(--leaf);border-color:var(--leaf);color:var(--paper)}
+.seed{background:#FFF4D6;border:1.5px solid #F0D58A;border-radius:14px;padding:14px 16px;margin-bottom:18px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+.seed[hidden]{display:none}.seed p{margin:0}
+.seed button{border:0;background:var(--ink);color:var(--paper);border-radius:10px;padding:9px 14px;font-weight:700;cursor:pointer}
+.tiles{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:12px}
+.tile{background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:14px 16px}
+.tile .k{color:var(--mu);font-size:14px}
+.tile .v{font-size:28px;font-weight:800;letter-spacing:-.02em;line-height:1.15}
+.tile.hero .v{font-size:40px}
+.tile .d{font-size:13px;color:var(--mu)}
+.tile.due .v{color:var(--chil)}
+section{background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:16px;margin-top:14px}
+section h2{font-size:17px;margin:0 0 2px}
+section .sub{color:var(--mu);font-size:13px;margin:0 0 10px}
+.hd{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.tog{border:1.5px solid var(--line);background:#fff;border-radius:8px;padding:5px 10px;font-size:13px;font-weight:600;cursor:pointer}
+.chart{position:relative}
+.chart svg{display:block;width:100%;height:auto;overflow:visible}
+.chart .tip{position:absolute;pointer-events:none;background:var(--ink);color:var(--paper);border-radius:8px;padding:6px 9px;font-size:13px;white-space:nowrap;transform:translate(-50%,-100%);display:none}
+.chart .tip b{display:block}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.split{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.split div{border-top:4px solid var(--line);padding-top:8px}
+.split div.m{border-color:var(--bar)}
+.split b{display:block;font-size:20px}
+.split span{color:var(--mu);font-size:13px}
+table{width:100%;border-collapse:collapse}
+th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--grid);font-variant-numeric:tabular-nums}
+th{font-size:13px;color:var(--mu);font-weight:600}
+td.n,th.n{text-align:right}
+.ib{height:8px;background:var(--bar);border-radius:0 4px 4px 0;min-width:2px}
+.tv{display:none;max-height:300px;overflow:auto}
+.tv.on{display:block}
+.empty{color:var(--mu);padding:30px 0;text-align:center}
+.foot{color:var(--mu);font-size:13px;margin-top:18px}
+@media (max-width:760px){.tiles{grid-template-columns:1fr 1fr}.tile.hero{grid-column:1/-1}.two{grid-template-columns:1fr}.filters .dl{margin-left:0}}
+@media print{.filters,.seed,.top a,.tog{display:none}body{background:#fff}}
+</style>
+</head>
+<body>
+<div class="top"><h1>Kalavara Kitchen<small>Sales report</small></h1><a href="owner">Order screen</a></div>
+<main>
+<div class="seed" id="seed" hidden><p><b>This is a new demo, so there's no sales history yet.</b> Add 30 days of sample sales to see how the report looks after a month.</p><button id="seedBtn">Add sample sales</button></div>
+<div class="filters" role="group" aria-label="Date range">
+<button data-r="today" aria-pressed="false">Today</button>
+<button data-r="yest" aria-pressed="false">Yesterday</button>
+<button data-r="7" aria-pressed="false">Last 7 days</button>
+<button data-r="30" aria-pressed="true">Last 30 days</button>
+<button data-r="month" aria-pressed="false">This month</button>
+<button data-r="custom" aria-pressed="false">Pick dates</button>
+<span class="custom" id="custom"><input type="date" id="dFrom" aria-label="From date"> to <input type="date" id="dTo" aria-label="To date"></span>
+<button class="dl" id="csv">Download for Excel</button>
+</div>
+
+<div class="tiles">
+<div class="tile hero"><div class="k">Sales</div><div class="v" id="tSales">—</div><div class="d" id="tRange"></div></div>
+<div class="tile"><div class="k">Orders</div><div class="v" id="tOrders">—</div><div class="d" id="tCx"></div></div>
+<div class="tile"><div class="k">Average bill</div><div class="v" id="tAvg">—</div></div>
+<div class="tile due"><div class="k">Not paid yet</div><div class="v" id="tDue">—</div><div class="d" id="tDueN"></div></div>
+</div>
+
+<section>
+<div class="hd"><div><h2 id="c1h">Sales by day</h2><p class="sub" id="c1s">Cancelled orders are not counted.</p></div><button class="tog" data-t="t1" aria-expanded="false">Show as table</button></div>
+<div class="chart" id="c1"></div><div class="tv" id="t1"></div>
+</section>
+
+<div class="two">
+<section>
+<div class="hd"><div><h2>Busy hours</h2><p class="sub">Orders by time of day. Plan staff for the tall bars.</p></div><button class="tog" data-t="t2" aria-expanded="false">Show as table</button></div>
+<div class="chart" id="c2"></div><div class="tv" id="t2"></div>
+</section>
+<section>
+<h2>How customers paid</h2><p class="sub">Share of sales</p>
+<div class="split" id="pay"></div>
+<h2 style="margin-top:20px">How they ordered</h2><p class="sub">Share of orders</p>
+<div class="split" id="kind"></div>
+</section>
+</div>
+
+<section>
+<h2>Best sellers</h2><p class="sub">Dishes ranked by money made in this period</p>
+<div id="best"></div>
+</section>
+<p class="foot">Demo by Bytevarc. Kalavara Kitchen is a made-up restaurant and sample sales are generated. Times are in IST.</p>
+</main>
+
+<script src="data.js"></script>
+<script>
+const $ = s => document.querySelector(s);
+const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const DAY = 864e5, IST = 198e5;
+const dayStart = t => Math.floor((t + IST) / DAY) * DAY - IST;
+const ymd = t => new Date(t + IST).toISOString().slice(0, 10);
+const fromYmd = s => Date.parse(s + "T00:00:00Z") - IST;
+const dlab = t => new Date(t + IST).toLocaleDateString("en-IN", { timeZone: "UTC", day: "numeric", month: "short" });
+const short = n => n >= 1e5 ? "₹" + (n / 1e5).toFixed(n >= 1e6 ? 0 : 1) + "L" : n >= 1e3 ? "₹" + Math.round(n / 1e3) + "k" : "₹" + n;
+let room, range = "30", data = [];
+try { room = JSON.parse(localStorage.getItem("kk_room") || "null"); } catch (e) {}
+if (!room) location.href = "owner";
+
+function bounds() {
+  const now = Date.now(), t0 = dayStart(now);
+  if (range === "today") return [t0, t0 + DAY];
+  if (range === "yest") return [t0 - DAY, t0];
+  if (range === "7") return [t0 - 6 * DAY, t0 + DAY];
+  if (range === "30") return [t0 - 29 * DAY, t0 + DAY];
+  if (range === "month") { const d = new Date(now + IST); return [Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), 1) - IST, t0 + DAY]; }
+  const a = $("#dFrom").value, b = $("#dTo").value;
+  return [a ? fromYmd(a) : t0, b ? fromYmd(b) + DAY : t0 + DAY];
+}
+
+async function load() {
+  const [from, to] = bounds();
+  const d = await KK.api(`report?r=${room.r}&from=${from}&to=${to}`, { headers: { "X-Owner-Key": room.k } });
+  data = d.orders;
+  $("#seed").hidden = !(d.first == null || d.first >= dayStart(Date.now()));
+  draw(from, to);
+}
+
+function draw(from, to) {
+  const live = data.filter(o => o.status !== "cancelled");
+  const sales = live.reduce((s, o) => s + o.total, 0);
+  const days = Math.round((to - from) / DAY);
+  $("#tSales").textContent = KK.rs(sales);
+  $("#tRange").textContent = days === 1 ? dlab(from) : dlab(from) + " – " + dlab(to - DAY);
+  $("#tOrders").textContent = live.length.toLocaleString("en-IN");
+  const cx = data.length - live.length;
+  $("#tCx").textContent = cx ? cx + " cancelled" : "";
+  $("#tAvg").textContent = live.length ? KK.rs(Math.round(sales / live.length)) : "—";
+  const due = live.filter(o => !o.paid);
+  $("#tDue").textContent = KK.rs(due.reduce((s, o) => s + o.total, 0));
+  $("#tDueN").textContent = due.length ? due.length + " bill" + (due.length > 1 ? "s" : "") : "All bills paid";
+
+  // chart 1: by day, or by hour for a single day
+  let pts;
+  if (days <= 1) {
+    $("#c1h").textContent = "Sales by hour";
+    pts = Array.from({ length: 24 }, (_, h) => ({ l: (h % 12 || 12) + (h < 12 ? "am" : "pm"), v: 0, n: 0 }));
+    live.forEach(o => { const h = new Date(o.created + IST).getUTCHours(); pts[h].v += o.total; pts[h].n++; });
+    const first = pts.findIndex(p => p.n), last = 23 - [...pts].reverse().findIndex(p => p.n);
+    pts = first < 0 ? pts.slice(11, 24) : pts.slice(Math.min(first, 11), Math.max(last, 22) + 1);
+  } else {
+    $("#c1h").textContent = "Sales by day";
+    pts = Array.from({ length: days }, (_, i) => ({ l: dlab(from + i * DAY), t: from + i * DAY, v: 0, n: 0 }));
+    live.forEach(o => { const i = Math.floor((o.created - from) / DAY); if (pts[i]) { pts[i].v += o.total; pts[i].n++; } });
+  }
+  bars("#c1", pts, p => KK.rs(p.v), p => p.n + " order" + (p.n === 1 ? "" : "s"), short);
+  $("#t1").innerHTML = table(["When", "Orders", "Sales"], pts.map(p => [p.l, p.n, KK.rs(p.v)]));
+
+  // chart 2: busy hours (order count)
+  const hrs = Array.from({ length: 24 }, (_, h) => ({ l: (h % 12 || 12) + (h < 12 ? "am" : "pm"), v: 0 }));
+  live.forEach(o => hrs[new Date(o.created + IST).getUTCHours()].v++);
+  const hp = hrs.slice(11, 24);
+  bars("#c2", hp, p => p.v + " order" + (p.v === 1 ? "" : "s"), p => days > 1 ? "about " + (p.v / days).toFixed(1) + " a day" : "", v => String(v));
+  $("#t2").innerHTML = table(["Hour", "Orders"], hp.map(p => [p.l, p.v]));
+
+  // splits
+  const pct = (a, b) => b ? Math.round(a * 100 / b) + "%" : "0%";
+  const sum = f => live.filter(f).reduce((s, o) => s + o.total, 0);
+  const pay = [["UPI", sum(o => o.paid === "upi")], ["Cash", sum(o => o.paid === "cash")], ["Not paid", sum(o => !o.paid)]];
+  const pm = Math.max(...pay.map(p => p[1]));
+  $("#pay").innerHTML = pay.map(([k, v]) => `<div class="${v === pm && v ? "m" : ""}"><b>${pct(v, sales)}</b>${k}<br><span>${KK.rs(v)}</span></div>`).join("");
+  const kinds = [["Dine-in", "dine"], ["Parcel", "parcel"], ["Delivery", "delivery"]].map(([k, t]) => [k, live.filter(o => o.type === t).length]);
+  const km = Math.max(...kinds.map(p => p[1]));
+  $("#kind").innerHTML = kinds.map(([k, n]) => `<div class="${n === km && n ? "m" : ""}"><b>${pct(n, live.length)}</b>${k}<br><span>${n} order${n === 1 ? "" : "s"}</span></div>`).join("");
+
+  // best sellers
+  const it = {};
+  live.forEach(o => o.items.forEach(([id, n, q, p]) => { const x = it[n] || (it[n] = { n, q: 0, v: 0 }); x.q += q; x.v += q * p; }));
+  const best = Object.values(it).sort((a, b) => b.v - a.v);
+  const bm = best.length ? best[0].v : 1;
+  $("#best").innerHTML = best.length ? `<table><thead><tr><th>Dish</th><th class="n">Sold</th><th class="n">Sales</th><th style="width:34%"><span class="sr" style="position:absolute;left:-9999px">Share</span></th></tr></thead><tbody>${best.map(b => `<tr><td>${esc(b.n)}</td><td class="n">${b.q}</td><td class="n">${KK.rs(b.v)}</td><td><div class="ib" style="width:${(b.v / bm * 100).toFixed(1)}%"></div></td></tr>`).join("")}</tbody></table>` : `<div class="empty">No sales in this period.</div>`;
+}
+
+function table(h, rows) { return `<table><thead><tr>${h.map((x, i) => `<th${i ? ' class="n"' : ""}>${x}</th>`).join("")}</tr></thead><tbody>${rows.map(r => `<tr>${r.map((x, i) => `<td${i ? ' class="n"' : ""}>${esc(x)}</td>`).join("")}</tr>`).join("")}</tbody></table>`; }
+
+// single-series bar chart: one hue, thin bars, 2px gaps, rounded tops, recessive grid, hover tooltip
+function bars(sel, pts, main, sub, fmt) {
+  const el = $(sel), W = Math.max(320, el.clientWidth || 600), H = 220, L = 44, B = 26, T = 10;
+  const max = Math.max(1, ...pts.map(p => p.v));
+  const step = niceStep(max / 4), top = Math.ceil(max / step) * step;
+  const pw = W - L - 4, ph = H - B - T, bw = pw / pts.length, gap = Math.min(bw * 0.3, Math.max(2, bw * .18));
+  const y = v => T + ph - v / top * ph;
+  let g = "";
+  for (let v = 0; v <= top; v += step) g += `<line x1="${L}" x2="${W - 4}" y1="${y(v)}" y2="${y(v)}" stroke="var(--grid)" stroke-width="1"/><text x="${L - 6}" y="${y(v) + 4}" text-anchor="end" font-size="11" fill="var(--mu)">${fmt(v)}</text>`;
+  const every = Math.ceil(pts.length / Math.floor(pw / 46));
+  const r = Math.min(4, (bw - gap) / 2);
+  pts.forEach((p, i) => {
+    const x = L + i * bw + gap / 2, w = bw - gap, h = Math.max(0, y(0) - y(p.v));
+    if (h > 0) g += `<path d="M${x},${y(0)}V${y(0) - h + r}q0,-${r} ${r},-${r}h${w - 2 * r}q${r},0 ${r},${r}V${y(0)}Z" fill="var(--bar)" data-i="${i}" class="bk"/>`;
+    g += `<rect x="${L + i * bw}" y="${T}" width="${bw}" height="${ph}" fill="transparent" data-i="${i}" class="hit"/>`;
+    if (i % every === 0) g += `<text x="${L + i * bw + bw / 2}" y="${H - 8}" text-anchor="middle" font-size="11" fill="var(--mu)">${esc(p.l)}</text>`;
+  });
+  el.innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Bar chart. Use Show as table for the numbers.">${g}<line x1="${L}" x2="${W - 4}" y1="${y(0)}" y2="${y(0)}" stroke="var(--mu)" stroke-width="1"/></svg><div class="tip" role="status"></div>`;
+  const tip = el.querySelector(".tip"), svg = el.querySelector("svg");
+  const show = i => {
+    const p = pts[i], s = sub(p);
+    tip.innerHTML = `<b>${main(p)}</b>${esc(p.l)}${s ? " · " + esc(s) : ""}`;
+    const sc = el.clientWidth / W;
+    tip.style.left = Math.min(el.clientWidth - 70, Math.max(70, (L + i * bw + bw / 2) * sc)) + "px";
+    tip.style.top = Math.max(0, y(p.v) * sc - 8) + "px"; tip.style.display = "block";
+    svg.querySelectorAll(".bk").forEach(b => b.setAttribute("fill", b.dataset.i == i ? "var(--barh)" : "var(--bar)"));
+  };
+  const hide = () => { tip.style.display = "none"; svg.querySelectorAll(".bk").forEach(b => b.setAttribute("fill", "var(--bar)")); };
+  svg.addEventListener("pointermove", e => { const h = e.target.closest("[data-i]"); h ? show(+h.dataset.i) : hide(); });
+  svg.addEventListener("pointerleave", hide);
+}
+function niceStep(x) { const p = Math.pow(10, Math.floor(Math.log10(Math.max(x, 1)))); const m = x / p; return (m <= 1 ? 1 : m <= 2 ? 2 : m <= 5 ? 5 : 10) * p; }
+
+document.addEventListener("click", e => {
+  const b = e.target.closest("[data-r]");
+  if (b) {
+    range = b.dataset.r;
+    document.querySelectorAll("[data-r]").forEach(x => x.setAttribute("aria-pressed", x === b));
+    $("#custom").classList.toggle("on", range === "custom");
+    if (range === "custom" && !$("#dFrom").value) { const t = dayStart(Date.now()); $("#dFrom").value = ymd(t - 6 * DAY); $("#dTo").value = ymd(t); }
+    load();
+  }
+  const t = e.target.closest("[data-t]");
+  if (t) { const on = $("#" + t.dataset.t).classList.toggle("on"); t.textContent = on ? "Show as chart" : "Show as table"; t.setAttribute("aria-expanded", on); t.closest("section").querySelector(".chart").hidden = on; }
+});
+["#dFrom", "#dTo"].forEach(s => $(s).addEventListener("change", load));
+
+// CSV that opens straight in Excel (with BOM so ₹ and Malayalam show correctly)
+$("#csv").onclick = () => {
+  const q = v => { v = String(v == null ? "" : v); return /[",\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; };
+  const tm = t => new Date(t + IST).toISOString().slice(0, 16).replace("T", " ");
+  const head = ["Date and time", "Order no", "Type", "Table", "Customer", "Phone", "Items", "Total", "Status", "Paid by"];
+  const rows = data.map(o => [tm(o.created), o.no, { dine: "Dine-in", parcel: "Parcel", delivery: "Delivery" }[o.type], o.tbl, o.name, o.phone, o.items.map(([, n, qn]) => qn + " x " + n).join("; "), o.total, o.status === "cancelled" ? "Cancelled" : "Completed", o.status === "cancelled" ? "" : o.paid ? o.paid.toUpperCase() : "Not paid"]);
+  const csv = "\ufeff" + [head, ...rows].map(r => r.map(q).join(",")).join("\r\n");
+  const [f, t] = bounds();
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8" }));
+  a.download = `kalavara-sales-${ymd(f)}-to-${ymd(t - DAY)}.csv`;
+  a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+};
+
+$("#seedBtn").onclick = async () => {
+  const b = $("#seedBtn"); b.disabled = true; b.textContent = "Adding…";
+  try { await KK.api("seed", { method: "POST", headers: { "Content-Type": "application/json", "X-Owner-Key": room.k }, body: JSON.stringify({ r: room.r }) }); await load(); }
+  catch (e) { b.textContent = e.message; }
+};
+let rt; addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(() => draw(...bounds()), 150); });
+load().catch(e => { document.querySelector("main").insertAdjacentHTML("afterbegin", `<p class="empty">${esc(e.message)}</p>`); });
+</script>
+</body>
+</html>
