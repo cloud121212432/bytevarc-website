@@ -27,5 +27,9 @@ window.KK = {
   },
   img: (id, w) => "https://images.unsplash.com/photo-" + id + "?w=" + w + "&q=70&auto=format&fit=crop",
   rs: n => "₹" + Number(n).toLocaleString("en-IN"),
+  // orders placed on this phone, so a customer who closes the page can get back to them
+  mine: () => { try { return JSON.parse(localStorage.getItem("kk_orders") || "[]").filter(o => Date.now() - o.ts < 864e5); } catch (e) { return []; } },
+  remember: (r, id, no) => { try { const l = KK.mine().filter(o => o.id !== id); l.unshift({ r, id, no, ts: Date.now() }); localStorage.setItem("kk_orders", JSON.stringify(l.slice(0, 10))); } catch (e) {} },
+  trackUrl: (r, id) => location.origin + "/order/track?r=" + encodeURIComponent(r) + "&id=" + encodeURIComponent(id),
   api: (p, o) => fetch("/api/ord/" + p, o).then(async r => { const j = await r.json().catch(() => ({})); if (!r.ok) throw new Error(j.error || "Something went wrong. Try again."); return j; }),
 };

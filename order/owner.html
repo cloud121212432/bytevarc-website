@@ -162,7 +162,8 @@ function slip(o) {
   const nx = NEXT[o.status];
   const serve = o.type === "parcel" ? "Picked up" : o.type === "delivery" ? "Delivered" : "Served";
   const ph = (o.phone || "").replace(/\D/g, "").slice(-10);
-  const waMsg = o.status === "ready" ? `Hi ${o.name}, your Kalavara Kitchen order #${o.no} is ready${o.type === "parcel" ? ". Please collect it at the counter." : " and on the way."}` : `Hi ${o.name}, we got your Kalavara Kitchen order #${o.no}. It will be ready in about 20 minutes.`;
+  const link = KK.trackUrl(room.r, o.id);
+  const waMsg = (o.status === "ready" ? `Hi ${o.name}, your Kalavara Kitchen order #${o.no} is ready${o.type === "parcel" ? ". Please collect it at the counter." : " and on the way."}` : `Hi ${o.name}, we got your Kalavara Kitchen order #${o.no}. It will be ready in about 20 minutes.`) + ` Track it here: ${link}`;
   const fresh = !seenNew.has(o.id + o.status); seenNew.add(o.id + o.status);
   return `<article class="slip${o.status === "new" ? " isnew" : ""}${fresh && !first ? " fresh" : ""}" aria-label="Order ${o.no}">
 <div class="hd"><span class="no">#${o.no}</span><span class="ty">${kind(o)}<small>${ago(o.created)}</small></span></div>

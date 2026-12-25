@@ -34,6 +34,9 @@ h2{font-size:18px;margin:24px 0 6px}
 .pay button{margin-top:10px;width:100%;border:0;border-radius:12px;background:var(--turm);color:var(--ink);font:inherit;font-weight:800;padding:13px;cursor:pointer}
 .pay p{margin:8px 0 0;font-size:14px;color:#CFC8B4}
 .more{display:block;text-align:center;margin-top:20px;color:var(--leaf);font-weight:700}
+.keep{margin-top:18px;background:#fff;border:1.5px dashed var(--line);border-radius:14px;padding:14px;font-size:14px;color:var(--mu)}
+.keep b{color:var(--ink)}
+.keep button{display:block;margin-top:10px;width:100%;border:1.5px solid var(--leaf);background:none;color:var(--leaf);border-radius:10px;padding:10px;font:inherit;font-weight:700;cursor:pointer}
 .err{text-align:center;padding:40px 10px}
 </style>
 </head>
@@ -45,6 +48,7 @@ h2{font-size:18px;margin:24px 0 6px}
 <ol id="steps"><li>Received</li><li>Accepted</li><li>Cooking</li><li>Ready</li></ol></div>
 <h2>Bill</h2><div id="lines"></div><div class="tot"><span>Total</span><span id="tot"></span></div>
 <div class="pay" id="pay"><b id="payT">Pay when it suits you</b><p id="payP">Pay by UPI from here, or at the counter.</p><button id="upi">Pay by UPI</button></div>
+<div class="keep"><b>Closed this page by mistake?</b> Open the menu again or scan the QR code. Your order shows at the top. <button id="share">Save this link on WhatsApp</button></div>
 <a class="more" id="more" href="#">Order something more</a>
 </main>
 <script src="data.js"></script>
@@ -60,10 +64,11 @@ const TEXT = {
   done: ["Enjoy your food", "Thanks for ordering direct from Kalavara Kitchen."],
   cancelled: ["Order cancelled", "The restaurant cancelled this order. Call them if you have questions."],
 };
-let o, tm;
+let o, tm, saved = false;
 async function load() {
   try {
     o = await KK.api("get?r=" + encodeURIComponent(R) + "&id=" + encodeURIComponent(ID));
+    if (!saved) { KK.remember(R, ID, o.no); saved = true; }
     draw();
   } catch (e) { $("#now").textContent = e.message; }
   clearTimeout(tm);
@@ -86,9 +91,11 @@ function draw() {
   prev = o.status;
 }
 $("#upi").onclick = () => { $("#payP").textContent = "In a real setup this opens Google Pay, PhonePe or Paytm with " + KK.rs(o ? o.total : 0) + " filled in. The owner sees it marked paid."; };
+$("#share").onclick = () => { const u = KK.trackUrl(R, ID), t = "My Kalavara Kitchen order" + (o ? " #" + o.no : "") + ": " + u; if (navigator.share) navigator.share({ title: "My order", text: t }).catch(() => {}); else window.open("https://wa.me/?text=" + encodeURIComponent(t), "_blank", "noopener"); };
 $("#more").href = "menu?r=" + encodeURIComponent(R) + (o && o.tbl ? "&t=" + o.tbl : "");
 document.addEventListener("visibilitychange", () => { if (!document.hidden) load(); });
-load().then(() => { if (o && o.tbl) $("#more").href += "&t=" + o.tbl; });
+load().then(() => { if (o && o.tbl) $("#share").onclick = () => { const u = KK.trackUrl(R, ID), t = "My Kalavara Kitchen order" + (o ? " #" + o.no : "") + ": " + u; if (navigator.share) navigator.share({ title: "My order", text: t }).catch(() => {}); else window.open("https://wa.me/?text=" + encodeURIComponent(t), "_blank", "noopener"); };
+$("#more").href += "&t=" + o.tbl; });
 </script>
 </body>
 </html>

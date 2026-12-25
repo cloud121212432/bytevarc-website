@@ -69,6 +69,10 @@ textarea{resize:vertical;min-height:52px}
 .go{width:100%;margin-top:16px;border:0;border-radius:16px;background:var(--turm);color:var(--ink);padding:16px;font-weight:800;font-size:18px;cursor:pointer}
 .go:disabled{opacity:.6}
 .err{color:var(--chil);font-weight:600;margin:10px 0 0;min-height:1em}
+.mine{max-width:640px;margin:12px auto 0;padding:0 16px;display:grid;gap:8px}
+.mine a{display:flex;justify-content:space-between;align-items:center;gap:10px;text-decoration:none;color:var(--ink);background:#fff;border:2px solid var(--leaf);border-radius:14px;padding:12px 14px;font-weight:700}
+.mine a small{display:block;font-weight:500;color:var(--mu);font-size:13px}
+.mine a .go2{background:var(--leaf);color:var(--paper);border-radius:10px;padding:8px 12px;font-size:14px;flex:none}
 .zero{background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;margin-top:14px;font-size:14px}
 .zero b{color:var(--leaf)}
 </style>
@@ -80,6 +84,7 @@ textarea{resize:vertical;min-height:52px}
 <p>Biryani, grills and Kerala meals · Thrissur</p>
 <div class="where" id="where">Order from your table</div>
 </div></header>
+<div class="mine" id="mine" aria-live="polite"></div>
 <nav class="cats" id="cats" aria-label="Menu sections"></nav>
 <main id="menu"></main>
 <div class="bar" id="bar"><button id="open"><span><small id="cnt"></small>View your order</span><span id="sum"></span></button></div>
@@ -173,10 +178,20 @@ $("#place").onclick = async () => {
   try {
     const o = await KK.api("new", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(b) });
     try { localStorage.setItem("kk_me", JSON.stringify({ n: b.name, p: b.phone, a: b.addr })); } catch (e) {}
+    KK.remember(R, o.id, o.no);
     location.href = "track?r=" + R + "&id=" + o.id;
   } catch (e) { err.textContent = e.message; btn.disabled = false; btn.textContent = "Place order"; }
 };
 refresh();
+// show this phone's open orders at the top, so closing the page never loses one
+(async () => {
+  const ST = { new: "Waiting for the kitchen", accepted: "Accepted", preparing: "Cooking now", ready: "Ready!" };
+  const rows = [];
+  for (const m of KK.mine().slice(0, 3)) {
+    try { const o = await KK.api("get?r=" + encodeURIComponent(m.r) + "&id=" + encodeURIComponent(m.id)); if (ST[o.status] || !o.paid && o.status !== "cancelled") rows.push([m, o]); } catch (e) {}
+  }
+  $("#mine").innerHTML = rows.map(([m, o]) => `<a href="track?r=${encodeURIComponent(m.r)}&id=${encodeURIComponent(m.id)}"><span>Your order #${o.no} · ${KK.rs(o.total)}<small>${ST[o.status] || (o.paid ? "Done" : "Served · not paid yet")}</small></span><span class="go2">View</span></a>`).join("");
+})();
 </script>
 </body>
 </html>
