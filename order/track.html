@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#1F3D2B">
+<title>Your order — Kalavara Kitchen</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&display=swap" rel="stylesheet">
+<style>
+:root{--leaf:#1F3D2B;--leaf2:#2C5440;--turm:#E8A317;--paper:#FBF6EA;--ink:#1A1A17;--mu:#6B675C;--line:#E6DDC8;--chil:#B23A28}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.45 "Bricolage Grotesque",system-ui,sans-serif}
+.demo{background:var(--ink);color:#EDE6D3;font-size:13px;padding:7px 16px;text-align:center}.demo a{color:var(--turm)}
+header{background:var(--leaf);color:var(--paper);padding:26px 18px 30px;text-align:center}
+header p{margin:0;color:#CFE0D3}
+.no{font-size:76px;font-weight:800;line-height:1;letter-spacing:-.03em;margin:6px 0}
+main{max-width:520px;margin:auto;padding:0 16px 40px}
+.st{background:#fff;border:1.5px solid var(--line);border-radius:20px;padding:18px;margin-top:-16px;position:relative}
+.now{font-size:24px;font-weight:800;margin:0 0 4px}
+.sub{color:var(--mu);margin:0 0 16px}
+ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+ol li{font-size:13px;font-weight:600;color:var(--mu);border-top:6px solid var(--line);padding-top:6px}
+ol li.done{color:var(--leaf);border-color:var(--leaf)}
+ol li.cur{color:var(--ink);border-color:var(--turm)}
+.cx{color:var(--chil);font-weight:700}
+h2{font-size:18px;margin:24px 0 6px}
+.ln{display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px dashed var(--line)}
+.ln span:first-child{color:var(--mu)}
+.tot{display:flex;justify-content:space-between;font-weight:800;font-size:19px;padding-top:10px}
+.pay{margin-top:16px;background:var(--ink);color:var(--paper);border-radius:16px;padding:16px}
+.pay b{color:var(--turm)}
+.pay button{margin-top:10px;width:100%;border:0;border-radius:12px;background:var(--turm);color:var(--ink);font:inherit;font-weight:800;padding:13px;cursor:pointer}
+.pay p{margin:8px 0 0;font-size:14px;color:#CFC8B4}
+.more{display:block;text-align:center;margin-top:20px;color:var(--leaf);font-weight:700}
+.err{text-align:center;padding:40px 10px}
+</style>
+</head>
+<body>
+<div class="demo">Demo by <a href="https://bytevarc.in/">Bytevarc</a>. Kalavara Kitchen is a made-up restaurant.</div>
+<header><p>Kalavara Kitchen · your order</p><div class="no" id="no">…</div><p id="kind"></p></header>
+<main id="m">
+<div class="st"><p class="now" id="now" aria-live="polite">Sending your order…</p><p class="sub" id="sub"></p>
+<ol id="steps"><li>Received</li><li>Accepted</li><li>Cooking</li><li>Ready</li></ol></div>
+<h2>Bill</h2><div id="lines"></div><div class="tot"><span>Total</span><span id="tot"></span></div>
+<div class="pay" id="pay"><b id="payT">Pay when it suits you</b><p id="payP">Pay by UPI from here, or at the counter.</p><button id="upi">Pay by UPI</button></div>
+<a class="more" id="more" href="#">Order something more</a>
+</main>
+<script src="data.js"></script>
+<script>
+const P = new URLSearchParams(location.search), R = P.get("r") || "", ID = P.get("id") || "";
+const $ = s => document.querySelector(s);
+const ORDER = ["new", "accepted", "preparing", "ready", "done"];
+const TEXT = {
+  new: ["Order sent to the kitchen", "Waiting for the restaurant to accept. This page updates by itself."],
+  accepted: ["Accepted", "The kitchen has your order."],
+  preparing: ["Cooking now", "Usually 15–20 minutes."],
+  ready: ["Ready!", ""],
+  done: ["Enjoy your food", "Thanks for ordering direct from Kalavara Kitchen."],
+  cancelled: ["Order cancelled", "The restaurant cancelled this order. Call them if you have questions."],
+};
+let o, tm;
+async function load() {
+  try {
+    o = await KK.api("get?r=" + encodeURIComponent(R) + "&id=" + encodeURIComponent(ID));
+    draw();
+  } catch (e) { $("#now").textContent = e.message; }
+  clearTimeout(tm);
+  if (!o || !["done", "cancelled"].includes(o.status)) tm = setTimeout(load, document.hidden ? 15000 : 4000);
+}
+let prev;
+function draw() {
+  $("#no").textContent = "#" + o.no;
+  $("#kind").textContent = o.type === "dine" ? "Dine-in · Table " + o.tbl : o.type === "parcel" ? "Parcel · pick up at the counter" : "Home delivery";
+  const [a, b] = TEXT[o.status] || TEXT.new;
+  $("#now").textContent = a;
+  $("#sub").textContent = o.status === "ready" ? (o.type === "dine" ? "Coming to your table now." : o.type === "parcel" ? "Collect it at the counter with order #" + o.no + "." : "Out for delivery.") : b;
+  $("#now").className = "now" + (o.status === "cancelled" ? " cx" : "");
+  const i = ORDER.indexOf(o.status);
+  [...$("#steps").children].forEach((li, k) => li.className = o.status === "cancelled" ? "" : k < i || o.status === "done" ? "done" : k === i ? "cur" : "");
+  $("#lines").innerHTML = o.items.map(([id, n, q, p]) => `<div class="ln"><span>${n} × ${q}</span><span>${KK.rs(q * p)}</span></div>`).join("");
+  $("#tot").textContent = KK.rs(o.total);
+  if (o.paid) { $("#payT").textContent = "Paid ✓"; $("#payP").textContent = o.paid === "upi" ? "Paid by UPI. Thank you!" : "Paid at the counter. Thank you!"; $("#upi").hidden = true; }
+  if (prev && prev !== o.status && navigator.vibrate) navigator.vibrate(200);
+  prev = o.status;
+}
+$("#upi").onclick = () => { $("#payP").textContent = "In a real setup this opens Google Pay, PhonePe or Paytm with " + KK.rs(o ? o.total : 0) + " filled in. The owner sees it marked paid."; };
+$("#more").href = "menu?r=" + encodeURIComponent(R) + (o && o.tbl ? "&t=" + o.tbl : "");
+document.addEventListener("visibilitychange", () => { if (!document.hidden) load(); });
+load().then(() => { if (o && o.tbl) $("#more").href += "&t=" + o.tbl; });
+</script>
+</body>
+</html>

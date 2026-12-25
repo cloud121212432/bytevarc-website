@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Direct ordering for restaurants, no commission — Bytevarc</title>
+<meta name="description" content="Your own QR menu and online ordering for Kerala restaurants and bakeries. Orders come straight to you, with no delivery-app commission. Try the live demo.">
+<meta name="theme-color" content="#1F3D2B">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&display=swap" rel="stylesheet">
+<style>
+:root{--leaf:#1F3D2B;--leaf2:#2C5440;--turm:#E8A317;--paper:#FBF6EA;--ink:#1A1A17;--mu:#6B675C;--line:#E6DDC8}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.5 "Bricolage Grotesque",system-ui,sans-serif}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--turm);outline-offset:3px}
+.top{display:flex;justify-content:space-between;align-items:center;max-width:980px;margin:auto;padding:16px 20px}
+.top a{text-decoration:none;font-weight:800}
+.top .wa{background:var(--ink);color:var(--paper);border-radius:999px;padding:8px 16px;font-weight:700;font-size:15px}
+.hero{max-width:980px;margin:auto;padding:28px 20px 40px;display:grid;grid-template-columns:1.1fr .9fr;gap:36px;align-items:center}
+h1{font-size:clamp(38px,6.4vw,64px);line-height:.98;letter-spacing:-.035em;margin:0 0 18px;font-weight:800}
+.lead{font-size:19px;color:#3D3A33;margin:0 0 24px;max-width:34em}
+.cta{display:flex;flex-wrap:wrap;gap:10px}
+.cta a{text-decoration:none;border-radius:14px;padding:14px 20px;font-weight:800}
+.cta .p{background:var(--leaf);color:var(--paper)}
+.cta .s{border:2px solid var(--ink)}
+.cut{background:var(--leaf);color:var(--paper);border-radius:24px;padding:26px}
+.cut p{margin:0;color:#CFE0D3}
+.row{display:flex;justify-content:space-between;align-items:baseline;padding:12px 0;border-bottom:1px dashed #4F7360}
+.row:last-of-type{border:0}
+.row b{font-size:28px}
+.row .gone{text-decoration:line-through;text-decoration-color:var(--turm);text-decoration-thickness:3px;color:#CFE0D3}
+.row.keep b{color:var(--turm)}
+.cut small{display:block;margin-top:10px;color:#A9C2B2;font-size:13px}
+section{max-width:980px;margin:auto;padding:30px 20px}
+h2{font-size:30px;letter-spacing:-.02em;margin:0 0 16px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;counter-reset:s;list-style:none;padding:0;margin:0}
+.steps li{background:#fff;border:1.5px solid var(--line);border-radius:18px;padding:18px;counter-increment:s}
+.steps li::before{content:counter(s);display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--turm);font-weight:800;margin-bottom:8px}
+.steps b{display:block;font-size:19px}
+.steps span{color:var(--mu)}
+.gets{columns:2;gap:30px;padding-left:20px}
+.gets li{margin-bottom:8px;break-inside:avoid}
+.honest{background:#fff;border-left:5px solid var(--turm);padding:16px 20px;border-radius:0 14px 14px 0}
+.honest p{margin:0}
+footer{text-align:center;color:var(--mu);font-size:14px;padding:30px 20px 40px}
+@media (max-width:760px){.hero{grid-template-columns:1fr}.steps{grid-template-columns:1fr}.gets{columns:1}}
+</style>
+</head>
+<body>
+<div class="top"><a href="/">Bytevarc</a><a class="wa" href="https://wa.me/919496770894?text=Hi%20Bytevarc%2C%20I%20saw%20the%20direct%20ordering%20demo.%20I%20want%20this%20for%20my%20restaurant." target="_blank" rel="noopener">WhatsApp us</a></div>
+<div class="hero">
+<div>
+<h1>Your own ordering. No commission.</h1>
+<p class="lead">Customers scan a QR code at the table or on your parcel bag, pick their food and order. It comes straight to your counter phone. No delivery app in the middle taking a share of every bill.</p>
+<div class="cta"><a class="p" href="owner?qr=1">Try the live demo</a><a class="s" href="menu">See the customer menu</a></div>
+</div>
+<div class="cut" aria-label="Example: one ₹1,000 order">
+<p>On a ₹1,000 order</p>
+<div class="row"><span>Through a delivery app</span><b class="gone">₹750</b></div>
+<div class="row keep"><span>Ordered direct from you</span><b>₹1,000</b></div>
+<small>Delivery apps commonly take 20–30% per order. Example only.</small>
+</div>
+</div>
+<section>
+<h2>Try it in one minute</h2>
+<ol class="steps">
+<li><b>Open the order screen</b><span>On your laptop or one phone. This is your counter.</span></li>
+<li><b>Scan the table QR</b><span>With another phone. Add biryani, place the order.</span></li>
+<li><b>Watch it arrive</b><span>Accept, cook, mark ready. The customer's phone updates by itself.</span></li>
+</ol>
+</section>
+<section>
+<h2>What your restaurant gets</h2>
+<ul class="gets">
+<li>Your menu with photos and prices, on your own link</li>
+<li>QR codes for every table and for parcel bags</li>
+<li>Dine-in, parcel and home delivery orders</li>
+<li>A live order screen for the counter. No app to install</li>
+<li>Customers see "accepted, cooking, ready" on their phone</li>
+<li>One tap to WhatsApp the customer when food is ready</li>
+<li>Paid or not paid, UPI or cash, for every bill</li>
+<li>Today's orders, sales and most-ordered dish</li>
+</ul>
+</section>
+<section>
+<div class="honest"><p><b>Keep Swiggy and Zomato for new customers.</b> Move your regular customers to your own ordering, and every order from them is money you keep. We set it all up, add your menu and print your QR codes. You just cook.</p></div>
+</section>
+<footer>Made by <a href="/">Bytevarc</a>, Thrissur. Kalavara Kitchen in the demo is a made-up restaurant.</footer>
+</body>
+</html>

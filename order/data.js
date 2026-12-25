@@ -1,0 +1,31 @@
+// Kalavara Kitchen demo menu. Prices must match functions/api/ord/[[path]].js
+window.KK = {
+  name: "Kalavara Kitchen",
+  town: "Thrissur",
+  cats: [
+    ["Biryani", ["b1", "b2", "b3", "b4", "g4"]],
+    ["Grill & mandi", ["g1", "g2", "g3"]],
+    ["Meals & sides", ["m1", "s1", "s2", "s3"]],
+    ["Drinks & dessert", ["d1", "d2", "d3"]],
+  ],
+  items: {
+    b1: ["Chicken dum biryani", 190, "Malabar style, sealed and slow-cooked.", "1771796992969-05bb88a0516a", 1],
+    b2: ["Beef biryani", 210, "Thalassery kaima rice, raita, pickle.", "1633945274405-b6c8069047b0"],
+    b3: ["Mutton biryani", 290, "Tender goat, fried onion, cashew.", "1716550781939-beb7d7247aae"],
+    b4: ["Fish biryani", 260, "Seer fish, mild masala.", "1563379091339-03b21ab4a4f8"],
+    g4: ["Family pot biryani", 899, "Chicken biryani for 4, in a clay pot.", "1779231127187-fe90c5d669c9"],
+    g1: ["Al faham (half)", 240, "Charcoal grilled, with mayo and kuboos.", "1786209677036-1580ca1b280d", 1],
+    g2: ["Chicken mandi (half)", 360, "Smoky rice, enough for two.", "1697155406055-2db32d47ca07"],
+    g3: ["Shawarma plate", 160, "With fries and garlic sauce.", "1705174299330-939dd03cc864"],
+    m1: ["Kerala meals", 110, "Lunch only. Rice, sambar, 3 curries.", "1625398407796-82650a8c135f"],
+    s1: ["Porotta", 15, "Layered, fresh off the tawa."],
+    s2: ["Beef fry", 160, "Coconut slices, curry leaves."],
+    s3: ["Chicken 65", 170, "Crisp, spicy, boneless."],
+    d1: ["Fresh lime soda", 40, "Sweet, salt or mixed."],
+    d2: ["Sulaimani", 20, "Black tea, lemon, a little spice."],
+    d3: ["Falooda", 110, "Ice cream, rose syrup, nuts."],
+  },
+  img: (id, w) => "https://images.unsplash.com/photo-" + id + "?w=" + w + "&q=70&auto=format&fit=crop",
+  rs: n => "₹" + Number(n).toLocaleString("en-IN"),
+  api: (p, o) => fetch("/api/ord/" + p, o).then(async r => { const j = await r.json().catch(() => ({})); if (!r.ok) throw new Error(j.error || "Something went wrong. Try again."); return j; }),
+};
