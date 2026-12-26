@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#12263A">
+<title>Your token — Sunrise Family Clinic</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#EEF3F6;--card:#fff;--ink:#12263A;--mu:#5C6B78;--line:#D5DEE5;--coral:#E4572E;--sky:#DCEAF3;--ok:#1E7B53}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 "Schibsted Grotesk",system-ui,sans-serif}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+.demo{background:var(--ink);color:#B8C6D2;font-size:13px;padding:7px 16px;text-align:center}.demo a{color:#fff}
+main{max-width:480px;margin:auto;padding:18px 16px 40px}
+.tk{background:var(--card);border-radius:22px;position:relative;overflow:hidden}
+.tk .hd{background:var(--ink);color:#fff;padding:16px 18px;display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.tk .hd small{display:block;color:#B8C6D2;font-size:13px}
+.tk .num{text-align:center;padding:16px 10px 6px}
+.tk .num small{font-weight:700;color:var(--mu);letter-spacing:.02em}
+.tk .num b{display:block;font-size:132px;line-height:.95;font-weight:900;letter-spacing:-.05em;font-variant-numeric:tabular-nums}
+.perf{height:22px;position:relative;margin:4px 0}
+.perf::before{content:"";position:absolute;left:18px;right:18px;top:50%;border-top:3px dotted var(--line)}
+.perf::after{content:"";position:absolute;left:-11px;right:-11px;top:0;height:22px;background:radial-gradient(circle at 0 50%,var(--bg) 11px,transparent 12px) left/50% 100% no-repeat,radial-gradient(circle at 100% 50%,var(--bg) 11px,transparent 12px) right/50% 100% no-repeat}
+.st{padding:6px 18px 20px;text-align:center}
+.big{font-size:26px;font-weight:900;margin:0;letter-spacing:-.01em}
+.big.turn{color:var(--coral)}
+.sub{color:var(--mu);margin:4px 0 0}
+.line{display:flex;justify-content:center;flex-wrap:wrap;gap:6px;margin:16px 0 4px}
+.line i{width:14px;height:14px;border-radius:50%;background:var(--line)}
+.line i.now{background:var(--ink)}
+.line i.me{background:var(--coral);box-shadow:0 0 0 4px rgba(228,87,46,.25)}
+.line i.more{background:none;width:auto;height:auto;font-style:normal;color:var(--mu);font-size:13px;line-height:14px}
+.meta{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--line)}
+.meta div{padding:12px 16px}
+.meta div+div{border-left:1px solid var(--line)}
+.meta small{display:block;color:var(--mu);font-size:13px}
+.meta b{font-size:24px;font-weight:900}
+.acts{display:grid;gap:8px;margin-top:14px}
+.acts button,.acts a{display:block;text-align:center;text-decoration:none;color:var(--ink);background:#fff;border:2px solid var(--ink);border-radius:14px;padding:13px;font-weight:700}
+.acts .p{background:var(--coral);border-color:var(--coral);color:#fff}
+.acts .on{background:var(--ok);border-color:var(--ok);color:#fff}
+.acts .x{border-color:var(--line);color:var(--coral)}
+.sure{display:none;background:#FCEDE8;border-radius:12px;padding:12px}
+.sure.on{display:block}
+.sure p{margin:0 0 8px}
+.sure div{display:flex;gap:8px}
+.sure button{flex:1;border-radius:10px;padding:10px;font-weight:700;border:2px solid var(--coral);background:var(--coral);color:#fff}
+.sure button+button{background:#fff;color:var(--ink);border-color:var(--line)}
+.turnbg{position:fixed;inset:0;background:var(--coral);color:#fff;display:none;place-items:center;text-align:center;z-index:20;padding:24px}
+.turnbg.on{display:grid}
+.turnbg b{display:block;font-size:150px;line-height:.9;font-weight:900}
+.turnbg p{font-size:24px;font-weight:800;margin:10px 0 20px}
+.turnbg button{border:0;background:#fff;color:var(--coral);border-radius:14px;padding:14px 24px;font-weight:800;font-size:18px}
+.err{text-align:center;color:var(--mu);padding:40px 0}
+</style>
+</head>
+<body>
+<div class="demo">Demo by <a href="https://bytevarc.in/clinic/">Bytevarc</a>. Sunrise Family Clinic is a made-up clinic.</div>
+<main id="m"><p class="err">Loading your token…</p></main>
+<div class="turnbg" id="turn" role="alertdialog" aria-labelledby="turnT"><div><b id="turnN"></b><p id="turnT">It's your turn. Please go in.</p><button id="turnOk">OK</button></div></div>
+<script src="clinic.js"></script>
+<script>
+const $ = s => document.querySelector(s);
+const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const P = new URLSearchParams(location.search), R = P.get("r") || "", ID = P.get("id") || "";
+let t, prev = null, alertOn = false, ac, warned = false, timer, sure = false;
+const at = mins => new Date(Date.now() + mins * 60000).toLocaleTimeString("en-IN", { hour: "numeric", minute: "2-digit" });
+
+async function load() {
+  clearTimeout(timer);
+  try { t = await CL.api(`mine?r=${encodeURIComponent(R)}&id=${encodeURIComponent(ID)}`); }
+  catch (e) { $("#m").innerHTML = `<p class="err">${esc(e.message)}<br><a href="take?r=${encodeURIComponent(R)}">Take a token</a></p>`; return; }
+  CL.remember(R, ID, t.day);
+  draw();
+  if (prev && prev !== "called" && t.status === "called") yourTurn();
+  if (alertOn && t.status === "waiting" && t.ahead <= 2 && !warned) { warned = true; CL.chime(ac); navigator.vibrate && navigator.vibrate([300, 150, 300]); }
+  prev = t.status;
+  if (["waiting", "called"].includes(t.status)) timer = setTimeout(load, document.hidden ? 15000 : 5000);
+}
+function draw() {
+  const q = t.q, [dn] = CL.docs[t.doc], wait = t.ahead * q.avg;
+  let big, sub, cls = "";
+  if (t.status === "called") { big = "It's your turn"; sub = "Please go in to " + dn + "."; cls = "turn"; }
+  else if (t.status === "waiting") {
+    big = t.ahead === 0 ? "You're next" : t.ahead === 1 ? "1 person ahead" : t.ahead + " people ahead";
+    sub = q.paused === 1 ? (q.note || "The doctor is on a short break.") + " The queue will continue soon." : t.ahead === 0 ? "Please be at the clinic now." : "Be at the clinic by about " + at(Math.max(0, wait - 10)) + ".";
+  } else if (t.status === "done") { big = "Consultation done"; sub = "Get well soon!"; }
+  else if (t.status === "missed") { big = "You missed your turn"; sub = "Please tell the reception you've arrived. They can call you next."; cls = "turn"; }
+  else { big = "Token cancelled"; sub = ""; }
+  // the dots: who is in, the people ahead, you
+  let dots = "";
+  if (t.status === "waiting") {
+    dots = `<div class="line" aria-hidden="true"><i class="now" title="Now with the doctor"></i>${t.ahead > 10 ? `<i></i><i></i><i></i><i class="more">+${t.ahead - 6}</i><i></i><i></i><i></i>` : "<i></i>".repeat(t.ahead)}<i class="me"></i></div>`;
+  }
+  const live = ["waiting", "called"].includes(t.status);
+  $("#m").innerHTML = `<div class="tk"><div class="hd"><div>${esc(dn)}<small>${esc(CL.docs[t.doc][1])} · ${esc(t.name)}</small></div><div style="text-align:right">Sunrise<small>Family Clinic</small></div></div>
+<div class="num"><small>YOUR TOKEN</small><b>${t.no}</b></div><div class="perf"></div>
+<div class="st"><p class="big ${cls}" aria-live="polite">${big}</p><p class="sub">${esc(sub)}</p>${dots}</div>
+<div class="meta"><div><small>Now with the doctor</small><b>${q.now || "–"}</b></div><div><small>${t.status === "waiting" ? "Your wait" : "Seen today"}</small><b>${t.status === "waiting" ? (t.ahead ? "~" + CL.mins(wait) : "Next") : q.seen}</b></div></div></div>
+<div class="acts">
+${live && t.status === "waiting" ? `<button id="al" class="${alertOn ? "on" : "p"}">${alertOn ? "Alert on: we'll buzz when you're close" : "Alert me when my turn is near"}</button>` : ""}
+${live ? `<button id="share">Send this link on WhatsApp</button>` : ""}
+${t.status === "waiting" ? `<button class="x" id="cx">Cancel my token</button><div class="sure ${sure ? "on" : ""}" id="sure"><p>Cancel token ${t.no}? Others move up.</p><div><button id="yes">Yes, cancel</button><button id="no">Keep it</button></div></div>` : ""}
+<a href="take?r=${encodeURIComponent(R)}">Take another token</a></div>
+${live ? `<p class="sub" style="text-align:center;margin-top:12px;font-size:14px">Keep this page open, or come back to it any time. It updates by itself.</p>` : ""}`;
+  document.title = (t.status === "called" ? "YOUR TURN · " : t.status === "waiting" ? t.ahead + " ahead · " : "") + "Token " + t.no;
+  const al = $("#al"); if (al) al.onclick = () => { alertOn = !alertOn; if (alertOn) { ac = ac || new (window.AudioContext || window.webkitAudioContext)(); ac.resume(); CL.chime(ac); } draw(); };
+  const sh = $("#share"); if (sh) sh.onclick = () => { const x = `My token ${t.no} for ${dn} at Sunrise Family Clinic. Live status: ${location.href}`; navigator.share ? navigator.share({ text: x }).catch(() => {}) : window.open("https://wa.me/?text=" + encodeURIComponent(x), "_blank", "noopener"); };
+  const cx = $("#cx"); if (cx) cx.onclick = () => { sure = true; draw(); $("#yes").focus(); };
+  const no = $("#no"); if (no) no.onclick = () => { sure = false; draw(); };
+  const yes = $("#yes"); if (yes) yes.onclick = async () => { yes.disabled = true; try { await CL.api("cancel", { method: "POST", body: JSON.stringify({ r: R, id: ID }) }); } catch (e) {} sure = false; load(); };
+}
+function yourTurn() {
+  $("#turnN").textContent = t.no; $("#turn").classList.add("on"); $("#turnOk").focus();
+  if (ac) CL.chime(ac, true); navigator.vibrate && navigator.vibrate([500, 200, 500, 200, 500]);
+}
+$("#turnOk").onclick = () => $("#turn").classList.remove("on");
+document.addEventListener("visibilitychange", () => { if (!document.hidden) load(); });
+load();
+</script>
+</body>
+</html>

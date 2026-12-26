@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#12263A">
+<title>Token desk — Sunrise Family Clinic</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#EEF3F6;--card:#fff;--ink:#12263A;--mu:#5C6B78;--line:#D5DEE5;--coral:#E4572E;--sky:#DCEAF3;--ok:#1E7B53;--amber:#B26B00}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.4 "Schibsted Grotesk",system-ui,sans-serif}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+.top{background:var(--ink);color:#fff;padding:12px 16px;display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center}
+.top h1{margin:0;font-size:21px;font-weight:900;line-height:1.1}
+.top h1 small{display:block;font-weight:500;font-size:13px;color:#B8C6D2}
+.tools{display:flex;gap:6px;flex-wrap:wrap;margin-left:auto}
+.tb{border:1.5px solid #34495E;background:#1B3349;color:#fff;border-radius:10px;padding:8px 12px;font-weight:600;text-decoration:none}
+.tb.hot{background:#fff;color:var(--ink);border-color:#fff}
+.seed{max-width:1200px;margin:12px auto 0;padding:0 16px}
+.seed div{background:#FFF4D6;border:1.5px solid #F0D58A;border-radius:12px;padding:10px 14px;display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+.seed button{border:0;background:var(--ink);color:#fff;border-radius:10px;padding:8px 12px;font-weight:700}
+.tabs{display:none}
+.grid{max-width:1200px;margin:14px auto 30px;padding:0 16px;display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}
+.pan{background:var(--card);border:1.5px solid var(--line);border-radius:18px;overflow:hidden}
+.ph{padding:14px 16px;display:flex;justify-content:space-between;gap:10px;align-items:flex-start;border-bottom:1.5px solid var(--line)}
+.ph b{font-size:18px}
+.ph small{display:block;color:var(--mu)}
+.state{display:flex;gap:4px;background:#EEF2F5;border-radius:10px;padding:3px;flex:none}
+.state button{border:0;background:none;border-radius:8px;padding:5px 9px;font-size:13px;font-weight:700;color:var(--mu)}
+.state button[aria-pressed=true]{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.state button[aria-pressed=true][data-p="1"]{color:var(--amber)}
+.state button[aria-pressed=true][data-p="2"]{color:var(--coral)}
+.now{display:flex;gap:16px;align-items:center;padding:16px}
+.now .n{background:var(--ink);color:#fff;border-radius:16px;min-width:120px;text-align:center;padding:8px 12px}
+.now .n small{display:block;font-size:12px;font-weight:700;color:#B8C6D2;letter-spacing:.03em}
+.now .n b{font-size:64px;font-weight:900;line-height:1;font-variant-numeric:tabular-nums}
+.now .who{flex:1;min-width:0}
+.now .who b{display:block;font-size:20px}
+.now .who span{color:var(--mu)}
+.call{display:block;width:calc(100% - 32px);margin:0 16px 14px;border:0;border-radius:14px;background:var(--coral);color:#fff;font-weight:800;font-size:19px;padding:15px}
+.call:disabled{background:#C6D1DA}
+.add{display:grid;grid-template-columns:2fr 1fr 1.6fr auto;gap:6px;padding:0 16px 14px}
+.add input{border:1.5px solid var(--line);border-radius:10px;padding:8px 10px;min-width:0}
+.add button{border:1.5px solid var(--ink);background:#fff;border-radius:10px;padding:8px 12px;font-weight:700}
+.lh{display:flex;justify-content:space-between;padding:8px 16px;background:#F5F8FA;border-top:1.5px solid var(--line);border-bottom:1px solid var(--line);font-size:13px;font-weight:700;color:var(--mu)}
+.list{max-height:520px;overflow:auto}
+.tr{display:grid;grid-template-columns:46px 1fr auto;gap:10px;align-items:center;padding:9px 16px;border-bottom:1px solid #EDF1F4}
+.tr .no{font-size:22px;font-weight:900;font-variant-numeric:tabular-nums}
+.tr .nm b{display:block}
+.tr .nm span{color:var(--mu);font-size:13px}
+.tag{display:inline-block;font-size:11px;font-weight:700;border:1px solid currentColor;border-radius:4px;padding:0 4px;margin-left:4px;color:var(--mu);vertical-align:1px}
+.tag.on{color:var(--ok)}
+.ra{display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end}
+.ra button,.ra a{border:1.5px solid var(--line);background:#fff;border-radius:8px;padding:5px 8px;font-size:13px;font-weight:700;text-decoration:none;color:var(--ink)}
+.ra .w{border-color:var(--ok);color:var(--ok)}
+.ra .x{color:var(--coral)}
+.tr.missed{background:#FFF7F4}
+.tr.missed .no{color:var(--coral)}
+.tr.done{color:#8A97A3}
+.empty{padding:20px 16px;color:var(--mu);text-align:center}
+dialog{border:0;border-radius:18px;padding:20px;width:min(400px,calc(100% - 24px))}
+dialog::backdrop{background:rgba(18,38,58,.55)}
+dialog h2{margin:0 0 4px}
+dialog p{margin:0 0 10px;color:var(--mu)}
+.qrs{display:grid;place-items:center}.qrs svg{width:220px;height:220px}
+.da{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.da a,.da button{border:2px solid var(--ink);background:#fff;border-radius:10px;padding:10px;font-weight:700;text-align:center;text-decoration:none;color:var(--ink)}
+.da .p{background:var(--ink);color:#fff}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:#fff;font-weight:800;padding:12px 18px;border-radius:12px;display:none;z-index:30;box-shadow:0 6px 20px rgba(0,0,0,.2)}
+.toast b{color:#FFB29A;font-size:20px}
+.foot{max-width:1200px;margin:0 auto 30px;padding:0 16px;color:var(--mu);font-size:13px}
+.foot button{border:1.5px solid var(--line);background:#fff;border-radius:8px;padding:5px 9px;font-weight:600;margin-left:6px}
+@media (max-width:860px){
+  .grid{grid-template-columns:1fr}
+  .tabs{display:flex;gap:6px;max-width:1200px;margin:12px auto 0;padding:0 16px}
+  .tabs button{flex:1;border:1.5px solid var(--line);background:#fff;border-radius:10px;padding:9px;font-weight:700}
+  .tabs button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+  .pan{display:none}.pan.show{display:block}
+  .ph{flex-wrap:wrap}
+  .add{grid-template-columns:1fr 70px;}
+  .add input:nth-child(3){grid-column:1}
+}
+</style>
+</head>
+<body>
+<div class="top">
+<h1>Sunrise Family Clinic<small>Token desk · today</small></h1>
+<div class="tools"><button class="tb" id="qrBtn">Token QR</button><a class="tb" id="tvLink" target="_blank" rel="noopener">Open TV screen</a><button class="tb hot" id="snd">Turn on sound</button></div>
+</div>
+<div class="seed" id="seed" hidden><div><span><b>No patients yet today.</b> Add a sample morning to see a busy OP.</span><button id="seedBtn">Add sample patients</button></div></div>
+<div class="tabs" role="group" aria-label="Doctor"><button data-tab="gen" aria-pressed="true">Dr. Anitha</button><button data-tab="kid" aria-pressed="false">Dr. Rajesh</button></div>
+<div class="grid" id="grid"></div>
+<p class="foot">Demo by <a href="/clinic/">Bytevarc</a>. Patients who scan the QR get a token and see the queue live on their phone. A missed patient put back in the queue is called next. Demo tokens are deleted after 2 days. <button id="reset">Start a fresh demo</button></p>
+<dialog id="qd" aria-labelledby="qdh"><h2 id="qdh">Scan for a token</h2><p>Stick this at the entrance and the reception desk. Share the link on WhatsApp for patients at home.</p><div class="qrs" id="qr"></div><div class="da"><a class="p" id="qOpen" target="_blank" rel="noopener">Open token page</a><button id="qCopy">Copy link</button><button id="qX" style="grid-column:1/-1">Close</button></div></dialog>
+<div class="toast" id="toast" role="status"></div>
+<script src="clinic.js"></script>
+<script src="/order/qrcode.js"></script>
+<script>
+const $ = s => document.querySelector(s);
+const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let C, D = { tokens: [], q: {} }, timer, sound = false, ac, tab = "gen", seenIds = null, busy = false;
+const H = () => ({ "X-Owner-Key": C.k });
+async function getClinic(fresh) {
+  try { C = JSON.parse(localStorage.getItem("cl_clinic") || "null"); } catch (e) {}
+  if (!C || fresh) { C = await CL.api("clinic", { method: "POST" }); localStorage.setItem("cl_clinic", JSON.stringify(C)); seenIds = null; }
+  $("#tvLink").href = "tv?r=" + C.r;
+}
+const takeUrl = () => location.origin + "/clinic/take?r=" + C.r;
+const ago = ts => { const m = Math.round((Date.now() - ts) / 60000); return m < 1 ? "just now" : m < 60 ? m + " min" : Math.floor(m / 60) + " hr " + (m % 60) + " min"; };
+
+async function poll() {
+  clearTimeout(timer);
+  try {
+    D = await CL.api("desk?r=" + C.r, { headers: H() });
+    const online = D.tokens.filter(t => t.kind === "online");
+    if (seenIds) { const fresh = online.filter(t => !seenIds.has(t.id)); if (fresh.length) { const f = fresh[fresh.length - 1]; toast(`New online token <b>${f.no}</b> for ${esc(CL.docs[f.doc][0])}: ${esc(f.name)}`); if (sound) CL.chime(ac); } }
+    seenIds = new Set(online.map(t => t.id));
+    if (!busy) draw();
+  } catch (e) { if (/Owner key/.test(e.message)) await getClinic(true); }
+  timer = setTimeout(poll, document.hidden ? 15000 : 4000);
+}
+
+function draw() {
+  $("#seed").hidden = D.tokens.length > 3;
+  $("#grid").innerHTML = Object.entries(CL.docs).map(([d, [dn, sp]]) => {
+    const q = D.q[d] || { waiting: [], avg: 6 }, ts = D.tokens.filter(t => t.doc === d);
+    const cur = ts.filter(t => t.status === "called").sort((a, b) => b.called - a.called)[0];
+    const waiting = ts.filter(t => t.status === "waiting"), missed = ts.filter(t => t.status === "missed"), done = ts.filter(t => t.status === "done");
+    const nextT = waiting[0];
+    const row = t => {
+      const ph = (t.phone || "").replace(/\D/g, "").slice(-10), ahead = waiting.indexOf(t);
+      const msg = `Hi, this is Sunrise Family Clinic. Token ${t.no} (${t.name}) for ${dn}: your turn is coming up in about ${Math.max(5, ahead * q.avg)} minutes. Please reach the clinic.`;
+      return `<div class="tr ${t.status}"><span class="no">${t.no}</span><span class="nm"><b>${esc(t.name)}${t.age ? `, ${esc(t.age)}` : ""}<span class="tag ${t.kind === "online" ? "on" : ""}">${t.kind === "online" ? "ONLINE" : "DESK"}</span></b><span>${t.status === "missed" ? "Missed · called but not here" : "Waiting " + ago(t.created)}${t.phone ? " · " + esc(t.phone) : ""}</span></span>
+<span class="ra">${t.status === "missed" ? `<button data-set="waiting" data-id="${t.id}">Back in queue</button>` : `<button data-set="called" data-id="${t.id}">Call now</button>${ph.length === 10 ? `<a class="w" href="https://wa.me/91${ph}?text=${encodeURIComponent(msg)}" target="_blank" rel="noopener">WhatsApp</a>` : ""}`}<button class="x" data-set="cancelled" data-id="${t.id}" aria-label="Remove token ${t.no}">✕</button></span></div>`;
+    };
+    return `<section class="pan ${tab === d ? "show" : ""}" data-pan="${d}">
+<div class="ph"><div><b>${dn}</b><small>${sp} · ${done.length} seen · ${waiting.length} waiting${waiting.length ? " · about " + CL.mins(waiting.length * q.avg) : ""}</small></div>
+<div class="state" role="group" aria-label="Queue status"><button data-doc="${d}" data-p="0" aria-pressed="${!q.paused}">Running</button><button data-doc="${d}" data-p="1" aria-pressed="${q.paused === 1}">Break</button><button data-doc="${d}" data-p="2" aria-pressed="${q.paused === 2}">Close online</button></div></div>
+<div class="now"><div class="n"><small>NOW IN</small><b>${cur ? cur.no : "–"}</b></div><div class="who">${cur ? `<b>${esc(cur.name)}${cur.age ? ", " + esc(cur.age) : ""}</b><span>In since ${ago(cur.called)}</span><div class="ra" style="justify-content:flex-start;margin-top:6px"><button data-set="missed" data-id="${cur.id}">Not here, mark missed</button></div>` : `<b>No one in yet</b><span>Tap Call next to start</span>`}</div></div>
+<button class="call" data-next="${d}" ${nextT ? "" : "disabled"}>${nextT ? `Call next: token ${nextT.no}` : cur ? "Finish (no one waiting)" : "No one waiting"}</button>
+<form class="add" data-add="${d}"><input name="n" placeholder="Walk-in name" maxlength="40" aria-label="Walk-in patient name"><input name="a" placeholder="Age" maxlength="12" aria-label="Age"><input name="p" type="tel" placeholder="Phone (optional)" maxlength="15" aria-label="Phone"><button>Give token</button></form>
+<div class="lh"><span>Waiting (${waiting.length})</span><span>Next in line first</span></div>
+<div class="list">${missed.map(row).join("")}${waiting.map(row).join("") || (missed.length ? "" : `<div class="empty">No one waiting.</div>`)}</div>
+</section>`;
+  }).join("");
+  // "Finish" when nobody is waiting
+  document.querySelectorAll("[data-next]").forEach(b => { if (b.textContent.startsWith("Finish")) b.disabled = false; });
+}
+
+async function post(p, b) { busy = true; try { await CL.api(p, { method: "POST", headers: H(), body: JSON.stringify({ r: C.r, ...b }) }); } catch (e) { toast(esc(e.message)); } busy = false; poll(); }
+document.addEventListener("click", e => {
+  const n = e.target.closest("[data-next]"); if (n) { n.disabled = true; post("next", { doc: n.dataset.next }).then(() => sound && CL.chime(ac, true)); }
+  const s = e.target.closest("[data-set]"); if (s) { s.disabled = true; post("set", { id: s.dataset.id, status: s.dataset.set }); }
+  const p = e.target.closest("[data-p]"); if (p) { const v = +p.dataset.p; post("state", { doc: p.dataset.doc, paused: v, note: v === 2 ? "closed" : v === 1 ? "Doctor is on a short break" : "" }); }
+  const t = e.target.closest("[data-tab]"); if (t) { tab = t.dataset.tab; document.querySelectorAll("[data-tab]").forEach(x => x.setAttribute("aria-pressed", x === t)); document.querySelectorAll("[data-pan]").forEach(x => x.classList.toggle("show", x.dataset.pan === tab)); }
+});
+document.addEventListener("submit", async e => {
+  const f = e.target.closest("[data-add]"); if (!f) return; e.preventDefault();
+  busy = true;
+  try { const t = await CL.api("take", { method: "POST", headers: H(), body: JSON.stringify({ r: C.r, doc: f.dataset.add, name: f.n.value, age: f.a.value, phone: f.p.value }) }); toast(`Token <b>${t.no}</b> given to ${esc(f.n.value || "walk-in")}`); f.reset(); }
+  catch (err) { toast(esc(err.message)); }
+  busy = false; poll();
+});
+document.addEventListener("focusin", e => { if (e.target.closest("[data-add]")) busy = true; });
+document.addEventListener("focusout", e => { if (e.target.closest("[data-add]")) setTimeout(() => { if (!document.activeElement.closest("[data-add]")) { busy = false; } }, 50); });
+
+$("#qrBtn").onclick = () => { const q = qrcode(0, "M"); q.addData(takeUrl()); q.make(); $("#qr").innerHTML = q.createSvgTag({ cellSize: 4, margin: 2, scalable: true }); $("#qOpen").href = takeUrl(); $("#qd").showModal(); };
+$("#qCopy").onclick = async () => { try { await navigator.clipboard.writeText(takeUrl()); $("#qCopy").textContent = "Copied"; } catch (e) { prompt("Copy this link", takeUrl()); } };
+$("#qX").onclick = () => $("#qd").close();
+$("#snd").onclick = () => { sound = !sound; if (sound) { ac = ac || new (window.AudioContext || window.webkitAudioContext)(); ac.resume(); CL.chime(ac); } $("#snd").textContent = sound ? "Sound on" : "Turn on sound"; $("#snd").classList.toggle("hot", !sound); };
+$("#seedBtn").onclick = () => { $("#seedBtn").disabled = true; post("seed", {}); };
+$("#reset").onclick = async () => { await getClinic(true); poll(); };
+function toast(m) { const t = $("#toast"); t.innerHTML = m; t.style.display = "block"; clearTimeout(t._t); t._t = setTimeout(() => t.style.display = "none", 5000); }
+document.addEventListener("visibilitychange", () => { if (!document.hidden) poll(); });
+(async () => {
+  try { await getClinic(); } catch (e) { $("#grid").innerHTML = `<p>${esc(e.message)}</p>`; return; }
+  poll();
+  if (new URLSearchParams(location.search).has("qr")) $("#qrBtn").click();
+})();
+</script>
+</body>
+</html>
