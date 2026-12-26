@@ -1,0 +1,717 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Red Ember, Kochi — Asian kitchen &amp; bar on Marine Drive</title>
+<meta name="description" content="Wok-fired Asian kitchen and bar in Kochi. Build your own table, open the menu book, and book a table in a minute. A Bytevarc sample website.">
+<meta name="theme-color" content="#6B0F2A">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://images.pexels.com">
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet">
+<style>
+:root{--ac:#6B0F2A;--wine:#6B0F2A;--wine2:#4E0A1F;--wine3:#8A1638;--cream:#F1E3CC;--cream2:#E7D3B3;--gold:#F4B400;--ink:#1D0B10;--mu:#7C6A6E;--line:#EBDDD4;--paper:#FFFBF5;--white:#fff;--pink:#F6D9DF}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.001s!important;transition-duration:.001s!important}}
+body{background:var(--paper);color:var(--ink);font:16px/1.5 "DM Sans",system-ui,sans-serif;overflow-x:hidden}
+img{display:block;max-width:100%}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.d{font-family:"Big Shoulders Display",Impact,sans-serif;font-weight:900;text-transform:uppercase;letter-spacing:.005em;line-height:.88}
+.g{color:var(--gold)}
+.wrap{max-width:1240px;margin:auto;padding:0 24px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:999px;padding:13px 22px;font-weight:700;text-decoration:none;white-space:nowrap}
+.btn.gold{background:var(--gold);color:var(--ink)}
+.btn.line{border:2px solid currentColor;padding:11px 20px}
+.btn.wine{background:var(--wine);color:#fff}
+.kick{font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase}
+
+/* intro */
+.intro{position:fixed;inset:0;z-index:100;background:radial-gradient(circle at 50% 60%,#3A0A16,#14050A 70%);display:grid;place-items:center;transition:opacity .6s,visibility .6s}
+.intro.done{opacity:0;visibility:hidden}
+.intro .mark{text-align:center;color:#fff}
+.intro .mark b{display:block;font-size:clamp(64px,12vw,150px)}
+.intro .mark span{letter-spacing:.4em;font-size:13px;color:#E8B9C4}
+.intro .emb{position:absolute;width:6px;height:6px;border-radius:50%;background:var(--gold);box-shadow:0 0 12px 3px #FF7A1A;animation:rise 2.4s linear infinite;opacity:0}
+@keyframes rise{0%{transform:translateY(0) scale(1);opacity:0}15%{opacity:1}100%{transform:translateY(-46vh) translateX(var(--dx)) scale(.2);opacity:0}}
+.intro .mark b span{display:inline-block;animation:pop .7s cubic-bezier(.2,1.4,.4,1) both}
+@keyframes pop{from{transform:translateY(40%) scale(.6);opacity:0}}
+
+/* nav */
+.nav{position:fixed;top:0;left:0;right:0;z-index:50;transition:background .3s,box-shadow .3s}
+.nav .in{max-width:1320px;margin:auto;display:flex;align-items:center;gap:22px;padding:14px 24px}
+.nav.solid{background:rgba(78,10,31,.94);backdrop-filter:blur(10px);box-shadow:0 6px 24px rgba(0,0,0,.18)}
+.logo{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none}
+.logo i{width:34px;height:34px;border-radius:50%;background:radial-gradient(circle at 50% 70%,var(--gold),#E0461F 60%,var(--wine) 61%);box-shadow:0 0 0 2px #fff inset}
+.logo b{font-family:"Big Shoulders Display";font-weight:900;font-size:24px;letter-spacing:.04em}
+.nav ul{display:flex;gap:22px;list-style:none;padding:0;margin-left:auto}
+.nav ul a{color:#F7DCE3;text-decoration:none;font-weight:500}
+.nav ul a:hover{color:#fff}
+.nav .btn{padding:10px 18px}
+.burger{display:none;margin-left:auto;background:none;border:2px solid #fff;border-radius:10px;color:#fff;padding:6px 12px;font-weight:700}
+
+/* hero: the turning table */
+.hero{position:relative;min-height:100svh;background:linear-gradient(115deg,var(--wine2) 0%,var(--wine) 52%,var(--wine3) 100%);color:#fff;overflow:hidden;display:flex;align-items:center}
+.hero .txt{position:relative;z-index:3;max-width:520px;padding:120px 24px 60px max(24px,calc((100vw - 1240px)/2 + 24px))}
+.hero .kick{color:#F0B8C6}
+.hero h1{font-size:clamp(58px,8.6vw,118px);margin:14px 0 18px;min-height:1.8em}
+.hero h1 .w{display:block;transition:opacity .35s,transform .35s}
+.hero h1.swap .w{opacity:0;transform:translateY(18px)}
+.hero .desc{color:#F2D6DD;max-width:40ch;min-height:4.5em;transition:opacity .35s}
+.hero .meta{display:flex;align-items:center;gap:16px;margin:22px 0 26px;flex-wrap:wrap}
+.hero .price{font-family:"Big Shoulders Display";font-weight:800;font-size:40px}
+.hero .tag{border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:5px 12px;font-size:13px}
+.hero .cta{display:flex;gap:12px;flex-wrap:wrap}
+.hero .ctrl{display:flex;align-items:center;gap:14px;margin-top:34px}
+.hero .ctrl button.ar{width:46px;height:46px;border-radius:50%;border:2px solid rgba(255,255,255,.5);background:none;color:#fff;font-size:20px}
+.hero .ctrl button.ar:hover{border-color:#fff}
+.dots{display:flex;gap:7px}
+.dots button{width:9px;height:9px;border-radius:50%;border:0;background:rgba(255,255,255,.35);padding:0}
+.dots button[aria-current=true]{background:var(--gold);width:26px;border-radius:6px}
+.susan{position:absolute;z-index:2;width:min(1000px,92vw);aspect-ratio:1;right:max(-330px,-26vw);top:50%;transform:translateY(-50%);touch-action:pan-y;cursor:grab}
+.susan:active{cursor:grabbing}
+.disc{position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle,#F6EBD8 0 38%,var(--cream) 38.3% 61%,#E2CBA6 61.3% 61.8%,var(--cream) 62% 100%);box-shadow:0 40px 90px rgba(0,0,0,.45),inset 0 0 0 10px #E5D0AE,inset 0 0 60px rgba(120,70,20,.18);transform:rotate(var(--rot,0deg));transition:transform 1.1s cubic-bezier(.65,0,.25,1)}
+.disc svg{position:absolute;inset:0;width:100%;height:100%}
+.disc .ring{font-family:"Big Shoulders Display";font-weight:800;font-size:30px;letter-spacing:.42em;fill:#C9AD82}
+.plate{position:absolute;left:50%;top:50%;width:21%;aspect-ratio:1;margin:-10.5% 0 0 -10.5%;transform:rotate(var(--a)) translateY(-150%) rotate(calc(-1*var(--a) - var(--rot,0deg))) scale(var(--s,1));transition:transform 1.1s cubic-bezier(.65,0,.25,1)}
+.plate .p{position:absolute;inset:0;border-radius:50%;background:#fff;padding:7%;box-shadow:0 14px 26px rgba(70,30,10,.35),inset 0 0 0 2px #F3E6D2}
+.plate img{width:100%;height:100%;object-fit:cover;border-radius:50%}
+.plate.on{--s:1.32;z-index:2}
+.plate.on .p{box-shadow:0 24px 40px rgba(70,30,10,.45),0 0 0 5px var(--gold)}
+.chop{position:absolute;z-index:3;left:-6%;bottom:16%;width:44%;height:3.2%;transform:rotate(-24deg);pointer-events:none}
+.chop i{position:absolute;left:0;right:0;height:42%;border-radius:4px;background:linear-gradient(90deg,#2B1810,#6B4026 70%,#B37A4C)}
+.chop i+i{top:58%;right:6%}
+.scrollhint{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);z-index:3;font-size:12px;letter-spacing:.2em;color:#E8B9C4;text-transform:uppercase}
+
+/* marquee */
+.mq{background:var(--gold);color:var(--wine2);overflow:hidden;white-space:nowrap;border-block:3px solid var(--wine2)}
+.mq .t{display:inline-flex;gap:36px;padding:12px 0;animation:mq 34s linear infinite;font-family:"Big Shoulders Display";font-weight:800;font-size:22px;text-transform:uppercase;letter-spacing:.04em}
+.mq .t span::after{content:"✦";margin-left:36px}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+section{position:relative}
+.sec{padding:110px 0}
+.head{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:40px}
+.head h2{font-size:clamp(52px,7vw,96px);color:var(--wine)}
+.head p{max-width:42ch;color:var(--mu)}
+
+/* build your table */
+.build{background:#fff}
+.bgrid{display:grid;grid-template-columns:minmax(300px,1.05fr) 1.15fr 330px;gap:34px;align-items:start}
+.tablewrap{position:sticky;top:96px}
+.table{position:relative;width:100%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#E9C6C6 0 58%,#D9AAAA 58.4% 60%,#E9C6C6 60.4% 100%);box-shadow:0 0 0 18px #5A2A1E,0 0 0 22px #3E1C14,0 40px 70px rgba(60,20,10,.35)}
+.table .empty{position:absolute;inset:0;display:grid;place-items:center;text-align:center;color:#8C5A5A;font-weight:500;padding:24%}
+.table .dish{position:absolute;width:30%;aspect-ratio:1;left:50%;top:50%;transform:translate(-50%,-50%) translate(var(--x),var(--y));animation:land .5s cubic-bezier(.2,1.4,.4,1)}
+@keyframes land{from{transform:translate(-50%,-50%) translate(var(--x),calc(var(--y) - 40px)) scale(.6);opacity:0}}
+.table .dish .p{width:100%;height:100%;border-radius:50%;background:#fff;padding:6%;box-shadow:0 10px 20px rgba(80,20,20,.3)}
+.table .dish img{width:100%;height:100%;object-fit:cover;border-radius:50%}
+.table .dish b{position:absolute;right:-4%;top:-4%;min-width:28px;height:28px;border-radius:14px;background:var(--wine);color:#fff;display:grid;place-items:center;font-size:13px;padding:0 6px;box-shadow:0 0 0 3px #fff}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.tabs button{border:2px solid var(--line);background:#fff;border-radius:999px;padding:8px 15px;font-weight:700;font-size:14px}
+.tabs button[aria-pressed=true]{background:var(--wine);border-color:var(--wine);color:#fff}
+.items{display:grid;gap:4px}
+.it{display:grid;grid-template-columns:62px 1fr auto;gap:14px;align-items:center;padding:10px 0;border-bottom:1px dashed var(--line)}
+.it img{width:62px;height:62px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 3px #fff,0 4px 10px rgba(0,0,0,.15)}
+.it b{display:block;font-size:16px}
+.it small{color:var(--mu);display:block;line-height:1.35}
+.it .pr{font-weight:700;color:var(--wine)}
+.qty{display:flex;align-items:center;gap:2px;border:2px solid var(--wine);border-radius:999px;overflow:hidden}
+.qty button{width:34px;height:32px;border:0;background:#fff;font-size:18px;font-weight:700;color:var(--wine)}
+.qty span{min-width:22px;text-align:center;font-weight:700}
+.add{border:2px solid var(--wine);background:#fff;color:var(--wine);border-radius:999px;padding:6px 14px;font-weight:700}
+.add:hover{background:var(--wine);color:#fff}
+.card{position:sticky;top:96px;background:linear-gradient(160deg,var(--wine3),var(--wine2));color:#fff;border-radius:24px;padding:22px;box-shadow:0 30px 60px rgba(107,15,42,.3)}
+.card h3{font-size:34px}
+.card .rows{margin:14px 0;display:grid;gap:8px;max-height:260px;overflow:auto}
+.card .r{display:flex;justify-content:space-between;gap:10px;font-size:15px}
+.card .r span:first-child{color:#F2D6DD}
+.card .none{color:#E8B9C4;font-size:15px}
+.card .tot{display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid rgba(255,255,255,.25);padding-top:12px}
+.card .tot b{font-family:"Big Shoulders Display";font-size:44px;font-weight:900}
+.card .ph{display:flex;align-items:center;justify-content:space-between;margin:12px 0 16px;font-size:14px;color:#F2D6DD}
+.card .ph select{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.3);border-radius:10px;padding:5px 8px;color:#fff}
+.card .ph select option{color:#000}
+.card .btn{width:100%}
+.card .btn+.btn{margin-top:8px}
+.crave{display:flex;gap:18px;overflow-x:auto;padding:30px 0 6px;scrollbar-width:none;margin-top:30px;border-top:1px solid var(--line)}
+.crave::-webkit-scrollbar{display:none}
+.crave button{flex:none;border:0;background:none;text-align:center;width:96px}
+.crave img{width:78px;height:78px;border-radius:50%;object-fit:cover;margin:0 auto 8px;box-shadow:0 0 0 3px #fff,0 0 0 5px var(--pink);transition:transform .2s}
+.crave button:hover img{transform:translateY(-4px) rotate(-6deg)}
+.crave span{font-size:13px;font-weight:700}
+
+/* kitchen */
+.kitchen{background:#12070A;color:#fff;overflow:hidden}
+.kitchen .bg{position:absolute;inset:0;background:var(--img) center/cover;opacity:.55}
+.kitchen .bg::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#12070A 10%,transparent 70%),linear-gradient(0deg,#12070A,transparent 50%)}
+.kitchen .in{position:relative;padding:130px 0 70px}
+.kitchen h2{font-size:clamp(52px,7vw,104px);max-width:12ch}
+.kitchen p{max-width:46ch;color:#DCCFD2;margin:20px 0 28px}
+.sets{position:relative;display:grid;grid-template-columns:repeat(4,1fr);gap:16px;padding-bottom:110px}
+.set{background:#fff;color:var(--ink);border-radius:20px;overflow:hidden;transition:transform .25s}
+.set:hover{transform:translateY(-6px)}
+.set img{width:100%;height:150px;object-fit:cover}
+.set .b{padding:14px 16px 16px}
+.set .tg{display:inline-block;background:var(--gold);border-radius:6px;padding:2px 8px;font-size:12px;font-weight:700}
+.set h3{font-size:20px;margin:8px 0 4px}
+.set p{color:var(--mu);font-size:14px;margin:0 0 12px}
+.set .f{display:flex;justify-content:space-between;align-items:center}
+.set .f b{font-size:20px;color:var(--wine)}
+.set .f button{border:2px solid var(--wine);background:none;border-radius:999px;padding:5px 12px;font-weight:700;color:var(--wine);font-size:13px}
+
+/* gallery */
+.gal{display:flex;gap:10px;height:520px}
+.gal figure{position:relative;flex:1;border-radius:22px;overflow:hidden;transition:flex .6s cubic-bezier(.6,0,.2,1);min-width:0;cursor:pointer}
+.gal figure.on{flex:4.2}
+.gal img{width:100%;height:100%;object-fit:cover}
+.gal figcaption{position:absolute;left:18px;bottom:16px;right:16px;color:#fff;opacity:0;transform:translateY(10px);transition:.4s}
+.gal figure.on figcaption{opacity:1;transform:none}
+.gal figcaption b{display:block;font-size:34px}
+.gal figure::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,0,0,.6),transparent 50%);pointer-events:none}
+
+/* the menu book */
+.bookw{background:#fff;overflow:hidden}
+.bookw .han{position:absolute;inset:0;display:grid;place-items:center;font-size:min(42vw,540px);font-weight:900;color:#FBEDEF;pointer-events:none;font-family:serif;line-height:1;user-select:none}
+.book{position:relative;width:min(1000px,100%);aspect-ratio:1.5;margin:0 auto;perspective:2400px;container-type:inline-size;transition:transform .8s cubic-bezier(.6,0,.2,1)}
+.book.closed{transform:translateX(-25%)}
+.book.end{transform:translateX(25%)}
+.leaf{position:absolute;left:50%;top:0;width:50%;height:100%;transform-origin:left center;transform-style:preserve-3d;transition:transform 1s cubic-bezier(.6,0,.2,1)}
+.leaf.flip{transform:rotateY(-180deg)}
+.leaf>div{position:absolute;inset:0;backface-visibility:hidden;overflow:hidden}
+.leaf .back{transform:rotateY(180deg)}
+.pg{background:#F7EEDC;padding:6cqw 4.6cqw;box-shadow:inset 18px 0 30px -18px rgba(80,50,20,.35);color:#3A1A14}
+.back.pg{box-shadow:inset -18px 0 30px -18px rgba(80,50,20,.35)}
+.pg h3{font-size:5.6cqw;color:var(--wine);margin-bottom:1.6cqw}
+.pg h3 small{display:block;font-family:"DM Sans";font-size:1.4cqw;letter-spacing:.2em;color:#B07A5A;margin-bottom:.6cqw}
+.pg .ln{display:flex;justify-content:space-between;gap:1cqw;font-size:1.65cqw;padding:.95cqw 0;border-bottom:1px dotted #CDB38C}
+.pg .ln b{font-weight:700}
+.pg .ln span{white-space:nowrap}
+.pg .ln i{display:block;font-style:normal;color:#8A6A55;font-size:1.3cqw;font-weight:400}
+.pg .stamp{position:absolute;right:4cqw;top:4.6cqw;width:6cqw;height:6cqw;border:2px solid var(--wine3);color:var(--wine3);border-radius:8px;display:grid;place-items:center;font-size:3cqw;font-weight:900;transform:rotate(8deg)}
+.pg.pic{padding:0}
+.pg.pic img{width:100%;height:100%;object-fit:cover}
+.pg.pic .cap{position:absolute;left:0;right:0;bottom:0;padding:3cqw;background:linear-gradient(0deg,rgba(0,0,0,.75),transparent);color:#fff}
+.pg.pic .cap b{display:block;font-size:4.6cqw}
+.pg.pic .cap span{font-size:1.5cqw}
+.cover{background:radial-gradient(circle at 50% 40%,#5A1420,#2A070F);color:#F4D9A8;display:grid;place-items:center;text-align:center;border-radius:0 12px 12px 0;box-shadow:inset 6px 0 0 #1A0408,inset 0 0 0 1.2cqw #2A070F,inset 0 0 0 1.4cqw #B8873F}
+.cover b{font-size:8cqw;display:block}
+.cover em{font-family:serif;font-size:3.4cqw;color:var(--gold)}
+.cover span{display:block;letter-spacing:.3em;font-size:1.4cqw;margin-top:1.5cqw}
+.bnav{display:flex;justify-content:center;align-items:center;gap:14px;margin-top:34px}
+.bnav button.ar{width:50px;height:50px;border-radius:50%;border:0;background:var(--wine);color:#fff;font-size:20px}
+.bnav button.ar:disabled{opacity:.3}
+.bnav .chips{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}
+.bnav .chips button{border:2px solid var(--line);background:#fff;border-radius:999px;padding:6px 12px;font-size:13px;font-weight:700}
+.bnav .chips button[aria-current=true]{background:var(--gold);border-color:var(--gold)}
+
+/* booking */
+.bookt{background:var(--paper)}
+.bk{display:grid;grid-template-columns:.9fr 1.1fr;border-radius:30px;overflow:hidden;background:linear-gradient(150deg,var(--wine3),var(--wine2));color:#fff;box-shadow:0 40px 80px rgba(107,15,42,.3)}
+.bk .ph{position:relative;min-height:420px}
+.bk .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.bk .ph .sum{position:absolute;left:18px;right:18px;bottom:18px;background:rgba(255,255,255,.95);color:var(--ink);border-radius:18px;padding:14px 16px}
+.bk .ph .sum small{color:var(--mu);font-weight:700;letter-spacing:.1em;font-size:11px}
+.bk .ph .sum b{display:block;font-size:18px}
+.bk .f{padding:36px}
+.bk h2{font-size:clamp(46px,5vw,72px)}
+.bk h2 em{font-style:normal;color:var(--gold)}
+.bk label.l{display:block;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#F0B8C6;margin:20px 0 8px}
+.opt{display:flex;flex-wrap:wrap;gap:7px}
+.opt button{border:1.5px solid rgba(255,255,255,.3);background:rgba(255,255,255,.06);color:#fff;border-radius:12px;padding:8px 12px;font-weight:700;font-size:14px;line-height:1.2}
+.opt button small{display:block;font-weight:500;font-size:11px;color:#F0B8C6}
+.opt button[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:var(--ink)}
+.opt button[aria-pressed=true] small{color:var(--wine2)}
+.opt button:disabled{opacity:.35;text-decoration:line-through}
+.gst{display:flex;align-items:center;gap:12px}
+.gst button{width:40px;height:40px;border-radius:50%;border:1.5px solid rgba(255,255,255,.4);background:none;color:#fff;font-size:20px;font-weight:700}
+.gst b{font-family:"Big Shoulders Display";font-size:34px;min-width:40px;text-align:center}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.bk input{width:100%;border:1.5px solid rgba(255,255,255,.3);background:rgba(255,255,255,.08);color:#fff;border-radius:12px;padding:12px}
+.bk input::placeholder{color:#E3B7C2}
+.bk .go{margin-top:22px;width:100%;font-size:18px;padding:16px}
+.bk .err{color:var(--gold);font-weight:700;min-height:1.2em;margin-top:8px}
+
+/* bar */
+.bar{background:#fff;overflow:hidden;padding-bottom:90px}
+.bar .mqb{background:var(--wine);color:#F6D9DF}
+.bar .mqb .t{font-size:16px;padding:10px 0;animation-duration:28s}
+.bar h2{font-size:clamp(64px,11vw,170px);color:var(--wine);line-height:.82;margin:50px 0 10px}
+.bar h2 .wd{display:inline-block;min-width:4ch;transition:opacity .3s}
+.drinks{display:flex;gap:22px;overflow-x:auto;padding:30px 24px 20px max(24px,calc((100vw - 1240px)/2 + 24px));scroll-snap-type:x mandatory;scrollbar-width:none}
+.drinks::-webkit-scrollbar{display:none}
+.drink{position:relative;flex:none;width:250px;scroll-snap-align:start;transition:transform .3s}
+.drink:nth-child(odd){transform:rotate(-3deg) translateY(16px)}
+.drink:nth-child(even){transform:rotate(2.5deg)}
+.drink:hover{transform:rotate(0) translateY(-6px)}
+.drink .ph{border-radius:22px;overflow:hidden;aspect-ratio:3/4;box-shadow:0 20px 40px rgba(0,0,0,.25)}
+.drink img{width:100%;height:100%;object-fit:cover}
+.drink .n{position:absolute;top:-22px;right:12px;font-size:56px;color:var(--wine3);-webkit-text-stroke:0}
+.drink h3{position:absolute;left:14px;right:14px;bottom:14px;color:#fff;font-size:30px;text-shadow:0 2px 14px rgba(0,0,0,.6)}
+.drink p{font-size:14px;color:var(--mu);margin-top:12px}
+.drink p b{color:var(--wine)}
+.note{color:var(--mu);font-size:14px;margin-top:6px}
+
+/* specials and moods */
+.spec{background:#fff;padding:20px 0 100px}
+.slab{position:relative;border-radius:30px;overflow:hidden;background:radial-gradient(circle at 75% 50%,#B21E48,var(--wine) 55%,var(--wine2));color:#fff;display:grid;grid-template-columns:1fr 1fr;align-items:center;min-height:400px}
+.slab::before{content:"";position:absolute;inset:0;background:repeating-conic-gradient(from 0deg at 75% 50%,rgba(255,255,255,.05) 0 6deg,transparent 6deg 12deg)}
+.slab .t{position:relative;padding:44px}
+.slab .t small{color:var(--gold);font-weight:700;letter-spacing:.14em}
+.slab .t h3{font-size:clamp(54px,7vw,104px);margin:10px 0 16px}
+.slab .t h3 .cur::after{content:"";display:inline-block;width:.08em;height:.8em;background:var(--gold);margin-left:4px;animation:blink 1s steps(1) infinite;vertical-align:-.05em}
+@keyframes blink{50%{opacity:0}}
+.slab .t p{color:#F2D6DD;max-width:36ch;min-height:3em}
+.slab .im{position:relative;display:grid;place-items:center;padding:30px}
+.slab .im img{width:min(340px,80%);aspect-ratio:1;border-radius:50%;object-fit:cover;box-shadow:0 0 0 14px rgba(255,255,255,.95),0 40px 70px rgba(0,0,0,.45);animation:spin 40s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.slab .sd{position:absolute;left:44px;bottom:22px;display:flex;gap:7px;z-index:2}
+.slab .sd button{width:9px;height:9px;border-radius:50%;border:0;background:rgba(255,255,255,.35);padding:0}
+.slab .sd button[aria-current=true]{background:var(--gold);width:26px;border-radius:6px}
+.moods{margin-top:26px;background:var(--wine);border-radius:30px;padding:34px 0 30px;color:#fff;overflow:hidden}
+.moods h3{font-size:clamp(34px,4vw,56px);text-align:center;margin-bottom:22px}
+.mrow{display:flex;gap:14px;overflow-x:auto;padding:0 30px;scrollbar-width:none;scroll-snap-type:x mandatory}
+.mrow::-webkit-scrollbar{display:none}
+.mood{flex:none;width:210px;border-radius:18px;overflow:hidden;background:#fff;color:var(--ink);scroll-snap-align:start}
+.mood img{width:100%;height:150px;object-fit:cover}
+.mood div{padding:12px 14px}
+.mood b{display:block;font-size:17px}
+.mood small{color:var(--mu)}
+.mood.today{box-shadow:0 0 0 4px var(--gold)}
+.mood .tdy{display:inline-block;background:var(--gold);border-radius:6px;padding:1px 7px;font-size:11px;font-weight:700;margin-bottom:4px}
+
+/* fire and steam */
+.fs{background:#fff;overflow:hidden;padding:30px 0 0}
+.outline{font-size:clamp(70px,12vw,190px);white-space:nowrap;color:transparent;-webkit-text-stroke:2px var(--wine3);line-height:.95}
+.outline .f{color:var(--wine3);-webkit-text-stroke:0}
+.outline .row{display:inline-block;animation:mq 40s linear infinite}
+.outline.rv .row{animation-direction:reverse}
+.cmp{position:relative;height:min(620px,70vh);border-radius:30px;overflow:hidden;margin:16px auto;max-width:1240px;user-select:none;touch-action:pan-y}
+.cmp img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cmp .top{position:absolute;inset:0;clip-path:inset(0 calc(100% - var(--x,50%)) 0 0)}
+.cmp .lab{position:absolute;bottom:26px;font-size:clamp(50px,7vw,100px);color:#fff;text-shadow:0 4px 30px rgba(0,0,0,.6)}
+.cmp .lab.l{left:30px;color:var(--gold)}
+.cmp .lab.r{right:30px}
+.cmp .h{position:absolute;top:0;bottom:0;left:var(--x,50%);width:3px;background:#fff;transform:translateX(-50%)}
+.cmp .h button{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:58px;height:58px;border-radius:50%;border:0;background:#fff;color:var(--wine);font-weight:900;font-size:18px;box-shadow:0 8px 24px rgba(0,0,0,.35);cursor:ew-resize}
+.cmp .mid{position:absolute;top:24px;left:50%;transform:translateX(-50%);text-align:center;color:#fff;font-weight:700;text-shadow:0 2px 10px rgba(0,0,0,.6);font-size:14px;letter-spacing:.14em}
+
+/* footer */
+footer{background:linear-gradient(160deg,var(--wine3),var(--wine2));color:#fff;margin-top:70px;border-radius:30px 30px 0 0}
+footer .in{padding:60px 24px 30px;max-width:1240px;margin:auto}
+footer h2{font-size:clamp(46px,6vw,84px);max-width:14ch}
+footer h2 em{font-style:normal;color:var(--gold)}
+.fcols{display:grid;grid-template-columns:repeat(4,1fr);gap:26px;margin:44px 0 36px}
+.fcols h4{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#F0B8C6;margin-bottom:10px}
+.fcols p,.fcols a{display:block;color:#F7DCE3;text-decoration:none;font-size:15px;margin-bottom:6px}
+.fcols a:hover{color:#fff}
+.fb{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;border-top:1px solid rgba(255,255,255,.2);padding-top:18px;font-size:13px;color:#E8B9C4}
+.fb a{color:var(--gold)}
+.demo{position:fixed;left:12px;bottom:12px;z-index:60;background:#14050A;color:#fff;border-radius:12px;padding:8px 12px;font-size:12.5px;max-width:330px;box-shadow:0 8px 24px rgba(0,0,0,.3)}
+.demo a{color:var(--gold);font-weight:700}
+.demo button{background:none;border:0;color:#E8B9C4;margin-left:6px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,120px);z-index:70;background:var(--ink);color:#fff;border-radius:14px;padding:12px 18px;font-weight:700;transition:transform .35s cubic-bezier(.2,1.4,.4,1)}
+.toast.on{transform:translate(-50%,0)}
+.rv{opacity:0;transform:translateY(30px);transition:opacity .8s,transform .8s}
+.rv.in{opacity:1;transform:none}
+
+/* phones and tablets */
+@media (max-width:1100px){
+  .bgrid{grid-template-columns:1fr 1fr}
+  .bgrid .card{grid-column:1/-1;position:static}
+  .sets{grid-template-columns:1fr 1fr}
+}
+@media (max-width:820px){
+  .nav ul,.nav .btn{display:none}
+  .burger{display:block}
+  .nav.open ul{display:flex;position:absolute;top:100%;left:0;right:0;flex-direction:column;gap:0;background:var(--wine2);padding:8px 24px 18px}
+  .nav.open ul a{display:block;padding:12px 0;border-bottom:1px solid rgba(255,255,255,.12)}
+  .hero{flex-direction:column;align-items:stretch;min-height:auto}
+  .hero .txt{padding:100px 22px 0;max-width:none}
+  .hero h1{font-size:clamp(44px,13vw,62px);min-height:1.8em;overflow-wrap:anywhere}
+  .hero .desc{min-height:6em;font-size:15px}
+  .hero .meta{margin:14px 0 18px}
+  .susan{position:relative;right:auto;top:auto;transform:none;width:150vw;margin:20px 0 -75vw -25vw}
+  .hero .ctrl{margin-top:22px}
+  .scrollhint{display:none}
+  .sec{padding:80px 0}
+  .bgrid{grid-template-columns:1fr}
+  .tablewrap{position:relative;top:0;max-width:420px;margin:10px auto 20px;width:88%}
+  .card{position:static}
+  .sets{grid-template-columns:1fr}
+  .gal{height:auto;flex-direction:column}
+  .gal figure{height:110px;flex:none}
+  .gal figure.on{height:380px}
+  .book{aspect-ratio:.75;width:100%}
+  .book .leaf{left:0;width:100%}
+  .book.closed,.book.end{transform:none}
+  .pg h3{font-size:11cqw}.pg h3 small{font-size:2.8cqw}
+  .pg .ln{font-size:3.6cqw;padding:2cqw 0}.pg .ln i{font-size:2.8cqw}
+  .pg{padding:10cqw 7cqw}
+  .pg.pic .cap b{font-size:9cqw}.pg.pic .cap span{font-size:3.2cqw}
+  .cover b{font-size:16cqw}.cover em{font-size:7cqw}.cover span{font-size:3cqw}
+  .pg .stamp{width:12cqw;height:12cqw;font-size:6cqw}
+  .bk{grid-template-columns:1fr}
+  .bk .ph{min-height:260px}
+  .bk .f{padding:26px 20px}
+  .slab{grid-template-columns:1fr}
+  .slab .t{padding:30px 24px 0}
+  .slab .sd{left:24px}
+  .fcols{grid-template-columns:1fr 1fr}
+  .cmp{border-radius:0}
+  .demo{right:12px;max-width:none}
+}
+</style>
+</head>
+<body>
+<div class="intro" id="intro" aria-hidden="true"><div class="mark"><b class="d"><span>R</span><span style="animation-delay:.05s">e</span><span style="animation-delay:.1s">d</span> <span style="animation-delay:.18s;color:#F4B400">E</span><span style="animation-delay:.23s;color:#F4B400">m</span><span style="animation-delay:.28s;color:#F4B400">b</span><span style="animation-delay:.33s;color:#F4B400">e</span><span style="animation-delay:.38s;color:#F4B400">r</span></b><span>ASIAN KITCHEN &amp; BAR · KOCHI</span></div></div>
+
+<header class="nav" id="nav"><div class="in">
+<a class="logo" href="#top" aria-label="Red Ember home"><i aria-hidden="true"></i><b>RED EMBER</b></a>
+<ul id="menu"><li><a href="#build">Build a table</a></li><li><a href="#menu-book">Menu</a></li><li><a href="#bar">Bar</a></li><li><a href="#nights">Nights</a></li><li><a href="#visit">Visit</a></li></ul>
+<a class="btn gold" href="#book">Book a table</a>
+<button class="burger" id="burger" aria-expanded="false" aria-controls="menu">Menu</button>
+</div></header>
+
+<main id="top">
+<!-- the turning table -->
+<section class="hero full" aria-label="Signature dishes">
+<span class="hero-media" hidden data-thumb="https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8"></span>
+<div class="txt">
+<p class="kick">From the wok · <span id="hn">01</span> / 08</p>
+<h1 class="d" id="hTitle" aria-live="polite"><span class="w" id="hW1"></span><span class="w g" id="hW2"></span></h1>
+<p class="desc" id="hDesc"></p>
+<div class="meta"><span class="price" id="hPrice"></span><span class="tag" id="hTag"></span></div>
+<div class="cta"><button class="btn gold" id="hAdd">Add to my table</button><a class="btn line" href="#menu-book">Open the menu</a></div>
+<div class="ctrl"><button class="ar" id="hPrev" aria-label="Previous dish">‹</button><div class="dots" id="hDots" role="group" aria-label="Choose a dish"></div><button class="ar" id="hNext" aria-label="Next dish">›</button></div>
+</div>
+<div class="susan" id="susan" aria-hidden="true"><div class="disc" id="disc"><svg viewBox="0 0 1000 1000"><defs><path id="rp" d="M500,500 m-268,0 a268,268 0 1,1 536,0 a268,268 0 1,1 -536,0"/></defs><text class="ring"><textPath href="#rp">FIRE ✦ STEAM ✦ SMOKE ✦ SPICE ✦ FIRE ✦ STEAM ✦ SMOKE ✦ SPICE ✦</textPath></text></svg></div><div class="chop"><i></i><i></i></div></div>
+<span class="scrollhint">Drag the table · Scroll for more</span>
+</section>
+
+<div class="mq" aria-hidden="true"><div class="t"><span>Dim sum brunch · Saturday &amp; Sunday</span><span>Sunset tables from 5:30 pm</span><span>Live wok station every evening</span><span>Private room for 20</span><span>Dim sum brunch · Saturday &amp; Sunday</span><span>Sunset tables from 5:30 pm</span><span>Live wok station every evening</span><span>Private room for 20</span></div></div>
+
+<!-- build your own table -->
+<section class="sec build" id="build">
+<div class="wrap">
+<div class="head rv"><h2 class="d">Set your<br>own <span class="g" style="color:var(--gold)">table</span></h2><p>Tap the dishes you want and watch them land on your table. We'll have it ready when you walk in, or send it home.</p></div>
+<div class="bgrid">
+<div class="tablewrap"><div class="table" id="table"><p class="empty" id="tEmpty">Your table is empty. Add a dish and it lands here.</p></div></div>
+<div>
+<div class="tabs" id="tabs" role="group" aria-label="Menu section"></div>
+<div class="items" id="items"></div>
+</div>
+<aside class="card" aria-label="Your table"><h3 class="d">Your table</h3>
+<div class="rows" id="rows"><p class="none">Nothing yet. Start with the dim sum.</p></div>
+<div class="tot"><span>Total</span><b id="tot">₹0</b></div>
+<div class="ph"><span>Sharing between</span><select id="heads" aria-label="Number of people"><option>2</option><option>3</option><option selected>4</option><option>5</option><option>6</option><option>8</option><option>10</option></select><span id="per">₹0 each</span></div>
+<a class="btn gold" id="ordWa" target="_blank" rel="noopener">Order on WhatsApp</a>
+<a class="btn line" href="#book" id="withBook">Book a table with this</a>
+</aside>
+</div>
+<div class="crave" id="crave" aria-label="What are you craving?"></div>
+</div>
+</section>
+
+<!-- kitchen -->
+<section class="kitchen" id="kitchen">
+<div class="bg" style="--img:url(https://images.pexels.com/photos/33411604/pexels-photo-33411604.jpeg?auto=compress&cs=tinysrgb&w=1600)"></div>
+<div class="wrap in rv"><p class="kick" style="color:var(--gold)">The kitchen</p><h2 class="d">Clean flavours. Fierce fire. <span class="g">Honest</span> ingredients.</h2><p>Every plate meets a 900-degree wok within minutes of the order. Fresh Kochi seafood each morning, dumplings folded by hand through the day, and sauces made here, never from a bottle.</p><a class="btn gold" href="#menu-book">See the menu</a></div>
+<div class="wrap sets" id="sets"></div>
+</section>
+
+<!-- gallery -->
+<section class="sec" id="dining">
+<div class="wrap">
+<div class="head rv"><h2 class="d">Dining at<br><span style="color:var(--wine3)">Red Ember</span></h2><p>Lantern-lit tables, a bar that glows after dark, and a kitchen you can watch from your seat.</p></div>
+<div class="gal" id="gal"></div>
+</div>
+</section>
+
+<!-- menu book -->
+<section class="sec bookw" id="menu-book">
+<div class="han" aria-hidden="true">菜单</div>
+<div class="wrap" style="position:relative">
+<div class="head rv" style="justify-content:center;text-align:center"><div><p class="kick" style="color:var(--wine3)">The menu</p><h2 class="d">Open the <span style="color:var(--gold)">book</span></h2></div></div>
+<div class="book closed" id="mbook" aria-live="polite"></div>
+<div class="bnav"><button class="ar" id="bPrev" aria-label="Previous page">‹</button><div class="chips" id="bChips" role="group" aria-label="Menu chapters"></div><button class="ar" id="bNext" aria-label="Next page">›</button></div>
+</div>
+</section>
+
+<!-- booking -->
+<section class="sec bookt" id="book-sec">
+<div class="wrap" id="book">
+<div class="bk rv">
+<div class="ph"><img src="https://images.pexels.com/photos/23702209/pexels-photo-23702209.jpeg?auto=compress&cs=tinysrgb&w=900" alt="Diners under red lanterns at night" loading="lazy"><div class="sum" aria-live="polite"><small>YOUR TABLE</small><b id="bkSum">Pick a day and time</b></div></div>
+<div class="f">
+<p class="kick" style="color:var(--gold)">Reservations</p><h2 class="d">Book a <em>table.</em></h2>
+<label class="l">Day</label><div class="opt" id="bkDay" role="group" aria-label="Day"></div>
+<label class="l">Time</label><div class="opt" id="bkTime" role="group" aria-label="Time"></div>
+<div class="two"><div><label class="l">Guests</label><div class="gst"><button type="button" id="gMinus" aria-label="Fewer guests">−</button><b id="gN" aria-live="polite">2</b><button type="button" id="gPlus" aria-label="More guests">+</button></div></div>
+<div><label class="l">Seating</label><div class="opt" id="bkSeat" role="group" aria-label="Seating"></div></div></div>
+<label class="l" for="bkName">Your details</label>
+<div class="two"><input id="bkName" placeholder="Name" autocomplete="name" maxlength="40"><input id="bkPhone" type="tel" placeholder="Phone" autocomplete="tel" maxlength="15"></div>
+<button class="btn gold go" id="bkGo">Request my table on WhatsApp</button>
+<p class="err" id="bkErr" role="alert"></p>
+</div>
+</div>
+</div>
+</section>
+
+<!-- bar -->
+<section class="bar" id="bar">
+<div class="mq mqb" aria-hidden="true"><div class="t"><span>Lychee spritz</span><span>Sunset sessions</span><span>Neon Fridays</span><span>Tea pairing menu</span><span>Lychee spritz</span><span>Sunset sessions</span><span>Neon Fridays</span><span>Tea pairing menu</span></div></div>
+<div class="wrap"><p class="kick" style="color:var(--wine3);margin-top:50px">The bar at Red Ember</p><h2 class="d" style="margin-top:10px"><span class="wd" id="barWord">Dangerously</span><br>delicious.</h2><p class="note">Mocktails, coolers and slow-brewed teas, built for spicy food.</p></div>
+<div class="drinks" id="drinks"></div>
+</section>
+
+<!-- specials and nights -->
+<section class="spec" id="nights">
+<div class="wrap">
+<div class="slab rv" id="slab"><div class="t"><small>TODAY AT RED EMBER</small><h3 class="d" id="spT"><span id="spA"></span><br><span class="g cur" id="spB"></span></h3><p id="spD"></p><a class="btn gold" href="#book">Reserve for tonight</a></div><div class="im"><img id="spImg" src="https://images.pexels.com/photos/32393812/pexels-photo-32393812.jpeg?auto=compress&cs=tinysrgb&w=700" alt=""></div><div class="sd" id="spDots" role="group" aria-label="Specials"></div></div>
+<div class="moods rv"><h3 class="d">Every night has a <span class="g">mood.</span></h3><div class="mrow" id="moods"></div></div>
+</div>
+</section>
+
+<!-- fire and steam -->
+<section class="fs" aria-label="Two stations, one kitchen">
+<div class="outline d" aria-hidden="true"><span class="row">WOK HEI <span class="f">✦</span> DIM SUM <span class="f">✦</span> FIRE <span class="f">✦</span> STEAM <span class="f">✦</span> WOK HEI <span class="f">✦</span> DIM SUM <span class="f">✦</span> FIRE <span class="f">✦</span> STEAM <span class="f">✦</span>&nbsp;</span></div>
+<div class="cmp" id="cmp"><img src="https://images.pexels.com/photos/32149257/pexels-photo-32149257.jpeg?auto=compress&cs=tinysrgb&w=1600" alt="Dim sum steaming in a bamboo basket" loading="lazy"><div class="top"><img src="https://images.pexels.com/photos/33858056/pexels-photo-33858056.jpeg?auto=compress&cs=tinysrgb&w=1600" alt="Flames rising from a wok" loading="lazy"></div>
+<span class="lab l d">Fire</span><span class="lab r d">Steam</span><p class="mid">TWO STATIONS · ONE KITCHEN</p><div class="h"><button id="cmpH" role="slider" aria-label="Compare the fire and steam stations" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50">⟷</button></div></div>
+<div class="outline rv d" aria-hidden="true" style="margin-top:6px"><span class="row">MADE TO ORDER <span class="f">✦</span> SINCE THE FIRST FIRE <span class="f">✦</span> MADE TO ORDER <span class="f">✦</span> SINCE THE FIRST FIRE <span class="f">✦</span>&nbsp;</span></div>
+</section>
+</main>
+
+<footer id="visit"><div class="in">
+<h2 class="d">Let's raise a glass <em>together.</em></h2>
+<div class="fcols">
+<div><h4>Visit</h4><p>Marine Drive Walkway, near Rainbow Bridge, Kochi 682031</p><a href="https://maps.google.com/?q=Marine+Drive+Kochi" target="_blank" rel="noopener">Get directions</a></div>
+<div><h4>Hours</h4><p>Lunch 12 – 3:30 pm</p><p>Dinner 6:30 – 11:30 pm</p><p>Dim sum brunch Sat &amp; Sun 11 am – 3 pm</p></div>
+<div><h4>Reservations</h4><a href="#book">Book a table</a><a href="https://wa.me/919496770894" target="_blank" rel="noopener">WhatsApp us</a><a href="#build">Group &amp; party orders</a></div>
+<div><h4>Explore</h4><a href="#menu-book">The menu</a><a href="#bar">The bar</a><a href="#nights">Weekly nights</a><a href="#dining">Gallery</a></div>
+</div>
+<div class="fb"><span>© 2026 Red Ember. A made-up restaurant for this sample website.</span><span>Website by <a href="https://bytevarc.in/">Bytevarc</a>, Thrissur</span></div>
+</div></footer>
+
+<div class="demo" id="demo">Sample website by <a href="https://bytevarc.in/apps">Bytevarc</a>. Want one like this? <a href="https://wa.me/919496770894?text=Hi%20Bytevarc%2C%20I%20saw%20the%20Red%20Ember%20sample.%20I%20want%20a%20website%20like%20this." target="_blank" rel="noopener">WhatsApp us</a><button id="demoX" aria-label="Hide this note">×</button></div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+const $ = s => document.querySelector(s);
+const P = (id, w = 500) => `https://images.pexels.com/photos/${id}/pexels-photo-${id}.jpeg?auto=compress&cs=tinysrgb&w=${w}`;
+const rs = n => "₹" + n.toLocaleString("en-IN");
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const WA = "919496770894";
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+// ---------- intro ----------
+(() => { const i = $("#intro"); if (reduce || sessionStorage.getItem("re_seen")) { i.remove(); return; }
+  for (let k = 0; k < 26; k++) { const e = document.createElement("i"); e.className = "emb"; e.style.left = (35 + Math.random() * 30) + "%"; e.style.top = (55 + Math.random() * 25) + "%"; e.style.setProperty("--dx", (Math.random() * 120 - 60) + "px"); e.style.animationDelay = (Math.random() * 2) + "s"; i.appendChild(e); }
+  setTimeout(() => { i.classList.add("done"); sessionStorage.setItem("re_seen", 1); setTimeout(() => i.remove(), 700); }, 1700); })();
+
+// ---------- menu data ----------
+const M = {
+  dumpling: ["Truffle chicken dumplings", "Dim sum", 395, 32393812, "Silky wrappers, chicken and black truffle, folded by hand all day."],
+  shumai: ["Prawn shumai", "Dim sum", 425, 32393811, "Open-top prawn dumplings with a hint of ginger."],
+  wonton: ["Red chilli wontons", "Dim sum", 345, 1431306, "Pork-free chicken wontons in house chilli oil and black vinegar."],
+  roll: ["Crispy spring rolls", "Dim sum", 275, 12356601, "Shatter-crisp rolls with sweet chilli dip."],
+  momo: ["Steamed momo basket", "Dim sum", 295, 33473423, "Eight momos with smoky tomato chutney."],
+  chilli: ["Dragon chilli chicken", "From the wok", 425, 28674534, "Wok-charred chicken, green chilli and spring onion."],
+  prawn: ["Kung pao prawns", "From the wok", 545, 699544, "Kochi prawns, dried chilli, peanuts. Smoky, sweet, a little numbing."],
+  manch: ["Gobi Manchurian", "From the wok", 295, 5339079, "Crisp cauliflower in a tangy garlic-soy glaze."],
+  garlicp: ["Garlic pepper prawns", "From the wok", 565, 17198860, "Butter, cracked pepper and a lot of garlic."],
+  hakka: ["Hakka noodles", "Noodles & rice", 325, 5848496, "Thin noodles tossed hard over fire with crunchy vegetables."],
+  vegnood: ["Chilli basil noodles", "Noodles & rice", 345, 17848654, "Wide noodles, Thai basil, fresh red chilli."],
+  rice: ["Wok-tossed fried rice", "Noodles & rice", 295, 3727196, "Egg, spring onion and that wok-smoke you can taste."],
+  eggrice: ["Burnt garlic egg rice", "Noodles & rice", 315, 5409019, "Topped with a soft fried egg."],
+  lychee: ["Lychee spritz", "Drinks", 225, 12931223, "Lychee, lime and soda over crushed ice."],
+  blue: ["Blue pea cooler", "Drinks", 195, 12931224, "Butterfly pea flower, lemon, turns purple as you stir."],
+  sunset: ["Sichuan sunset", "Drinks", 245, 37214572, "Orange, pepper syrup and a tingle at the end."],
+};
+const CATS = ["Dim sum", "From the wok", "Noodles & rice", "Drinks"];
+const TURN = ["dumpling", "wonton", "prawn", "chilli", "hakka", "rice", "roll", "momo"];
+const cart = {};
+function toast(t) { const e = $("#toast"); e.textContent = t; e.classList.add("on"); clearTimeout(e._t); e._t = setTimeout(() => e.classList.remove("on"), 2200); }
+
+// ---------- turning table ----------
+const disc = $("#disc"), susan = $("#susan"); let cur = 0, rot = 0, timer;
+const ACTIVE = -135; // where the featured dish sits, in degrees
+TURN.forEach((k, i) => { const p = document.createElement("div"); p.className = "plate"; p.style.setProperty("--a", (i * 45) + "deg"); p.innerHTML = `<div class="p"><img src="${P(M[k][3], 360)}" alt=""></div>`; disc.appendChild(p); });
+$("#hDots").innerHTML = TURN.map((k, i) => `<button aria-label="${esc(M[k][0])}" data-i="${i}"></button>`).join("");
+function show(i, dir) {
+  cur = (i + TURN.length) % TURN.length;
+  // rotate so dish cur lands at ACTIVE, always turning the short way round
+  const target = ACTIVE - cur * 45; let d = ((target - rot) % 360 + 540) % 360 - 180; if (dir === 1 && d > 0) d -= 360; if (dir === -1 && d < 0) d += 360;
+  rot += d; susan.style.setProperty("--rot", rot + "deg"); disc.style.setProperty("--rot", rot + "deg");
+  disc.querySelectorAll(".plate").forEach((p, k) => { p.style.setProperty("--rot", rot + "deg"); p.classList.toggle("on", k === cur); });
+  const [n, c, pr, , ds] = M[TURN[cur]], w = n.split(" ");
+  const h = $("#hTitle"); h.classList.add("swap");
+  setTimeout(() => { const cut = Math.ceil(w.length / 2); $("#hW1").textContent = w.slice(0, cut).join(" "); $("#hW2").textContent = w.slice(cut).join(" "); $("#hDesc").textContent = ds; $("#hPrice").textContent = rs(pr); $("#hTag").textContent = c; $("#hn").textContent = String(cur + 1).padStart(2, "0"); h.classList.remove("swap"); }, reduce ? 0 : 300);
+  document.querySelectorAll("#hDots button").forEach((b, k) => b.setAttribute("aria-current", k === cur));
+}
+function auto() { clearInterval(timer); if (!reduce) timer = setInterval(() => show(cur + 1, 1), 4800); }
+$("#hNext").onclick = () => { show(cur + 1, 1); auto(); };
+$("#hPrev").onclick = () => { show(cur - 1, -1); auto(); };
+$("#hDots").onclick = e => { const b = e.target.closest("[data-i]"); if (b) { show(+b.dataset.i); auto(); } };
+$("#hAdd").onclick = () => add(TURN[cur]);
+// drag or swipe to turn
+let sx = null; susan.addEventListener("pointerdown", e => { sx = e.clientX; susan.setPointerCapture(e.pointerId); });
+susan.addEventListener("pointerup", e => { if (sx == null) return; const dx = e.clientX - sx; sx = null; if (Math.abs(dx) > 30) { show(cur + (dx < 0 ? 1 : -1), dx < 0 ? 1 : -1); auto(); } });
+show(0); auto();
+
+// ---------- build your table ----------
+let cat = CATS[0];
+$("#tabs").innerHTML = CATS.map(c => `<button data-c="${c}" aria-pressed="${c === cat}">${c}</button>`).join("");
+function drawItems() {
+  $("#items").innerHTML = Object.entries(M).filter(([, v]) => v[1] === cat).map(([k, [n, , pr, img, ds]]) => `<div class="it"><img src="${P(img, 160)}" alt="" loading="lazy"><span><b>${esc(n)}</b><small>${esc(ds)}</small><span class="pr">${rs(pr)}</span></span>${cart[k] ? `<div class="qty"><button data-d="${k}|-1" aria-label="Remove one ${esc(n)}">−</button><span>${cart[k]}</span><button data-d="${k}|1" aria-label="Add one more ${esc(n)}">+</button></div>` : `<button class="add" data-d="${k}|1" aria-label="Add ${esc(n)}">Add</button>`}</div>`).join("");
+}
+function drawTable() {
+  const ks = Object.keys(cart), t = $("#table");
+  t.querySelectorAll(".dish").forEach(d => { if (!cart[d.dataset.k]) d.remove(); });
+  $("#tEmpty").hidden = ks.length > 0;
+  // place dishes around the table, one ring of up to 6 and a centre
+  ks.forEach((k, i) => {
+    let d = t.querySelector(`.dish[data-k="${k}"]`);
+    if (!d) { d = document.createElement("div"); d.className = "dish"; d.dataset.k = k; d.innerHTML = `<div class="p"><img src="${P(M[k][3], 260)}" alt="${esc(M[k][0])}"></div><b></b>`; t.appendChild(d); }
+    let x = 0, y = 0;
+    if (ks.length > 1 && i < 6) { const m = Math.min(ks.length, 6), a = i / m * 2 * Math.PI - Math.PI / 2; x = Math.cos(a) * 30; y = Math.sin(a) * 30; }
+    else if (i > 6) { const a = i * 2.4; x = Math.cos(a) * 9; y = Math.sin(a) * 9; }
+    d.style.setProperty("--x", x + "cqw"); d.style.setProperty("--y", y + "cqw");
+    d.querySelector("b").textContent = "×" + cart[k];
+  });
+  const tot = ks.reduce((a, k) => a + M[k][2] * cart[k], 0), h = +$("#heads").value;
+  $("#rows").innerHTML = ks.length ? ks.map(k => `<div class="r"><span>${cart[k]} × ${esc(M[k][0])}</span><span>${rs(M[k][2] * cart[k])}</span></div>`).join("") : `<p class="none">Nothing yet. Start with the dim sum.</p>`;
+  $("#tot").textContent = rs(tot); $("#per").textContent = rs(Math.ceil(tot / h)) + " each";
+  const msg = "Hi Red Ember, I'd like to order:\n" + ks.map(k => `${cart[k]} × ${M[k][0]}`).join("\n") + `\nTotal ${rs(tot)}`;
+  $("#ordWa").href = ks.length ? `https://wa.me/${WA}?text=${encodeURIComponent(msg)}` : "#build";
+}
+$("#table").style.containerType = "inline-size";
+function add(k, n = 1) { cart[k] = Math.max(0, (cart[k] || 0) + n); if (!cart[k]) delete cart[k]; else if (n > 0) toast(`${M[k][0]} added to your table`); drawItems(); drawTable(); }
+document.addEventListener("click", e => {
+  const d = e.target.closest("[data-d]"); if (d) { const [k, n] = d.dataset.d.split("|"); add(k, +n); }
+  const c = e.target.closest("[data-c]"); if (c) { cat = c.dataset.c; document.querySelectorAll("[data-c]").forEach(b => b.setAttribute("aria-pressed", b === c)); drawItems(); }
+});
+$("#heads").onchange = drawTable;
+$("#ordWa").addEventListener("click", e => { if (!Object.keys(cart).length) { e.preventDefault(); toast("Add a dish first"); } });
+$("#crave").innerHTML = [["Dim sum", 32860331], ["From the wok", 28674534], ["Noodles & rice", 30676160], ["Drinks", 12931224], ["Momos", 33473423], ["Prawns", 17198860], ["Spring rolls", 39730230], ["Fried rice", 4940832]].map(([n, id]) => `<button data-crave="${n}"><img src="${P(id, 200)}" alt="" loading="lazy"><span>${n}</span></button>`).join("");
+$("#crave").onclick = e => { const b = e.target.closest("[data-crave]"); if (!b) return; const n = b.dataset.crave, c = CATS.includes(n) ? n : n === "Momos" || n === "Spring rolls" ? "Dim sum" : n === "Prawns" ? "From the wok" : "Noodles & rice"; document.querySelector(`[data-c="${c}"]`).click(); $("#tabs").scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "center" }); };
+drawItems(); drawTable();
+
+// ---------- set menus ----------
+const SETS = [["Party box", "Dim sum party box", "24 pieces across six kinds, with three dips. Feeds 4–5.", 1690, 32860331, { dumpling: 2, shumai: 1, momo: 1, roll: 1 }], ["Couples", "Date night for two", "Two starters, a wok main, noodles and two drinks.", 1490, 4913345, { wonton: 1, chilli: 1, hakka: 1, lychee: 2 }], ["Family", "The family table", "Feeds 6. Dim sum, three wok plates, rice and noodles.", 2990, 28445826, { dumpling: 2, chilli: 1, manch: 1, prawn: 1, rice: 2, hakka: 1 }], ["Lunch", "Express wok lunch", "A wok main with rice or noodles and a cooler. 12–3:30 pm.", 390, 32860322, { chilli: 1, rice: 1 }]];
+$("#sets").innerHTML = SETS.map(([t, n, d, pr, img], i) => `<article class="set rv"><img src="${P(img, 600)}" alt="" loading="lazy"><div class="b"><span class="tg">${t}</span><h3>${n}</h3><p>${d}</p><div class="f"><b>${rs(pr)}</b><button data-set="${i}">Put on my table</button></div></div></article>`).join("");
+$("#sets").onclick = e => { const b = e.target.closest("[data-set]"); if (!b) return; Object.entries(SETS[+b.dataset.set][5]).forEach(([k, n]) => cart[k] = (cart[k] || 0) + n); drawItems(); drawTable(); toast("Added. See it on your table"); $("#build").scrollIntoView({ behavior: reduce ? "auto" : "smooth" }); };
+
+// ---------- gallery ----------
+const GAL = [[23702209, "Lantern room", "The main dining room after dark"], [17326174, "Wok station", "Watch the fire from the counter seats"], [40475645, "Window tables", "Book the Marine Drive view"], [30669257, "Long tables", "Room for the whole gang"], [18633589, "The bar", "Teas, coolers and late-night snacks"], [8093613, "Dumpling room", "Folded by hand, all day"], [5656769, "Private room", "Seats 20 for celebrations"]];
+$("#gal").innerHTML = GAL.map(([id, t, c], i) => `<figure class="${i === 0 ? "on" : ""}" tabindex="0"><img src="${P(id, 900)}" alt="${esc(c)}" loading="lazy"><figcaption><b class="d">${t}</b>${c}</figcaption></figure>`).join("");
+const figs = [...document.querySelectorAll("#gal figure")];
+const openFig = f => figs.forEach(x => x.classList.toggle("on", x === f));
+figs.forEach(f => { f.addEventListener("mouseenter", () => matchMedia("(hover:hover)").matches && openFig(f)); f.addEventListener("click", () => openFig(f)); f.addEventListener("focus", () => openFig(f)); });
+
+// ---------- menu book ----------
+const L = (n, d, p) => `<div class="ln"><span><b>${n}</b><i>${d}</i></span><span>${rs(p)}</span></div>`;
+const menuPage = (sm, t, han, ks) => `<div class="pg front"><span class="stamp">${han}</span><h3 class="d"><small>${sm}</small>${t}</h3>${ks.map(k => L(M[k][0], M[k][4].split(".")[0], M[k][2])).join("")}</div>`;
+const picPage = (id, t, s) => `<div class="pg pic back"><img src="${P(id, 900)}" alt="" loading="lazy"><div class="cap"><b class="d">${t}</b><span>${s}</span></div></div>`;
+const LEAVES = [
+  [`<div class="cover front"><div><em>The Menu</em><b class="d">RED EMBER</b><span>ASIAN KITCHEN &amp; BAR</span></div></div>`, `<div class="pg back"><h3 class="d"><small>WELCOME</small>To the <span style="color:var(--gold)">table</span></h3><p style="font-size:1.7cqw;line-height:1.6">Everything here is cooked to order, so dishes arrive as they're ready. Share everything. Ask us to make anything milder or hotter.</p><p style="font-size:1.6cqw;margin-top:2cqw">🌶 = hot &nbsp; 🌿 = vegetarian</p></div>`, "Cover"],
+  [menuPage("CHAPTER ONE", "Dim sum", "点", ["dumpling", "shumai", "wonton", "roll", "momo"]), picPage(18263255, "From the wok", "Fired at 900°, tossed by hand"), "Dim sum"],
+  [menuPage("CHAPTER TWO", "From the wok", "炒", ["chilli", "prawn", "manch", "garlicp"]), picPage(30676160, "Noodles &amp; rice", "Pulled, tossed, never boiled to mush"), "Wok"],
+  [menuPage("CHAPTER THREE", "Noodles &amp; rice", "面", ["hakka", "vegnood", "rice", "eggrice"]), picPage(18633589, "Bar &amp; tea", "Made for spicy food"), "Noodles"],
+  [menuPage("CHAPTER FOUR", "Bar &amp; tea", "茶", ["lychee", "blue", "sunset"]), `<div class="pg back"><h3 class="d"><small>FOR THE TABLE</small>Chef's <span style="color:var(--gold)">tasting</span></h3>${L("Eight courses", "From dim sum to dessert, chosen by the chef tonight", 2490)}${L("Tea pairing", "Four teas matched to the courses", 690)}<p style="font-size:1.6cqw;margin-top:2cqw">Book a day ahead. Minimum two people.</p></div>`, "Bar"],
+  [`<div class="pg front" style="display:grid;place-items:center;text-align:center"><div><h3 class="d" style="font-size:6cqw">谢谢<br><span style="color:var(--gold)">Thank you</span></h3><p style="font-size:1.7cqw">Prices include GST. Please tell us about allergies.</p><a class="btn wine" href="#book" style="margin-top:2cqw;font-size:1.6cqw;padding:1.2cqw 2.4cqw">Book a table</a></div></div>`, `<div class="cover back" style="border-radius:12px 0 0 12px"><div><b class="d">RE</b><span>MARINE DRIVE · KOCHI</span></div></div>`, "Tasting"],
+];
+const book = $("#mbook");
+book.innerHTML = LEAVES.map(([f, b], i) => `<div class="leaf" style="z-index:${LEAVES.length - i}">${f}${b}</div>`).join("");
+const leaves = [...book.querySelectorAll(".leaf")]; let page = 0; // number of flipped leaves
+const mobile = () => matchMedia("(max-width:820px)").matches;
+$("#bChips").innerHTML = LEAVES.map((l, i) => `<button data-pg="${i}">${l[2]}</button>`).join("");
+function turn(to) {
+  page = Math.max(0, Math.min(LEAVES.length, to));
+  leaves.forEach((l, i) => { const f = i < page; l.classList.toggle("flip", f); l.style.zIndex = f ? i + 1 : LEAVES.length - i; });
+  book.classList.toggle("closed", page === 0); book.classList.toggle("end", page === LEAVES.length);
+  $("#bPrev").disabled = page === 0; $("#bNext").disabled = page === LEAVES.length;
+  document.querySelectorAll("#bChips button").forEach((b, i) => b.setAttribute("aria-current", i === Math.min(page, LEAVES.length - 1)));
+}
+$("#bNext").onclick = () => turn(page + 1); $("#bPrev").onclick = () => turn(page - 1);
+$("#bChips").onclick = e => { const b = e.target.closest("[data-pg]"); if (b) turn(+b.dataset.pg); };
+let bx = null; book.addEventListener("pointerdown", e => bx = e.clientX); book.addEventListener("pointerup", e => { if (bx == null) return; const dx = e.clientX - bx; bx = null; if (Math.abs(dx) > 40) turn(page + (dx < 0 ? 1 : -1)); });
+turn(0);
+
+// ---------- booking ----------
+const ist = new Date(Date.now() + 198e5), B = { day: 0, time: null, g: 2, seat: "Indoor" };
+const days = Array.from({ length: 7 }, (_, i) => { const d = new Date(ist); d.setUTCDate(d.getUTCDate() + i); return d; });
+const TIMES = ["12:30", "1:30", "2:30", "7:00", "7:30", "8:00", "8:30", "9:30", "10:30"];
+const SEATS = [["Indoor", "Lantern room"], ["Window", "Marine Drive view"], ["Counter", "Watch the wok"], ["Private", "Up to 20"]];
+function drawBk() {
+  $("#bkDay").innerHTML = days.map((d, i) => `<button data-day="${i}" aria-pressed="${i === B.day}">${i === 0 ? "Today" : i === 1 ? "Tmrw" : d.toLocaleDateString("en-IN", { timeZone: "UTC", weekday: "short" })}<small>${d.getUTCDate()} ${d.toLocaleDateString("en-IN", { timeZone: "UTC", month: "short" })}</small></button>`).join("");
+  const nowH = ist.getUTCHours() + ist.getUTCMinutes() / 60;
+  $("#bkTime").innerHTML = TIMES.map(t => { const [h, m] = t.split(":").map(Number), hh = h < 12 && h > 6 ? h + 12 : h, past = B.day === 0 && (hh + m / 60) <= nowH + 0.5, full = (t === "8:00" && B.day % 3 === 0) || (t === "8:30" && B.day === 5); return `<button data-time="${t}" aria-pressed="${t === B.time}" ${past || full ? "disabled" : ""}>${t} ${hh >= 12 ? "pm" : "am"}<small>${full ? "Full" : hh < 16 ? "Lunch" : "Dinner"}</small></button>`; }).join("");
+  if (B.time && document.querySelector(`[data-time="${B.time}"]`).disabled) B.time = null;
+  $("#bkSeat").innerHTML = SEATS.map(([s, d]) => `<button data-seat="${s}" aria-pressed="${s === B.seat}">${s}<small>${d}</small></button>`).join("");
+  $("#gN").textContent = B.g;
+  const dl = days[B.day].toLocaleDateString("en-IN", { timeZone: "UTC", weekday: "long", day: "numeric", month: "short" });
+  $("#bkSum").textContent = B.time ? `${dl}, ${B.time} · ${B.g} ${B.g === 1 ? "guest" : "guests"} · ${B.seat}` : `${dl} · ${B.g} guests · pick a time`;
+}
+document.addEventListener("click", e => {
+  const d = e.target.closest("[data-day]"); if (d) { B.day = +d.dataset.day; drawBk(); }
+  const t = e.target.closest("[data-time]"); if (t && !t.disabled) { B.time = t.dataset.time; drawBk(); }
+  const s = e.target.closest("[data-seat]"); if (s) { B.seat = s.dataset.seat; if (s.dataset.seat === "Private" && B.g < 8) B.g = 8; drawBk(); }
+});
+$("#gMinus").onclick = () => { B.g = Math.max(1, B.g - 1); drawBk(); };
+$("#gPlus").onclick = () => { B.g = Math.min(20, B.g + 1); drawBk(); };
+$("#bkGo").onclick = () => {
+  const n = $("#bkName").value.trim(), p = $("#bkPhone").value.trim();
+  if (!B.time) { $("#bkErr").textContent = "Pick a time first."; return; }
+  if (!n || p.replace(/\D/g, "").length < 10) { $("#bkErr").textContent = "Add your name and a 10-digit phone number."; return; }
+  $("#bkErr").textContent = "";
+  const ks = Object.keys(cart), pre = ks.length ? "\nPre-order: " + ks.map(k => `${cart[k]} × ${M[k][0]}`).join(", ") : "";
+  const msg = `Hi Red Ember, I'd like to book a table.\n${$("#bkSum").textContent}\nName: ${n}\nPhone: ${p}${pre}`;
+  window.open(`https://wa.me/${WA}?text=${encodeURIComponent(msg)}`, "_blank", "noopener");
+};
+drawBk();
+
+// ---------- bar ----------
+const DR = [["Sichuan sunset", 37214572, "Orange, pepper syrup", 245], ["Neon lime", 8942300, "Lime, mint, cucumber", 195], ["Lychee spritz", 12931223, "Lychee, lime, soda", 225], ["Blue pea cooler", 12931224, "Changes colour as you stir", 195], ["Smoked oolong", 7493957, "Cold-brewed, a little smoky", 215], ["Ginger fizz", 19510302, "Fresh ginger, honey, soda", 185], ["Golden coupe", 32169918, "Mango, passion fruit, chilli salt", 245], ["Midnight brew", 16736467, "Cold coffee, star anise foam", 225]];
+$("#drinks").innerHTML = DR.map(([n, id, d, p], i) => `<article class="drink"><span class="n d">${String(i + 1).padStart(2, "0")}</span><div class="ph"><img src="${P(id, 500)}" alt="" loading="lazy"></div><h3 class="d">${n}</h3><p>${d} · <b>${rs(p)}</b></p></article>`).join("");
+const WORDS = ["Dangerously", "Seriously", "Wildly", "Much too", "Ridiculously"]; let wi = 0;
+if (!reduce) setInterval(() => { const w = $("#barWord"); w.style.opacity = 0; setTimeout(() => { wi = (wi + 1) % WORDS.length; w.textContent = WORDS[wi]; w.style.opacity = 1; }, 300); }, 2200);
+
+// ---------- specials ----------
+const SP = [["Today's", "special", "Kung pao prawns with Kochi prawns from this morning's boats.", 699544], ["Hand-folded", "dim sum", "Truffle chicken dumplings, folded right in front of you.", 32393812], ["Fresh off", "the wok", "Dragon chilli chicken, our most-ordered plate.", 28674534]];
+let si = 0, typer;
+$("#spDots").innerHTML = SP.map((s, i) => `<button data-sp="${i}" aria-label="${s[0]} ${s[1]}"></button>`).join("");
+function spec(i) {
+  si = i; const [a, b, d, id] = SP[i]; $("#spA").textContent = a; $("#spD").textContent = d; $("#spImg").src = P(id, 700);
+  document.querySelectorAll("#spDots button").forEach((x, k) => x.setAttribute("aria-current", k === i));
+  clearInterval(typer); if (reduce) { $("#spB").textContent = b; return; } let n = 0; $("#spB").textContent = ""; typer = setInterval(() => { $("#spB").textContent = b.slice(0, ++n); if (n >= b.length) clearInterval(typer); }, 90);
+}
+$("#spDots").onclick = e => { const b = e.target.closest("[data-sp]"); if (b) spec(+b.dataset.sp); };
+spec(0); if (!reduce) setInterval(() => spec((si + 1) % SP.length), 6000);
+const MOODS = [["Monday", "Dumpling night", "Unlimited dim sum, 7–10 pm", 32860322], ["Tuesday", "Noodle bar", "Build your own bowl", 30676160], ["Wednesday", "Sunset sessions", "Window tables, live acoustic", 40475645], ["Thursday", "Live wok", "Chef's specials off the fire", 17326174], ["Friday", "Neon Fridays", "DJ at the bar from 9", 8942300], ["Saturday", "Dim sum brunch", "11 am – 3 pm", 32860331], ["Sunday", "Family table", "Set menus for 6, kids eat free", 28445826]];
+const today = ist.getUTCDay(), order = [1, 2, 3, 4, 5, 6, 0];
+$("#moods").innerHTML = MOODS.map(([d, t, s, id], i) => { const isT = order[i] === today; return `<article class="mood${isT ? " today" : ""}"><img src="${P(id, 400)}" alt="" loading="lazy"><div>${isT ? '<span class="tdy">TONIGHT</span>' : ""}<b>${t}</b><small>${d} · ${s}</small></div></article>`; }).join("");
+
+// ---------- fire vs steam ----------
+const cmp = $("#cmp"), cmpH = $("#cmpH");
+const setX = v => { v = Math.max(4, Math.min(96, v)); cmp.style.setProperty("--x", v + "%"); cmpH.setAttribute("aria-valuenow", Math.round(v)); };
+let dragging = false;
+cmp.addEventListener("pointerdown", e => { dragging = true; cmp.setPointerCapture(e.pointerId); const r = cmp.getBoundingClientRect(); setX((e.clientX - r.left) / r.width * 100); });
+cmp.addEventListener("pointermove", e => { if (!dragging) return; const r = cmp.getBoundingClientRect(); setX((e.clientX - r.left) / r.width * 100); });
+cmp.addEventListener("pointerup", () => dragging = false);
+cmpH.addEventListener("keydown", e => { const v = parseFloat(cmp.style.getPropertyValue("--x")) || 50; if (e.key === "ArrowLeft") setX(v - 5); if (e.key === "ArrowRight") setX(v + 5); });
+if (!reduce) { let t0 = null; const io = new IntersectionObserver(es => es.forEach(x => { if (x.isIntersecting && t0 === null) { t0 = performance.now(); const step = t => { const k = Math.min(1, (t - t0) / 1600); setX(50 + Math.sin(k * Math.PI * 2) * 22 * (1 - k)); if (k < 1 && !dragging) requestAnimationFrame(step); }; requestAnimationFrame(step); } }), { threshold: .5 }); io.observe(cmp); }
+
+// ---------- nav, reveal, demo note ----------
+const nav = $("#nav"); addEventListener("scroll", () => nav.classList.toggle("solid", scrollY > 40), { passive: true });
+$("#burger").onclick = () => { const o = nav.classList.toggle("open"); $("#burger").setAttribute("aria-expanded", o); };
+$("#menu").onclick = e => { if (e.target.closest("a")) { nav.classList.remove("open"); $("#burger").setAttribute("aria-expanded", false); } };
+const rio = new IntersectionObserver(es => es.forEach(x => { if (x.isIntersecting) { x.target.classList.add("in"); rio.unobserve(x.target); } }), { threshold: .15 });
+document.querySelectorAll(".rv").forEach(el => rio.observe(el));
+$("#demoX").onclick = () => $("#demo").remove();
+</script>
+</body>
+</html>
