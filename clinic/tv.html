@@ -19,12 +19,14 @@ header span{color:var(--mu);font-weight:500;font-variant-numeric:tabular-nums}
 .col h2{margin:0;font-size:3.6vh}
 .col h2 small{display:block;color:var(--mu);font-weight:500;font-size:2.4vh}
 .lbl{margin-top:3vh;color:var(--mu);font-weight:700;font-size:2.4vh;letter-spacing:.05em}
-.big{font-size:30vh;font-weight:900;line-height:.9;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.big{font-size:26vh;font-weight:900;line-height:.9;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
 .big.flash{animation:fl 1s ease 3}
 @keyframes fl{50%{color:var(--coral)}}
 @media (prefers-reduced-motion:reduce){.big.flash{animation:none;color:var(--coral)}}
 .next{display:flex;gap:1.2vw;margin-top:auto;align-items:baseline;flex-wrap:wrap}
-.next b{font-size:7vh;font-weight:900;background:#24425E;border-radius:1.6vh;padding:0 1.6vw;font-variant-numeric:tabular-nums}
+.nm{font-size:6vh;font-weight:700;margin-top:1vh;min-height:7vh;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.next b{font-size:6vh;font-weight:900;background:#24425E;border-radius:1.6vh;padding:.4vh 1.4vw;font-variant-numeric:tabular-nums;line-height:1.1;text-align:center}
+.next b small{display:block;font-size:2.2vh;font-weight:600;color:#B8C6D2;max-width:10vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .paused{margin-top:2vh;background:#3A2A1E;color:#FFB29A;border-radius:1.4vh;padding:1.2vh 1.4vw;font-size:2.8vh;font-weight:700}
 footer{padding:0 3vw 2.2vh;color:var(--mu);font-size:2.2vh;display:flex;justify-content:space-between}
 .start{position:fixed;inset:0;background:rgba(18,38,58,.92);display:grid;place-items:center;text-align:center}
@@ -40,6 +42,7 @@ footer{padding:0 3vw 2.2vh;color:var(--mu);font-size:2.2vh;display:flex;justify-
 <script src="clinic.js"></script>
 <script>
 const $ = s => document.querySelector(s);
+const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const R = new URLSearchParams(location.search).get("r") || (JSON.parse(localStorage.getItem("cl_clinic") || "{}").r || "");
 let last = {}, ac;
 async function load() {
@@ -48,9 +51,9 @@ async function load() {
     let changed = [];
     $("#cols").innerHTML = Object.entries(CL.docs).map(([d, [dn, sp]]) => {
       const x = q[d]; if (last[d] !== undefined && x.now !== last[d] && x.now) changed.push(d); last[d] = x.now;
-      return `<div class="col"><h2>${dn}<small>${sp}</small></h2><div class="lbl">NOW SERVING</div><div class="big" data-d="${d}">${x.now || "–"}</div>
+      return `<div class="col"><h2>${dn}<small>${sp}</small></h2><div class="lbl">NOW SERVING</div><div class="big" data-d="${d}">${x.now || "–"}</div><div class="nm">${esc(x.nowName || "")}</div>
 ${x.paused === 1 ? `<div class="paused">${x.note || "Doctor is on a short break"}</div>` : ""}
-<div class="next"><span class="lbl" style="margin:0">NEXT</span>${x.waiting.slice(0, 4).map(n => `<b>${n}</b>`).join("") || '<span style="color:var(--mu);font-size:3vh">No one waiting</span>'}</div></div>`;
+<div class="next"><span class="lbl" style="margin:0">NEXT</span>${(x.next || []).map(([n, f]) => `<b>${n}<small>${esc(f)}</small></b>`).join("") || '<span style="color:var(--mu);font-size:3vh">No one waiting</span>'}</div></div>`;
     }).join("");
     changed.forEach(d => { $(`.big[data-d="${d}"]`).classList.add("flash"); });
     if (changed.length) CL.chime(ac, true);
