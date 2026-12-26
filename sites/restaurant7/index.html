@@ -56,7 +56,7 @@ a{color:inherit}
 
 /* hero: the turning table */
 .hero{position:relative;min-height:100svh;background:linear-gradient(115deg,var(--wine2) 0%,var(--wine) 52%,var(--wine3) 100%);color:#fff;overflow:hidden;display:flex;align-items:center}
-.hero .txt{position:relative;z-index:3;max-width:520px;padding:120px 24px 60px max(24px,calc((100vw - 1240px)/2 + 24px))}
+.hero .txt{position:relative;z-index:3;width:calc(max(24px,(100vw - 1240px)/2 + 24px) + 540px);max-width:100%;padding:120px 24px 60px max(24px,calc((100vw - 1240px)/2 + 24px))}
 .hero .kick{color:#F0B8C6}
 .hero h1{font-size:clamp(58px,8.6vw,118px);margin:14px 0 18px;min-height:1.8em}
 .hero h1 .w{display:block;transition:opacity .35s,transform .35s}
@@ -330,7 +330,7 @@ footer h2 em{font-style:normal;color:var(--gold)}
   .nav.open ul{display:flex;position:absolute;top:100%;left:0;right:0;flex-direction:column;gap:0;background:var(--wine2);padding:8px 24px 18px}
   .nav.open ul a{display:block;padding:12px 0;border-bottom:1px solid rgba(255,255,255,.12)}
   .hero{flex-direction:column;align-items:stretch;min-height:auto}
-  .hero .txt{padding:100px 22px 0;max-width:none}
+  .hero .txt{padding:100px 22px 0;width:auto}
   .hero h1{font-size:clamp(44px,13vw,62px);min-height:1.8em;overflow-wrap:anywhere}
   .hero .desc{min-height:6em;font-size:15px}
   .hero .meta{margin:14px 0 18px}
