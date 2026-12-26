@@ -142,7 +142,8 @@ section{position:relative}
 .crave button{flex:none;border:0;background:none;text-align:center;width:96px}
 .crave img{width:78px;height:78px;border-radius:50%;object-fit:cover;margin:0 auto 8px;box-shadow:0 0 0 3px #fff,0 0 0 5px var(--pink);transition:transform .2s}
 .crave button:hover img{transform:translateY(-4px) rotate(-6deg)}
-.crave span{font-size:13px;font-weight:700}
+.crave span{font-size:13px;font-weight:700;display:block}
+.crave small{font-size:12px;color:var(--wine3);font-weight:700}
 
 /* kitchen */
 .kitchen{background:#12070A;color:#fff;overflow:hidden}
@@ -265,6 +266,7 @@ section{position:relative}
 .slab .t h3 .cur::after{content:"";display:inline-block;width:.08em;height:.8em;background:var(--gold);margin-left:4px;animation:blink 1s steps(1) infinite;vertical-align:-.05em}
 @keyframes blink{50%{opacity:0}}
 .slab .t p{color:#F2D6DD;max-width:36ch;min-height:3em}
+.slab .t .spp{min-height:0;margin:-4px 0 18px}.slab .t .spp b{font-family:"Big Shoulders Display";font-weight:800;font-size:40px;color:#fff}
 .slab .im{position:relative;display:grid;place-items:center;padding:30px}
 .slab .im img{width:min(340px,80%);aspect-ratio:1;border-radius:50%;object-fit:cover;box-shadow:0 0 0 14px rgba(255,255,255,.95),0 40px 70px rgba(0,0,0,.45);animation:spin 40s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
@@ -280,6 +282,7 @@ section{position:relative}
 .mood div{padding:12px 14px}
 .mood b{display:block;font-size:17px}
 .mood small{color:var(--mu)}
+.mood em{display:block;font-style:normal;font-weight:700;color:var(--wine);margin-top:4px}
 .mood.today{box-shadow:0 0 0 4px var(--gold)}
 .mood .tdy{display:inline-block;background:var(--gold);border-radius:6px;padding:1px 7px;font-size:11px;font-weight:700;margin-bottom:4px}
 
@@ -471,7 +474,7 @@ footer h2 em{font-style:normal;color:var(--gold)}
 <!-- specials and nights -->
 <section class="spec" id="nights">
 <div class="wrap">
-<div class="slab rv" id="slab"><div class="t"><small>TODAY AT RED EMBER</small><h3 class="d" id="spT"><span id="spA"></span><br><span class="g cur" id="spB"></span></h3><p id="spD"></p><a class="btn gold" href="#book">Reserve for tonight</a></div><div class="im"><img id="spImg" src="https://images.pexels.com/photos/32393812/pexels-photo-32393812.jpeg?auto=compress&cs=tinysrgb&w=700" alt=""></div><div class="sd" id="spDots" role="group" aria-label="Specials"></div></div>
+<div class="slab rv" id="slab"><div class="t"><small>TODAY AT RED EMBER</small><h3 class="d" id="spT"><span id="spA"></span><br><span class="g cur" id="spB"></span></h3><p id="spD"></p><p class="spp"><b id="spP"></b> <span>per plate</span></p><div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn gold" id="spAdd" data-d="">Add to my table</button><a class="btn line" href="#book">Reserve for tonight</a></div></div><div class="im"><img id="spImg" src="https://images.pexels.com/photos/32393812/pexels-photo-32393812.jpeg?auto=compress&cs=tinysrgb&w=700" alt=""></div><div class="sd" id="spDots" role="group" aria-label="Specials"></div></div>
 <div class="moods rv"><h3 class="d">Every night has a <span class="g">mood.</span></h3><div class="mrow" id="moods"></div></div>
 </div>
 </section>
@@ -496,7 +499,7 @@ footer h2 em{font-style:normal;color:var(--gold)}
 <div class="fb"><span>© 2026 Red Ember. A made-up restaurant for this sample website.</span><span>Website by <a href="https://bytevarc.in/">Bytevarc</a>, Thrissur</span></div>
 </div></footer>
 
-<div class="demo" id="demo">Sample website by <a href="https://bytevarc.in/apps">Bytevarc</a>. Want one like this? <a href="https://wa.me/919496770894?text=Hi%20Bytevarc%2C%20I%20saw%20the%20Red%20Ember%20sample.%20I%20want%20a%20website%20like%20this." target="_blank" rel="noopener">WhatsApp us</a><button id="demoX" aria-label="Hide this note">×</button></div>
+<div class="demo" id="demo">Sample website by <a href="https://bytevarc.in/apps">Bytevarc</a>. Want one like this? Price on enquiry. <a href="https://wa.me/919496770894?text=Hi%20Bytevarc%2C%20I%20saw%20the%20Red%20Ember%20sample.%20I%20want%20a%20website%20like%20this." target="_blank" rel="noopener">WhatsApp us</a><button id="demoX" aria-label="Hide this note">×</button></div>
 <div class="toast" id="toast" role="status"></div>
 
 <script>
@@ -596,7 +599,9 @@ document.addEventListener("click", e => {
 });
 $("#heads").onchange = drawTable;
 $("#ordWa").addEventListener("click", e => { if (!Object.keys(cart).length) { e.preventDefault(); toast("Add a dish first"); } });
-$("#crave").innerHTML = [["Dim sum", 32860331], ["From the wok", 28674534], ["Noodles & rice", 30676160], ["Drinks", 12931224], ["Momos", 33473423], ["Prawns", 17198860], ["Spring rolls", 39730230], ["Fried rice", 4940832]].map(([n, id]) => `<button data-crave="${n}"><img src="${P(id, 200)}" alt="" loading="lazy"><span>${n}</span></button>`).join("");
+const CMAP = { "Momos": ["momo"], "Prawns": ["prawn", "garlicp"], "Spring rolls": ["roll"], "Fried rice": ["rice", "eggrice"] };
+const fromP = n => Math.min(...(CMAP[n] || Object.keys(M).filter(k => M[k][1] === n)).map(k => M[k][2]));
+$("#crave").innerHTML = [["Dim sum", 32860331], ["From the wok", 28674534], ["Noodles & rice", 30676160], ["Drinks", 12931224], ["Momos", 33473423], ["Prawns", 17198860], ["Spring rolls", 39730230], ["Fried rice", 4940832]].map(([n, id]) => `<button data-crave="${n}"><img src="${P(id, 200)}" alt="" loading="lazy"><span>${n}</span><small>from ${rs(fromP(n))}</small></button>`).join("");
 $("#crave").onclick = e => { const b = e.target.closest("[data-crave]"); if (!b) return; const n = b.dataset.crave, c = CATS.includes(n) ? n : n === "Momos" || n === "Spring rolls" ? "Dim sum" : n === "Prawns" ? "From the wok" : "Noodles & rice"; document.querySelector(`[data-c="${c}"]`).click(); $("#tabs").scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "center" }); };
 drawItems(); drawTable();
 
@@ -606,7 +611,7 @@ $("#sets").innerHTML = SETS.map(([t, n, d, pr, img], i) => `<article class="set 
 $("#sets").onclick = e => { const b = e.target.closest("[data-set]"); if (!b) return; Object.entries(SETS[+b.dataset.set][5]).forEach(([k, n]) => cart[k] = (cart[k] || 0) + n); drawItems(); drawTable(); toast("Added. See it on your table"); $("#build").scrollIntoView({ behavior: reduce ? "auto" : "smooth" }); };
 
 // ---------- gallery ----------
-const GAL = [[23702209, "Lantern room", "The main dining room after dark"], [17326174, "Wok station", "Watch the fire from the counter seats"], [40475645, "Window tables", "Book the Marine Drive view"], [30669257, "Long tables", "Room for the whole gang"], [18633589, "The bar", "Teas, coolers and late-night snacks"], [8093613, "Dumpling room", "Folded by hand, all day"], [5656769, "Private room", "Seats 20 for celebrations"]];
+const GAL = [[23702209, "Lantern room", "The main dining room after dark"], [17326174, "Wok station", "Watch the fire from the counter seats"], [40475645, "Window tables", "Book the Marine Drive view"], [30669257, "Long tables", "Room for the whole gang"], [18633589, "The bar", "Teas, coolers and late-night snacks"], [8093613, "Dumpling room", "Folded by hand, all day"], [5656769, "Private room", "Seats 20 for celebrations · from ₹15,000"]];
 $("#gal").innerHTML = GAL.map(([id, t, c], i) => `<figure class="${i === 0 ? "on" : ""}" tabindex="0"><img src="${P(id, 900)}" alt="${esc(c)}" loading="lazy"><figcaption><b class="d">${t}</b>${c}</figcaption></figure>`).join("");
 const figs = [...document.querySelectorAll("#gal figure")];
 const openFig = f => figs.forEach(x => x.classList.toggle("on", x === f));
@@ -681,19 +686,19 @@ const WORDS = ["Dangerously", "Seriously", "Wildly", "Much too", "Ridiculously"]
 if (!reduce) setInterval(() => { const w = $("#barWord"); w.style.opacity = 0; setTimeout(() => { wi = (wi + 1) % WORDS.length; w.textContent = WORDS[wi]; w.style.opacity = 1; }, 300); }, 2200);
 
 // ---------- specials ----------
-const SP = [["Today's", "special", "Kung pao prawns with Kochi prawns from this morning's boats.", 699544], ["Hand-folded", "dim sum", "Truffle chicken dumplings, folded right in front of you.", 32393812], ["Fresh off", "the wok", "Dragon chilli chicken, our most-ordered plate.", 28674534]];
+const SP = [["Today's", "special", "Kung pao prawns with Kochi prawns from this morning's boats.", 699544, "prawn"], ["Hand-folded", "dim sum", "Truffle chicken dumplings, folded right in front of you.", 32393812, "dumpling"], ["Fresh off", "the wok", "Dragon chilli chicken, our most-ordered plate.", 28674534, "chilli"]];
 let si = 0, typer;
 $("#spDots").innerHTML = SP.map((s, i) => `<button data-sp="${i}" aria-label="${s[0]} ${s[1]}"></button>`).join("");
 function spec(i) {
-  si = i; const [a, b, d, id] = SP[i]; $("#spA").textContent = a; $("#spD").textContent = d; $("#spImg").src = P(id, 700);
+  si = i; const [a, b, d, id, k] = SP[i]; $("#spA").textContent = a; $("#spD").textContent = d; $("#spP").textContent = rs(M[k][2]); $("#spAdd").dataset.d = k + "|1"; $("#spImg").src = P(id, 700);
   document.querySelectorAll("#spDots button").forEach((x, k) => x.setAttribute("aria-current", k === i));
   clearInterval(typer); if (reduce) { $("#spB").textContent = b; return; } let n = 0; $("#spB").textContent = ""; typer = setInterval(() => { $("#spB").textContent = b.slice(0, ++n); if (n >= b.length) clearInterval(typer); }, 90);
 }
 $("#spDots").onclick = e => { const b = e.target.closest("[data-sp]"); if (b) spec(+b.dataset.sp); };
 spec(0); if (!reduce) setInterval(() => spec((si + 1) % SP.length), 6000);
-const MOODS = [["Monday", "Dumpling night", "Unlimited dim sum, 7–10 pm", 32860322], ["Tuesday", "Noodle bar", "Build your own bowl", 30676160], ["Wednesday", "Sunset sessions", "Window tables, live acoustic", 40475645], ["Thursday", "Live wok", "Chef's specials off the fire", 17326174], ["Friday", "Neon Fridays", "DJ at the bar from 9", 8942300], ["Saturday", "Dim sum brunch", "11 am – 3 pm", 32860331], ["Sunday", "Family table", "Set menus for 6, kids eat free", 28445826]];
+const MOODS = [["Monday", "Dumpling night", "Unlimited dim sum, 7–10 pm", 32860322, "₹799 per person"], ["Tuesday", "Noodle bar", "Build your own bowl", 30676160, "Bowls from ₹299"], ["Wednesday", "Sunset sessions", "Window tables, live acoustic", 40475645, "Mocktails ₹149 till 7 pm"], ["Thursday", "Live wok", "Chef's specials off the fire", 17326174, "Specials from ₹349"], ["Friday", "Neon Fridays", "DJ at the bar from 9", 8942300, "Bar bites from ₹199"], ["Saturday", "Dim sum brunch", "11 am – 3 pm", 32860331, "₹899 per person"], ["Sunday", "Family table", "Set menus for 6, kids eat free", 28445826, "₹2,990 for 6"]];
 const today = ist.getUTCDay(), order = [1, 2, 3, 4, 5, 6, 0];
-$("#moods").innerHTML = MOODS.map(([d, t, s, id], i) => { const isT = order[i] === today; return `<article class="mood${isT ? " today" : ""}"><img src="${P(id, 400)}" alt="" loading="lazy"><div>${isT ? '<span class="tdy">TONIGHT</span>' : ""}<b>${t}</b><small>${d} · ${s}</small></div></article>`; }).join("");
+$("#moods").innerHTML = MOODS.map(([d, t, s, id, pr], i) => { const isT = order[i] === today; return `<article class="mood${isT ? " today" : ""}"><img src="${P(id, 400)}" alt="" loading="lazy"><div>${isT ? '<span class="tdy">TONIGHT</span>' : ""}<b>${t}</b><small>${d} · ${s}</small><em>${pr}</em></div></article>`; }).join("");
 
 // ---------- fire vs steam ----------
 const cmp = $("#cmp"), cmpH = $("#cmpH");
