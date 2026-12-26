@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#0D2A20">
+<title>Bookings — Kick Off Arena</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--pitch:#0D2A20;--s1:#133A2C;--s2:#1B4B39;--lime:#C6F432;--txt:#F2F7F3;--mu:#9DB8AA;--line:rgba(255,255,255,.12);--amber:#FFD36B;--red:#FF7A6B;--H:54px}
+*{box-sizing:border-box}
+body{margin:0;background:var(--pitch);color:var(--txt);font:15px/1.4 Barlow,system-ui,sans-serif}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--lime);outline-offset:2px}
+.top{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;padding:12px 16px;background:#06150F;border-bottom:1px solid var(--line)}
+.top h1{margin:0;font-family:"Barlow Condensed";font-weight:800;font-size:28px;text-transform:uppercase;line-height:1}
+.top h1 small{display:block;font-family:Barlow;text-transform:none;font-weight:500;font-size:13px;color:var(--mu)}
+.nav{display:flex;align-items:center;gap:6px}
+.nav button,.tb{border:1.5px solid var(--line);background:var(--s1);color:var(--txt);border-radius:10px;padding:7px 11px;font-weight:700;text-decoration:none}
+.nav b{min-width:140px;text-align:center}
+.tools{display:flex;gap:6px;flex-wrap:wrap;margin-left:auto}
+.tb.hot{background:var(--lime);color:var(--pitch);border-color:var(--lime)}
+.stats{display:flex;gap:10px;flex-wrap:wrap;max-width:1200px;margin:12px auto 0;padding:0 16px}
+.stats div{background:var(--s1);border:1px solid var(--line);border-radius:12px;padding:8px 14px;font-size:13px;color:var(--mu)}
+.stats b{display:block;color:var(--txt);font-size:20px;font-family:"Barlow Condensed"}
+.stats .w b{color:var(--amber)}
+.seed{max-width:1200px;margin:10px auto 0;padding:0 16px}
+.seed div{background:#2A2510;border:1.5px solid var(--amber);border-radius:12px;padding:10px 14px;display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+.seed button{border:0;background:var(--amber);color:#111;border-radius:10px;padding:8px 12px;font-weight:700}
+.legend{display:flex;gap:16px;flex-wrap:wrap;max-width:1200px;margin:10px auto 0;padding:0 16px;font-size:13px;color:var(--mu)}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.wrap{max-width:1200px;margin:10px auto 30px;padding:0 16px;overflow-x:auto}
+.grid{display:grid;grid-template-columns:52px repeat(4,minmax(130px,1fr));min-width:600px;background:var(--s1);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.ch{padding:10px 8px;text-align:center;font-family:"Barlow Condensed";font-weight:700;font-size:18px;text-transform:uppercase;border-bottom:1px solid var(--line);background:#102F23}
+.ch small{display:block;font-family:Barlow;text-transform:none;font-weight:500;font-size:12px;color:var(--mu)}
+.hrs{position:relative;border-right:1px solid var(--line)}
+.hrs span{position:absolute;right:6px;font-size:12px;color:var(--mu);transform:translateY(-50%)}
+.hrs span:first-child{transform:none}
+.col{position:relative;border-right:1px solid var(--line);background:repeating-linear-gradient(to bottom,transparent 0 calc(var(--H) - 1px),var(--line) calc(var(--H) - 1px) var(--H))}
+.col:last-child{border-right:0}
+.col .free{position:absolute;left:0;right:0;border:0;background:none;color:transparent;font-size:12px}
+.col .free:hover{background:rgba(198,244,50,.08);color:var(--mu)}
+.col .free.past{cursor:default}.col .free.past:hover{background:none;color:transparent}
+.pk{position:absolute;left:0;right:0;background:rgba(255,211,107,.05);pointer-events:none}
+.bk{position:absolute;left:4px;right:4px;border-radius:10px;padding:4px 8px;line-height:1.2;text-align:left;overflow:hidden;border:2px solid var(--amber);background:#2A2510;color:var(--txt);z-index:1}
+.bk b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bk span{font-size:12px;color:var(--mu);white-space:nowrap}
+.bk.advance{border-color:var(--lime);background:#24401A}
+.bk.full{border-color:#5E8C6E;background:#1F4A36}
+.bk.block{border-color:#5B6B63;background:repeating-linear-gradient(135deg,#1B2E26 0 7px,#22382F 7px 14px);color:var(--mu)}
+.bk.new{box-shadow:0 0 0 3px #fff}
+.now{position:absolute;left:0;right:0;height:2px;background:var(--red);z-index:2;pointer-events:none}
+dialog{border:0;border-radius:18px;padding:20px;width:min(420px,calc(100% - 24px));background:#0F3125;color:var(--txt)}
+dialog::backdrop{background:rgba(0,0,0,.6)}
+dialog h2{margin:0;font-family:"Barlow Condensed";font-weight:800;font-size:30px;text-transform:uppercase;line-height:1}
+dialog .sub{margin:4px 0 12px;color:var(--mu)}
+.dr{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px dashed var(--line)}
+.dr span:first-child{color:var(--mu)}
+.dr a{color:var(--lime)}
+.da{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
+.da button,.da a{border:2px solid var(--line);background:none;border-radius:10px;padding:10px;font-weight:700;text-align:center;text-decoration:none;color:var(--txt)}
+.da .p{background:var(--lime);border-color:var(--lime);color:var(--pitch)}
+.da .w{border-color:#25D366;color:#7BE7A2}
+.da .x{color:var(--red)}
+.da .full{grid-column:1/-1}
+label{display:block;font-weight:600;font-size:14px;margin:10px 0 4px;color:#CFE3D7}
+dialog select,dialog input{width:100%;border:2px solid var(--line);background:var(--s1);border-radius:10px;padding:9px 10px}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:var(--s1);border-radius:12px;padding:4px}
+.seg button{border:0;background:none;border-radius:9px;padding:8px;font-weight:700;color:var(--mu)}
+.seg button[aria-pressed=true]{background:var(--lime);color:var(--pitch)}
+.err{color:var(--red);font-weight:600;min-height:1.2em;margin:8px 0 0}
+.qr{background:#fff;border-radius:12px;padding:10px;display:grid;place-items:center}.qr svg{width:220px;height:220px}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--lime);color:var(--pitch);font-weight:800;padding:12px 18px;border-radius:12px;display:none;z-index:30}
+.foot{max-width:1200px;margin:0 auto 30px;padding:0 16px;color:var(--mu);font-size:13px}
+.foot a{color:var(--lime)}
+.foot button{border:1.5px solid var(--line);background:none;border-radius:8px;padding:5px 9px;font-weight:600;margin-left:6px}
+</style>
+</head>
+<body>
+<div class="top">
+<h1>Kick Off Arena<small>Bookings</small></h1>
+<div class="nav"><button id="prev" aria-label="Previous day">‹</button><b id="dayL" aria-live="polite"></b><button id="next" aria-label="Next day">›</button><button id="tod">Today</button></div>
+<div class="tools"><button class="tb" id="addBtn">Add walk-in</button><button class="tb" id="blkBtn">Block time</button><button class="tb" id="qrBtn">Booking QR</button><button class="tb hot" id="snd">Turn on sound</button></div>
+</div>
+<div class="stats"><div><b id="sN">0</b>Bookings</div><div><b id="sO">0%</b>Hours filled</div><div><b id="sV">₹0</b>Booked value</div><div><b id="sC">₹0</b>Collected</div><div class="w"><b id="sP">0</b>Advance pending</div></div>
+<div class="seed" id="seed" hidden><div><span><b>Empty day.</b> Add sample bookings to see a busy evening.</span><button id="seedBtn">Add sample bookings</button></div></div>
+<div class="legend"><span><i style="background:#2A2510;border:2px solid #FFD36B"></i>Advance pending</span><span><i style="background:#24401A;border:2px solid #C6F432"></i>Advance paid</span><span><i style="background:#1F4A36;border:2px solid #5E8C6E"></i>Fully paid</span><span><i style="background:rgba(255,211,107,.15)"></i>Peak rate hours</span></div>
+<div class="wrap"><div class="grid" id="grid"></div></div>
+<p class="foot">Demo by <a href="/turf/">Bytevarc</a>. Tap an empty hour to add a walk-in. Tap a booking to mark the advance or full payment, cancel, or message the team. Demo bookings are deleted after 2 days. <button id="reset">Start a fresh demo</button></p>
+<dialog id="dd" aria-labelledby="ddh"></dialog>
+<dialog id="ad" aria-labelledby="adh"><h2 id="adh">Add</h2><p class="sub">Online customers see this time as booked.</p>
+<div class="seg" role="group" aria-label="Type"><button data-k="walkin" aria-pressed="true">Walk-in</button><button data-k="block" aria-pressed="false">Block (maintenance)</button></div>
+<label for="aG">Ground</label><select id="aG"></select>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><div><label for="aS">Start</label><select id="aS"></select></div><div><label for="aH">Hours</label><select id="aH"><option>1</option><option>2</option><option>3</option><option>4</option></select></div></div>
+<div id="aW"><label for="aN">Name or team</label><input id="aN" maxlength="40" placeholder="Walk-in"><label for="aP">Phone (optional)</label><input id="aP" type="tel" maxlength="15"><label style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="aPaid" style="width:auto"> Paid in full at the counter</label></div>
+<p class="err" id="aE" role="alert"></p><div class="da"><button class="p" id="aSave">Add</button><button id="aX">Close</button></div></dialog>
+<dialog id="qd" aria-labelledby="qdh"><h2 id="qdh">Book online</h2><p class="sub">Put this on your Instagram bio, the gate and the WhatsApp group.</p><div class="qr" id="qr"></div><div class="da"><a class="p" id="qOpen" target="_blank" rel="noopener">Open booking page</a><button id="qCopy">Copy link</button><button class="full" id="qX">Close</button></div></dialog>
+<div class="toast" id="toast" role="status"></div>
+<script src="turf.js"></script>
+<script src="/order/qrcode.js"></script>
+<script>
+const $ = s => document.querySelector(s);
+const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const G = Object.keys(TF.grounds), HPX = 54, Y = h => (h - TF.open) * HPX;
+let V, day = TF.todayIST(), today = day, hour = 0, list = [], since = Date.now(), timer, sound = false, ac, newIds = new Set(), kind = "walkin";
+async function getVenue(fresh) { try { V = JSON.parse(localStorage.getItem("tf_venue") || "null"); } catch (e) {} if (!V || fresh) { V = await TF.api("venue", { method: "POST" }); localStorage.setItem("tf_venue", JSON.stringify(V)); } }
+const bookUrl = () => location.origin + "/turf/pick?r=" + V.r;
+async function poll() {
+  clearTimeout(timer);
+  try {
+    const d = await TF.api(`day?r=${V.r}&day=${day}&since=${since}`, { headers: { "X-Owner-Key": V.k } });
+    list = d.bookings; today = d.today; hour = d.hour;
+    if (d.fresh.length) { since = Math.max(...d.fresh.map(f => f.created)); d.fresh.forEach(f => newIds.add(f.id)); const f = d.fresh[d.fresh.length - 1]; toast(`New booking: ${f.name}, ${TF.grounds[f.ground][0]}, ${TF.dayLabel(f.day, today)} ${TF.hr(f.start)}`); ding(); }
+    draw();
+  } catch (e) { if (/Owner key/.test(e.message)) await getVenue(true); }
+  timer = setTimeout(poll, document.hidden ? 15000 : 4000);
+}
+function draw() {
+  $("#dayL").textContent = TF.dayLabel(day, today);
+  const tot = (TF.close - TF.open) * HPX, peakFrom = TF.weekend(day) ? TF.open : TF.peak;
+  let h = `<div class="ch" aria-hidden="true"></div>` + G.map(g => `<div class="ch">${TF.grounds[g][0]}<small>${TF.weekend(day) ? "Weekend · " + TF.rs(TF.rate(g, day, 10)) + "/hr all day" : TF.rs(TF.rate(g, day, 10)) + " · " + TF.rs(TF.rate(g, day, 20)) + " from 6 pm"}</small></div>`).join("");
+  h += `<div class="hrs" style="height:${tot}px">${Array.from({ length: TF.close - TF.open + 1 }, (_, i) => `<span style="top:${i * HPX}px">${TF.hr(TF.open + i).replace(" ", "")}</span>`).join("")}</div>`;
+  for (const g of G) {
+    let c = `<div class="pk" style="top:${Y(peakFrom)}px;height:${tot - Y(peakFrom)}px"></div>`;
+    for (let x = TF.open; x < TF.close; x++) { const past = day < today || (day === today && x <= hour); c += `<button class="free${past ? " past" : ""}" style="top:${Y(x)}px;height:${HPX}px" ${past ? 'tabindex="-1" aria-hidden="true"' : `data-add="${g}|${x}" aria-label="Add booking at ${TF.hr(x)} on ${TF.grounds[g][0]}"`}>${past ? "" : "+ add"}</button>`; }
+    for (const b of list.filter(b => b.ground === g)) c += `<button class="bk ${b.kind === "block" ? "block" : b.pay}${newIds.has(b.id) ? " new" : ""}" style="top:${Y(b.start) + 2}px;height:${b.hours * HPX - 4}px" data-id="${b.id}"><b>${esc(b.name)}</b><span>${TF.span(b.start, b.hours)}${b.kind === "walkin" ? " · walk-in" : ""}</span></button>`;
+    if (day === today) { const n = new Date(Date.now() + 198e5); const m = n.getUTCHours() + n.getUTCMinutes() / 60; if (m >= TF.open && m <= TF.close) c += `<div class="now" style="top:${Y(m)}px"></div>`; }
+    h += `<div class="col" style="height:${tot}px">${c}</div>`;
+  }
+  $("#grid").innerHTML = h;
+  const real = list.filter(b => b.kind !== "block");
+  const hrs = list.reduce((a, b) => a + b.hours, 0);
+  $("#sN").textContent = real.length;
+  $("#sO").textContent = Math.round(hrs * 100 / ((TF.close - TF.open) * G.length)) + "%";
+  $("#sV").textContent = TF.rs(real.reduce((a, b) => a + b.price, 0));
+  $("#sC").textContent = TF.rs(real.reduce((a, b) => a + (b.pay === "full" ? b.price : b.pay === "advance" ? b.adv : 0), 0));
+  $("#sP").textContent = real.filter(b => b.pay === "none").length;
+  $("#seed").hidden = !(day === today && list.length < 3);
+}
+function details(b) {
+  newIds.delete(b.id);
+  const ph = (b.phone || "").replace(/\D/g, "").slice(-10);
+  const msgs = {
+    confirm: `Hi ${b.name}, your booking at Kick Off Arena is confirmed: ${TF.grounds[b.ground][0]}, ${TF.dayLabel(b.day, today)}, ${TF.span(b.start, b.hours)}. See you on the ground!`,
+    adv: `Hi ${b.name}, we're holding ${TF.grounds[b.ground][0]} for you on ${TF.dayLabel(b.day, today)}, ${TF.span(b.start, b.hours)}. Please pay the ${TF.rs(b.adv)} advance to confirm the slot. Thank you, Kick Off Arena.`,
+  };
+  const msg = b.pay === "none" ? msgs.adv : msgs.confirm;
+  $("#dd").innerHTML = `<h2 id="ddh">${esc(b.name)}</h2><p class="sub">${b.kind === "block" ? "Blocked time" : b.pay === "none" ? "Advance pending" : b.pay === "advance" ? "Advance received" : "Fully paid"}${b.kind === "walkin" ? " · walk-in" : b.kind === "online" ? " · booked online" : ""}</p>
+<div class="dr"><span>${TF.grounds[b.ground][0]}</span><span>${TF.span(b.start, b.hours)}</span></div>
+${b.kind !== "block" ? `<div class="dr"><span>Total</span><span>${TF.rs(b.price)}</span></div><div class="dr"><span>Advance</span><span>${TF.rs(b.adv)}</span></div>` : ""}
+${b.phone ? `<div class="dr"><span>Phone</span><span><a href="tel:${esc(b.phone)}">${esc(b.phone)}</a></span></div>` : ""}
+<div class="da">${b.kind === "block" ? `<button class="x full" data-st="cancelled">Remove block</button>` : `
+${b.pay === "none" ? `<button class="p" data-pay="advance">Advance received</button><button data-pay="full">Paid in full</button>` : b.pay === "advance" ? `<button class="p full" data-pay="full">Balance paid</button>` : `<button class="full" data-pay="advance">Undo, back to advance only</button>`}
+${ph.length === 10 ? `<a class="w full" href="https://wa.me/91${ph}?text=${encodeURIComponent(msg)}" target="_blank" rel="noopener">${b.pay === "none" ? "Ask for advance on WhatsApp" : "Send confirmation on WhatsApp"}</a>` : ""}
+<button class="x full" data-st="cancelled">Cancel booking</button>`}<button class="full" id="ddx">Close</button></div>`;
+  $("#dd").showModal();
+  $("#ddx").onclick = () => $("#dd").close();
+  $("#dd").querySelectorAll("[data-pay],[data-st]").forEach(x => x.onclick = async () => {
+    x.disabled = true;
+    try { await TF.api("set", { method: "POST", headers: { "X-Owner-Key": V.k }, body: JSON.stringify({ r: V.r, id: b.id, ...(x.dataset.pay ? { pay: x.dataset.pay } : { status: "cancelled" }) }) }); } catch (e) { toast(e.message); }
+    $("#dd").close(); poll();
+  });
+}
+function openAdd(k, g, s) {
+  kind = k; document.querySelectorAll("[data-k]").forEach(b => b.setAttribute("aria-pressed", b.dataset.k === k));
+  $("#aW").hidden = k === "block";
+  $("#aG").innerHTML = G.map(x => `<option value="${x}">${TF.grounds[x][0]}</option>`).join(""); if (g) $("#aG").value = g;
+  const def = s != null ? s : Math.max(TF.open, day === today ? hour + 1 : TF.open);
+  $("#aS").innerHTML = Array.from({ length: TF.close - TF.open }, (_, i) => TF.open + i).map(x => `<option value="${x}"${x === def ? " selected" : ""}>${TF.hr(x)}</option>`).join("");
+  $("#aE").textContent = ""; $("#aN").value = ""; $("#aP").value = ""; $("#aPaid").checked = false;
+  $("#ad").showModal();
+}
+$("#ad").addEventListener("click", e => { const k = e.target.closest("[data-k]"); if (k) openAdd(k.dataset.k, $("#aG").value, +$("#aS").value); });
+$("#aSave").onclick = async () => {
+  const b = { r: V.r, kind, day, ground: $("#aG").value, start: +$("#aS").value, hours: +$("#aH").value, name: kind === "block" ? "Maintenance" : $("#aN").value, phone: $("#aP").value, paid: $("#aPaid").checked };
+  try { await TF.api("add", { method: "POST", headers: { "X-Owner-Key": V.k }, body: JSON.stringify(b) }); $("#ad").close(); poll(); } catch (e) { $("#aE").textContent = e.message; }
+};
+$("#aX").onclick = () => $("#ad").close();
+$("#grid").addEventListener("click", e => { const b = e.target.closest("[data-id]"); if (b) return details(list.find(x => x.id === b.dataset.id)); const a = e.target.closest("[data-add]"); if (a) { const [g, s] = a.dataset.add.split("|"); openAdd("walkin", g, +s); } });
+$("#addBtn").onclick = () => openAdd("walkin"); $("#blkBtn").onclick = () => openAdd("block");
+const go = d => { day = d; list = []; draw(); poll(); };
+$("#prev").onclick = () => go(TF.addDays(day, -1)); $("#next").onclick = () => go(TF.addDays(day, 1)); $("#tod").onclick = () => go(today);
+$("#qrBtn").onclick = () => { const q = qrcode(0, "M"); q.addData(bookUrl()); q.make(); $("#qr").innerHTML = q.createSvgTag({ cellSize: 4, margin: 2, scalable: true }); $("#qOpen").href = bookUrl(); $("#qd").showModal(); };
+$("#qCopy").onclick = async () => { try { await navigator.clipboard.writeText(bookUrl()); $("#qCopy").textContent = "Copied"; } catch (e) { prompt("Copy this link", bookUrl()); } };
+$("#qX").onclick = () => $("#qd").close();
+$("#seedBtn").onclick = async () => { $("#seedBtn").disabled = true; try { await TF.api("seed", { method: "POST", headers: { "X-Owner-Key": V.k }, body: JSON.stringify({ r: V.r }) }); } catch (e) { toast(e.message); } poll(); };
+$("#reset").onclick = async () => { await getVenue(true); since = Date.now(); go(today); };
+function ding() { if (navigator.vibrate) navigator.vibrate([150, 80, 150]); if (!sound || !ac) return; const t = ac.currentTime; [[660, 0], [990, .15]].forEach(([f, d]) => { const o = ac.createOscillator(), g = ac.createGain(); o.frequency.value = f; o.connect(g); g.connect(ac.destination); g.gain.setValueAtTime(.0001, t + d); g.gain.exponentialRampToValueAtTime(.3, t + d + .02); g.gain.exponentialRampToValueAtTime(.0001, t + d + .5); o.start(t + d); o.stop(t + d + .55); }); }
+$("#snd").onclick = () => { sound = !sound; if (sound) { ac = ac || new (window.AudioContext || window.webkitAudioContext)(); ac.resume(); ding(); } $("#snd").textContent = sound ? "Sound on" : "Turn on sound"; $("#snd").classList.toggle("hot", !sound); };
+function toast(m) { const t = $("#toast"); t.textContent = m; t.style.display = "block"; clearTimeout(t._t); t._t = setTimeout(() => t.style.display = "none", 5000); }
+document.addEventListener("visibilitychange", () => { if (!document.hidden) poll(); });
+(async () => { try { await getVenue(); } catch (e) { $("#grid").innerHTML = `<p style="padding:20px">${esc(e.message)}</p>`; return; } draw(); await poll(); if (day === today && hour > 9) scrollTo({ top: $("#grid").offsetTop + Y(hour - 1) - 60 }); if (new URLSearchParams(location.search).has("qr")) $("#qrBtn").click(); })();
+</script>
+</body>
+</html>

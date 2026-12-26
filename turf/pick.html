@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0D2A20">
+<title>Book a slot — Kick Off Arena, Thrissur</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--pitch:#0D2A20;--s1:#133A2C;--s2:#1B4B39;--lime:#C6F432;--txt:#F2F7F3;--mu:#9DB8AA;--line:rgba(255,255,255,.12);--red:#FF7A6B}
+*{box-sizing:border-box}
+body{margin:0;background:var(--pitch);color:var(--txt);font:16px/1.45 Barlow,system-ui,sans-serif}
+button,input{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--lime);outline-offset:2px}
+.demo{background:#06150F;color:var(--mu);font-size:13px;padding:7px 16px;text-align:center}.demo a{color:#fff}
+header{padding:22px 18px 18px;background:repeating-linear-gradient(90deg,var(--s1) 0 40px,#163F30 40px 80px);border-bottom:3px solid #fff}
+header .in{max-width:640px;margin:auto}
+h1{font-family:"Barlow Condensed";font-weight:800;font-size:48px;line-height:.9;margin:0;text-transform:uppercase;letter-spacing:.01em}
+header p{margin:8px 0 0;color:#CFE3D7}
+main{max-width:640px;margin:auto;padding:4px 16px 150px}
+h2{font-family:"Barlow Condensed";font-weight:700;font-size:24px;margin:24px 0 10px;text-transform:uppercase;letter-spacing:.02em}
+h2 small{font-family:Barlow;text-transform:none;font-weight:500;font-size:14px;color:var(--mu);letter-spacing:0;margin-left:8px}
+.gr{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.gr button,.days button,.dur button{border:2px solid var(--line);background:var(--s1);border-radius:14px;cursor:pointer;text-align:left;padding:12px}
+.gr b{display:block;font-size:17px}
+.gr span{color:var(--mu);font-size:13px;display:block}
+.gr em{font-style:normal;color:var(--lime);font-weight:700;font-size:14px}
+.gr button[aria-pressed=true],.dur button[aria-pressed=true]{border-color:var(--lime);background:var(--s2)}
+.days{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;scrollbar-width:none}
+.days::-webkit-scrollbar{display:none}
+.days button{flex:none;width:66px;text-align:center;padding:8px 0}
+.days b{display:block;font-family:"Barlow Condensed";font-size:26px;line-height:1}
+.days span{font-size:12px;color:var(--mu)}
+.days button[aria-pressed=true]{background:var(--lime);border-color:var(--lime);color:var(--pitch)}
+.days button[aria-pressed=true] span{color:var(--pitch)}
+.dur{display:flex;gap:8px}
+.dur button{flex:1;text-align:center;font-weight:700;padding:10px}
+.slots{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.slots button{border:2px solid var(--line);background:var(--s1);border-radius:12px;padding:10px 6px;cursor:pointer;text-align:center}
+.slots b{display:block;font-family:"Barlow Condensed";font-size:22px;line-height:1.05}
+.slots span{font-size:13px;color:var(--mu)}
+.slots .pk{color:#FFD36B}
+.slots button[aria-pressed=true]{background:var(--lime);border-color:var(--lime);color:var(--pitch)}
+.slots button[aria-pressed=true] span{color:var(--pitch)}
+.slots button:disabled{opacity:.35;cursor:not-allowed;text-decoration:line-through}
+.none{background:var(--s1);border-radius:14px;padding:16px;color:var(--mu);text-align:center}
+label{display:block;font-weight:600;font-size:14px;margin:10px 0 4px;color:#CFE3D7}
+input{width:100%;border:2px solid var(--line);background:var(--s1);border-radius:12px;padding:12px;font-size:16px}
+.mine a{display:flex;justify-content:space-between;align-items:center;gap:10px;background:var(--s2);border:2px solid var(--lime);border-radius:14px;padding:12px 14px;text-decoration:none;color:var(--txt);font-weight:700;margin-top:14px}
+.mine small{display:block;color:var(--mu);font-weight:500}
+.mine em{font-style:normal;background:var(--lime);color:var(--pitch);border-radius:10px;padding:6px 12px}
+.go{position:fixed;left:0;right:0;bottom:0;background:#06150F;border-top:1px solid var(--line);padding:12px 16px calc(12px + env(safe-area-inset-bottom));z-index:5}
+.go .in{max-width:608px;margin:auto;display:flex;gap:12px;align-items:center}
+.go .sum{flex:1;min-width:0;color:var(--mu);font-size:14px}
+.go .sum b{display:block;color:var(--txt);font-size:17px}
+.go button{border:0;border-radius:14px;background:var(--lime);color:var(--pitch);font-weight:800;font-size:18px;padding:14px 22px;cursor:pointer;font-family:"Barlow Condensed";text-transform:uppercase;letter-spacing:.03em}
+.go button:disabled{opacity:.4;cursor:not-allowed}
+.err{color:var(--red);font-weight:600;min-height:1.2em;margin:8px 0 0}
+</style>
+</head>
+<body>
+<div class="demo">Demo by <a href="https://bytevarc.in/turf/">Bytevarc</a>. Kick Off Arena is a made-up venue. Bookings here are not real.</div>
+<header><div class="in"><h1>Kick Off Arena</h1><p>Football turfs &amp; badminton courts · Puzhakkal, Thrissur · 6 am – midnight</p></div></header>
+<main>
+<div class="mine" id="mine"></div>
+<h2>1. Pick a ground</h2><div class="gr" id="gr"></div>
+<h2>2. Pick a day</h2><div class="days" id="days"></div>
+<h2>3. How long?</h2><div class="dur" id="dur"></div>
+<h2>4. Start time <small>Evenings and weekends are peak rate</small></h2><div id="slots" aria-live="polite"></div>
+<h2>5. Your details</h2>
+<label for="nm">Your name</label><input id="nm" maxlength="40" autocomplete="name">
+<label for="ph">Phone</label><input id="ph" type="tel" inputmode="tel" maxlength="15" autocomplete="tel" placeholder="10-digit mobile">
+<label for="tm">Team name (optional)</label><input id="tm" maxlength="40" placeholder="Office FC">
+<p class="err" id="err" role="alert"></p>
+</main>
+<div class="go"><div class="in"><div class="sum" id="sum"><b>Pick a time</b>Pay 30% advance to confirm</div><button id="book" disabled>Book</button></div></div>
+<script src="turf.js"></script>
+<script>
+const $ = s => document.querySelector(s);
+const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let R = (new URLSearchParams(location.search).get("r") || "").toLowerCase();
+const S = { g: "f5", day: TF.todayIST(), n: 1, start: null };
+let busy = [], today = TF.todayIST(), hour = 0;
+function drawTop() {
+  $("#gr").innerHTML = Object.entries(TF.grounds).map(([id, [n, lo, hi, sub]]) => `<button data-g="${id}" aria-pressed="${id === S.g}"><b>${n}</b><span>${sub}</span><em>${TF.rs(lo)}–${TF.rs(hi)}/hr</em></button>`).join("");
+  $("#days").innerHTML = Array.from({ length: 14 }, (_, i) => { const d = TF.addDays(today, i), t = new Date(d + "T00:00:00Z"); return `<button data-d="${d}" aria-pressed="${d === S.day}"><span>${i === 0 ? "Today" : i === 1 ? "Tmrw" : t.toLocaleDateString("en-IN", { timeZone: "UTC", weekday: "short" })}</span><b>${t.getUTCDate()}</b><span>${t.toLocaleDateString("en-IN", { timeZone: "UTC", month: "short" })}</span></button>`; }).join("");
+  $("#dur").innerHTML = [1, 2, 3].map(n => `<button data-n="${n}" aria-pressed="${n === S.n}">${n} hour${n > 1 ? "s" : ""}</button>`).join("");
+}
+const free = (s, n) => !busy.some(b => b.ground === S.g && b.start < s + n && b.start + b.hours > s);
+function drawSlots() {
+  const list = [];
+  for (let h = TF.open; h + S.n <= TF.close; h++) if (!(S.day === today && h <= hour)) list.push([h, free(h, S.n)]);
+  if (S.start != null && !list.some(([h, ok]) => h === S.start && ok)) S.start = null;
+  $("#slots").innerHTML = list.some(x => x[1]) ? `<div class="slots">${list.map(([h, ok]) => { const p = TF.price(S.g, S.day, h, S.n), pk = TF.weekend(S.day) || h + S.n > TF.peak; return `<button data-t="${h}" ${ok ? "" : "disabled"} aria-pressed="${h === S.start}" aria-label="${TF.span(h, S.n)}, ${TF.rs(p)}${ok ? "" : ", booked"}"><b>${TF.span(h, S.n)}</b><span class="${pk ? "pk" : ""}">${ok ? TF.rs(p) : "Booked"}</span></button>`; }).join("")}</div>` : `<p class="none">No free ${S.n}-hour slots on this day. Try another day or ground.</p>`;
+  sum();
+}
+function sum() {
+  if (S.start == null) { $("#sum").innerHTML = `<b>Pick a time</b>Pay 30% advance to confirm`; $("#book").disabled = true; return; }
+  const p = TF.price(S.g, S.day, S.start, S.n);
+  $("#sum").innerHTML = `<b>${TF.grounds[S.g][0]} · ${TF.rs(p)}</b>${esc(TF.dayLabel(S.day, today))}, ${TF.span(S.start, S.n)} · advance ${TF.rs(TF.adv(p))}`;
+  $("#book").disabled = false;
+}
+async function loadBusy() {
+  $("#slots").innerHTML = `<p class="none">Checking free slots…</p>`;
+  try { const d = await TF.api(`busy?r=${encodeURIComponent(R)}&day=${S.day}`); busy = d.busy; hour = d.hour; if (d.today !== today) { today = d.today; drawTop(); } } catch (e) { busy = []; }
+  drawSlots();
+}
+document.addEventListener("click", e => {
+  const g = e.target.closest("[data-g]"), d = e.target.closest("[data-d]"), n = e.target.closest("[data-n]"), t = e.target.closest("[data-t]");
+  if (g) { S.g = g.dataset.g; drawTop(); drawSlots(); }
+  if (d) { S.day = d.dataset.d; S.start = null; drawTop(); loadBusy(); }
+  if (n) { S.n = +n.dataset.n; drawTop(); drawSlots(); }
+  if (t && !t.disabled) { S.start = +t.dataset.t; document.querySelectorAll("[data-t]").forEach(x => x.setAttribute("aria-pressed", x === t)); sum(); }
+});
+try { const me = JSON.parse(localStorage.getItem("tf_me") || "{}"); $("#nm").value = me.n || ""; $("#ph").value = me.p || ""; $("#tm").value = me.t || ""; } catch (e) {}
+$("#book").onclick = async () => {
+  const err = $("#err"); err.textContent = "";
+  const b = { r: R, ground: S.g, day: S.day, start: S.start, hours: S.n, name: $("#nm").value.trim(), phone: $("#ph").value.trim(), team: $("#tm").value.trim() };
+  if (!b.name || b.phone.replace(/\D/g, "").length < 10) { err.textContent = "Add your name and a 10-digit phone number."; $("#nm").focus(); return; }
+  const btn = $("#book"); btn.disabled = true; btn.textContent = "Booking…";
+  try { const o = await TF.api("new", { method: "POST", body: JSON.stringify(b) }); try { localStorage.setItem("tf_me", JSON.stringify({ n: b.name, p: b.phone, t: b.team })); } catch (e) {} TF.remember(R, o.id); location.href = "mine?r=" + encodeURIComponent(R) + "&id=" + o.id; }
+  catch (e2) { err.textContent = e2.message; btn.disabled = false; btn.textContent = "Book"; loadBusy(); }
+};
+(async () => {
+  if (!R) { try { let v = JSON.parse(localStorage.getItem("tf_venue") || "null"); if (!v) { v = await TF.api("venue", { method: "POST" }); localStorage.setItem("tf_venue", JSON.stringify(v)); } R = v.r; } catch (e) {} }
+  drawTop(); loadBusy();
+  const rows = [];
+  for (const m of TF.mine().filter(x => x.r === R).slice(0, 3)) { try { const o = await TF.api(`get?r=${encodeURIComponent(m.r)}&id=${encodeURIComponent(m.id)}`); if (o.status === "booked" && (o.day > o.today || o.day === o.today && o.start + o.hours > o.hour)) rows.push([m, o]); } catch (e) {} }
+  $("#mine").innerHTML = rows.map(([m, o]) => `<a href="mine?r=${encodeURIComponent(m.r)}&id=${encodeURIComponent(m.id)}"><span>Your booking: ${esc(TF.dayLabel(o.day, o.today))}, ${TF.span(o.start, o.hours)}<small>${TF.grounds[o.ground][0]} · ${o.pay === "none" ? "advance not paid yet" : "confirmed"}</small></span><em>View</em></a>`).join("");
+})();
+</script>
+</body>
+</html>

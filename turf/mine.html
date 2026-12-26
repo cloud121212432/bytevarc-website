@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0D2A20">
+<title>Your booking — Kick Off Arena</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--pitch:#0D2A20;--s1:#133A2C;--s2:#1B4B39;--lime:#C6F432;--txt:#F2F7F3;--mu:#9DB8AA;--line:rgba(255,255,255,.12);--amber:#FFD36B;--red:#FF7A6B}
+*{box-sizing:border-box}
+body{margin:0;background:var(--pitch);color:var(--txt);font:16px/1.45 Barlow,system-ui,sans-serif}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--lime);outline-offset:2px}
+.demo{background:#06150F;color:var(--mu);font-size:13px;padding:7px 16px;text-align:center}.demo a{color:#fff}
+main{max-width:480px;margin:auto;padding:18px 16px 40px}
+.tk{background:var(--s1);border-radius:20px;overflow:hidden;border:1px solid var(--line)}
+.tk .top{padding:18px;background:repeating-linear-gradient(90deg,#174634 0 34px,#1A4C39 34px 68px);border-bottom:3px solid #fff;position:relative}
+.tk .top::after{content:"";position:absolute;left:50%;bottom:-3px;width:70px;height:35px;border:3px solid #fff;border-bottom:0;border-radius:70px 70px 0 0;transform:translateX(-50%)}
+.st{font-weight:700;font-size:15px}
+.st.ok{color:var(--lime)}.st.wait{color:var(--amber)}.st.x{color:var(--red)}
+.when{font-family:"Barlow Condensed";font-weight:800;font-size:46px;line-height:.95;text-transform:uppercase;margin:6px 0 4px}
+.top p{margin:0;color:#D5E7DC}
+.body{padding:24px 18px 18px}
+.row{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px dashed var(--line)}
+.row span:first-child{color:var(--mu)}
+.row:last-child{border:0}
+.adv{background:#2A2510;border:1.5px solid var(--amber);border-radius:14px;padding:14px;margin-top:14px}
+.adv b{color:var(--amber)}
+.adv p{margin:6px 0 0;font-size:14px;color:#E8DDB6}
+.acts{display:grid;gap:8px;margin-top:14px}
+.acts button,.acts a{display:block;text-align:center;text-decoration:none;color:var(--txt);background:none;border:2px solid var(--line);border-radius:12px;padding:12px;font-weight:700}
+.acts .p{background:var(--lime);border-color:var(--lime);color:var(--pitch)}
+.acts .x{color:var(--red)}
+.sure{display:none;background:#3A1A16;border-radius:12px;padding:12px}
+.sure.on{display:block}
+.sure p{margin:0 0 8px}
+.sure div{display:flex;gap:8px}
+.sure button{flex:1;border-radius:10px;padding:10px;font-weight:700;border:2px solid var(--red);background:var(--red);color:#fff}
+.sure button+button{background:none;color:var(--txt);border-color:var(--line)}
+.err{text-align:center;color:var(--mu);padding:40px 0}
+</style>
+</head>
+<body>
+<div class="demo">Demo by <a href="https://bytevarc.in/turf/">Bytevarc</a>. Kick Off Arena is a made-up venue.</div>
+<main id="m"><p class="err">Loading your booking…</p></main>
+<script src="turf.js"></script>
+<script>
+const $ = s => document.querySelector(s);
+const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const P = new URLSearchParams(location.search), R = P.get("r") || "", ID = P.get("id") || "";
+let o, payNote = "";
+async function load() {
+  try { o = await TF.api(`get?r=${encodeURIComponent(R)}&id=${encodeURIComponent(ID)}`); }
+  catch (e) { $("#m").innerHTML = `<p class="err">${esc(e.message)}<br><a href="pick?r=${encodeURIComponent(R)}" style="color:#C6F432">Book a slot</a></p>`; return; }
+  TF.remember(R, ID);
+  const up = o.status === "booked" && (o.day > o.today || o.day === o.today && o.start + o.hours > o.hour);
+  const st = o.status === "cancelled" ? ["Booking cancelled", "x"] : o.pay === "none" ? ["Booked · advance pending", "wait"] : o.pay === "advance" ? ["Confirmed · advance received", "ok"] : ["Confirmed · fully paid", "ok"];
+  $("#m").innerHTML = `<div class="tk"><div class="top"><div class="st ${st[1]}">${st[0]}</div><div class="when">${esc(TF.dayLabel(o.day, o.today))}<br>${TF.span(o.start, o.hours)}</div><p>${TF.grounds[o.ground][0]}${o.team ? " · " + esc(o.team) : ""}</p></div>
+<div class="body"><div class="row"><span>${o.hours} hour${o.hours > 1 ? "s" : ""}</span><span>${TF.rs(o.price)}</span></div><div class="row"><span>Advance (30%)</span><span>${TF.rs(o.adv)}${o.pay !== "none" ? " ✓" : ""}</span></div><div class="row"><span>Pay at the ground</span><span>${TF.rs(o.pay === "full" ? 0 : o.pay === "advance" ? o.price - o.adv : o.price - o.adv)}</span></div>
+${up && o.pay === "none" ? `<div class="adv"><b>Pay ${TF.rs(o.adv)} advance to confirm</b><p>Unpaid bookings can be released by the ground if someone else wants the slot.</p></div>` : ""}
+<div class="acts">${up && o.pay === "none" ? `<button class="p" id="pay">Pay ${TF.rs(o.adv)} by UPI</button>${payNote ? `<p style="margin:0;color:var(--mu);font-size:14px">${payNote}</p>` : ""}` : ""}
+${up ? `<button id="share">Share with your team on WhatsApp</button><a href="https://maps.google.com/?q=Puzhakkal+Thrissur" target="_blank" rel="noopener">Directions</a>` : ""}
+${up && o.pay === "none" ? `<button class="x" id="cx">Cancel booking</button><div class="sure" id="sure"><p>Cancel ${TF.span(o.start, o.hours)}? The slot opens for others.</p><div><button id="yes">Yes, cancel</button><button id="no">Keep it</button></div></div>` : ""}
+<a href="pick?r=${encodeURIComponent(R)}">Book another slot</a></div>
+${up && o.pay !== "none" ? `<p style="color:var(--mu);font-size:14px;margin-top:12px">Paid bookings are cancelled by calling the ground, so the advance can be refunded.</p>` : ""}</div></div>`;
+  const pay = $("#pay"); if (pay) pay.onclick = () => { payNote = "In a real setup this opens Google Pay, PhonePe or Paytm with the advance filled in, and the booking is confirmed by itself. In this demo the owner marks the advance as received."; load(); };
+  const sh = $("#share"); if (sh) sh.onclick = () => { const t = `Game on! ${TF.grounds[o.ground][0]} at Kick Off Arena, ${TF.dayLabel(o.day, o.today)}, ${TF.span(o.start, o.hours)}. ${location.href}`; navigator.share ? navigator.share({ text: t }).catch(() => {}) : window.open("https://wa.me/?text=" + encodeURIComponent(t), "_blank", "noopener"); };
+  const cx = $("#cx"); if (cx) cx.onclick = () => { $("#sure").classList.add("on"); $("#yes").focus(); };
+  const no = $("#no"); if (no) no.onclick = () => $("#sure").classList.remove("on");
+  const yes = $("#yes"); if (yes) yes.onclick = async () => { yes.disabled = true; try { await TF.api("cancel", { method: "POST", body: JSON.stringify({ r: R, id: ID }) }); } catch (e) {} load(); };
+}
+load(); setInterval(() => { if (!document.hidden && o && o.status === "booked" && o.pay !== "full") load(); }, 20000);
+</script>
+</body>
+</html>
