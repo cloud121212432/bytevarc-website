@@ -1,4 +1,4 @@
-/* Bytevarc sample-site extras: features panel (Malayalam, UPI demo, edit demo) and preview-open tracking.
+/* Module Orbit sample-site extras: features panel (Malayalam, UPI demo, edit demo) and preview-open tracking.
    Served on every sample at /__bv/demo.js by the middleware. */
 (function () {
   "use strict";
@@ -85,11 +85,11 @@
     var lang;
     if (isML) lang = '<a class="opt" href="' + otherLangHref() + '"><span class="ic">EN</span><span><b>Switch to English</b><span>See this same website in English.</span></span></a>';
     else if (hasML) lang = '<a class="opt" href="' + otherLangHref() + '"><span class="ic" style="font-size:15px;font-weight:800">ML</span><span><b>See it in Malayalam</b><span>The full website in Malayalam, with a switch for customers.</span></span></a>';
-    else lang = '<a class="opt" href="https://restaurant6.bytevarc.in/ml/"><span class="ic" style="font-size:15px;font-weight:800">ML</span><span><b>Malayalam version</b><span>Any site can come in Malayalam too. Open an example.</span></span></a>';
+    else lang = '<a class="opt" href="https://restaurant6.moduleorbit.in/ml/"><span class="ic" style="font-size:15px;font-weight:800">ML</span><span><b>Malayalam version</b><span>Any site can come in Malayalam too. Open an example.</span></span></a>';
     var s = sheet('<h2>Try what your website can do</h2><p>These work on any website we make.</p>' + lang +
       '<button class="opt" data-a="upi"><span class="ic">₹</span><span><b>Take payments by UPI</b><span>Customers pay advance or full amount from GPay, PhonePe or Paytm.</span></span></button>' +
       '<button class="opt" data-a="edit"><span class="ic">✎</span><span><b>Change it yourself</b><span>Edit prices, menu items or offers from your phone. Try it here.</span></span></button>' +
-      '<a class="cta" href="https://bytevarc.in/pricing.html#calculator" target="_blank" rel="noopener">See prices for these features</a>');
+      '<a class="cta" href="https://moduleorbit.in/pricing.html#calculator" target="_blank" rel="noopener">See prices for these features</a>');
     s.addEventListener("click", function (e) {
       var b = e.target.closest("[data-a]"); if (!b) return;
       if (b.dataset.a === "upi") upi(); else { close(); startEdit(); }
@@ -114,7 +114,7 @@
       '<div class="pay"><p class="amt">₹' + esc(amt) + "</p>" + fakeQR(amt.length * 97 + 13) + "</div>" +
       '<div class="apps"><button>GPay</button><button>PhonePe</button><button>Paytm</button><button>Any UPI app</button></div>' +
       '<p class="note" role="status">On your real website, this opens the customer’s UPI app with your UPI ID and the amount filled in. The money goes straight to your bank account, with no fee.</p>' +
-      '<a class="cta" href="https://wa.me/919496770894?text=' + encodeURIComponent("Hi Bytevarc, I tried the UPI payment demo on " + location.hostname + ". I want UPI payments on my website.") + '" target="_blank" rel="noopener">I want UPI payments on my site</a>');
+      '<a class="cta" href="https://wa.me/919496770894?text=' + encodeURIComponent("Hi Module Orbit, I tried the UPI payment demo on " + location.hostname + ". I want UPI payments on my website.") + '" target="_blank" rel="noopener">I want UPI payments on my site</a>');
     s.querySelector(".apps").addEventListener("click", function (e) { if (e.target.tagName === "BUTTON") s.querySelector(".note").style.display = "block"; });
   }
 
