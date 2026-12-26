@@ -410,7 +410,6 @@ footer{background:var(--ink);color:#fff;overflow:hidden;padding-top:70px}
 <div id="cards"></div>
 <div class="phone" id="phone"><div class="scr">
 <div class="s-web on"><div class="ph"><div class="tb"><span>Ammachi’s Oven</span><span>☰</span></div><b>Fresh cakes, baked every morning.</b></div><div class="bd">Irinjalakuda · Open 7 am – 9 pm<div class="row"><span></span><span></span><span></span></div>Order cakes for birthdays, weddings and Christmas.</div><div class="wab">Order on WhatsApp</div></div>
-<div class="s-wa"><div class="hd"><i></i>Ammachi’s Oven</div><div class="ms"><p class="me">Hi, I saw your website. Is a 1 kg cake available for Saturday?</p><p>Yes! ₹850. Want it with a name on top?</p><p class="me">Yes please, “Happy Birthday Anu” 🎂</p><p>Done ✅ Ready by 11 am Saturday.</p></div></div>
 <div class="s-app"><div class="hd">Orders today<small>Kalavara Kitchen · counter screen</small></div><div class="tk new"><em>NEW</em><b>#14 · Table 6</b>2 × Chicken biriyani, 1 × Lime soda</div><div class="tk"><em>COOKING</em><b>#13 · Parcel</b>Porotta &amp; beef fry ×3</div><div class="tk rd"><em>READY</em><b>#12 · Table 2</b>Fish curry meals ×2</div></div>
 <div class="s-cl"><h4>yourshop.in</h4><span class="ok">All systems up</span><div class="bars" id="bars"></div><div class="kv"><div><b>99.9%</b>Uptime this month</div><div><b>0.4 s</b>Page load</div><div><b>Daily</b>Backups</div><div><b>SSL</b>Always on</div></div></div>
 </div></div>
@@ -557,7 +556,6 @@ function toast(t) { const e = $("#toast"); e.textContent = t; e.classList.add("o
 // ---------- hero: one module at a time ----------
 const H = [
   ["Websites", "WEBSITES", "#5B3DF5", "#2A1696", "Clean, fast websites for Kerala businesses, so people who find you on Google can message you in one tap.", "₹4,999<small> first year</small>"],
-  ["WhatsApp", "WHATSAPP", "#17A45B", "#0A5A33", "Every enquiry lands on your WhatsApp with the details filled in. Reply in seconds, close the order, keep the customer.", "Built in<small> on every site</small>"],
   ["Apps", "APPS", "#F26B21", "#8F3207", "QR ordering, slot booking, token queues, fee tracking. Ready-made apps that take work off your counter.", "Ask<small> for your price</small>"],
   ["Cloud", "CLOUD", "#2A4BDB", "#0B1550", "Hosting, backups, monitoring and DevOps from an engineer who runs cloud for banks. Your site stays up.", "From ₹417<small> a month</small>"],
 ];
@@ -589,8 +587,8 @@ function hero(i) {
   const p = $("#hDesc"); p.style.opacity = 0; setTimeout(() => { p.textContent = d; p.style.opacity = 1; }, 250);
   $("#hPr").innerHTML = pr;
   scr.forEach((s, k) => s.classList.toggle("on", k === hi));
-  if (hi === 3) { const b = $("#bars"); b.innerHTML = b.innerHTML; }
-  $("#phone").style.setProperty("--rz", [-4, 3, -2, 4][hi] + "deg");
+  if (hi === 2) { const b = $("#bars"); b.innerHTML = b.innerHTML; }
+  $("#phone").style.setProperty("--rz", [-4, -2, 4][hi] + "deg");
   document.querySelectorAll("#picks button").forEach((b, k) => { b.setAttribute("aria-pressed", k === hi); b.style.animation = "none"; });
 }
 $("#picks").onclick = e => { const b = e.target.closest("[data-h]"); if (b) { hero(+b.dataset.h); auto(); } };
