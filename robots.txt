@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://bytevarc.in/sitemap.xml
+Sitemap: https://moduleorbit.in/sitemap.xml

@@ -7,7 +7,7 @@ os.makedirs(OUT, exist_ok=True)
 WA = "919496770894"
 
 def wa(kind):
-    return f"https://wa.me/{WA}?text=" + quote(f"Hi Bytevarc, I saw your {kind} sample. I want a website like this for my business.")
+    return f"https://wa.me/{WA}?text=" + quote(f"Hi Module Orbit, I saw your {kind} sample. I want a website like this for my business.")
 
 BASE = """
 *{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}
@@ -42,22 +42,22 @@ WA_SVG = '<svg class="wa-svg" viewBox="0 0 24 24" aria-hidden="true"><path fill=
 FORM_JS = """<script>
 document.querySelectorAll('form.enq').forEach(function(f){f.addEventListener('submit',function(e){e.preventDefault();
 var d=new FormData(f),t=[];d.forEach(function(v,k){if(v)t.push(k+': '+v)});
-window.open('https://wa.me/%s?text='+encodeURIComponent('Hi Bytevarc, I tried the enquiry form on your '+f.dataset.kind+' sample. I want a website like this.\\n'+t.join('\\n')),'_blank','noopener');});});
+window.open('https://wa.me/%s?text='+encodeURIComponent('Hi Module Orbit, I tried the enquiry form on your '+f.dataset.kind+' sample. I want a website like this.\\n'+t.join('\\n')),'_blank','noopener');});});
 </script>""" % WA
 
 def page(slug, kind, title, fonts, css, body):
     html = f"""<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>{title} — Sample website by Bytevarc</title>
-<meta name="description" content="A sample {kind} website designed by Bytevarc, Thrissur. Get a website like this for your business from ₹4,999 for the first year.">
+<title>{title} — Sample website by Module Orbit</title>
+<meta name="description" content="A sample {kind} website designed by Module%20Orbit, Thrissur. Get a website like this for your business from ₹4,999 for the first year.">
 <meta name="robots" content="noindex,follow">
-<meta property="og:title" content="Sample {kind} website — Bytevarc"><meta property="og:image" content="https://bytevarc.in/og.png">
+<meta property="og:title" content="Sample {kind} website — Module%20Orbit"><meta property="og:image" content="https://moduleorbit.in/og.png">
 <link rel="icon" href="/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?{fonts}&family=Manrope:wght@500;600;700&family=Noto+Sans+Malayalam:wght@500;600&display=swap" rel="stylesheet">
 <style>{BASE}{css}</style></head><body>
-<div class="sbar"><div class="w"><span><span class="msg">Sample design by </span><b>Bytevarc</b><span class="msg"> · business names are examples</span></span><span class="links"><a class="home" href="/samples/">All samples</a><a href="{wa(kind)}">Get this for ₹4,999</a></span></div></div>
+<div class="sbar"><div class="w"><span><span class="msg">Sample design by </span><b>Module Orbit</b><span class="msg"> · business names are examples</span></span><span class="links"><a class="home" href="/samples/">All samples</a><a href="{wa(kind)}">Get this for ₹4,999</a></span></div></div>
 {body}
-<div class="made">This is a sample {kind} website made by <a href="https://bytevarc.in">Bytevarc</a>, Thrissur. Your site uses your own name, photos and details. <a href="{wa(kind)}">Chat on WhatsApp</a></div>
+<div class="made">This is a sample {kind} website made by <a href="https://moduleorbit.in">Module Orbit</a>, Thrissur. Your site uses your own name, photos and details. <a href="{wa(kind)}">Chat on WhatsApp</a></div>
 {FORM_JS}
 </body></html>"""
     open(os.path.join(OUT, slug + ".html"), "w").write(html)
@@ -355,16 +355,16 @@ G_CSS = """:root{--bg:#F5F6FB;--ink:#16133D;--muted:#55557A;--line:#E3E4EF;--dis
 .cta h2{font-size:32px}.cta a{background:#fff;color:#4327D8;text-decoration:none;font-weight:700;padding:14px 22px;border-radius:12px}"""
 cards = "".join(f'<a class="card" href="{s}"><div class="sw" style="background:{c}"></div><div class="bd"><b>{t}</b><span>{n}</span><i>Open sample →</i></div></a>' for s,t,n,c,_ in CARDS)
 gal = f"""<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Sample websites for Kerala businesses — Bytevarc</title>
-<meta name="description" content="See sample websites Bytevarc designs for Kerala homestays, clinics, bakeries, textile shops, tuition centres and builders. From ₹4,999 for the first year.">
-<link rel="canonical" href="https://bytevarc.in/samples/"><link rel="icon" href="/apple-touch-icon.png">
-<meta property="og:title" content="Sample websites for Kerala businesses — Bytevarc"><meta property="og:image" content="https://bytevarc.in/og.png">
+<title>Sample websites for Kerala businesses — Module Orbit</title>
+<meta name="description" content="See sample websites Module%20Orbit designs for Kerala homestays, clinics, bakeries, textile shops, tuition centres and builders. From ₹4,999 for the first year.">
+<link rel="canonical" href="https://moduleorbit.in/samples/"><link rel="icon" href="/apple-touch-icon.png">
+<meta property="og:title" content="Sample websites for Kerala businesses — Module%20Orbit"><meta property="og:image" content="https://moduleorbit.in/og.png">
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Manrope:wght@500;600;700&display=swap" rel="stylesheet">
 <style>{BASE}{G_CSS}</style></head><body>
-<div class="sbar"><div class="w"><span><b>Bytevarc</b> sample websites</span><span class="links"><a class="home" href="/">bytevarc.in</a><a href="https://wa.me/{WA}?text={quote('Hi Bytevarc, I saw your sample websites. I want one for my business.')}">Chat on WhatsApp</a></span></div></div>
+<div class="sbar"><div class="w"><span><b>Module Orbit</b> sample websites</span><span class="links"><a class="home" href="/">moduleorbit.in</a><a href="https://wa.me/{WA}?text={quote('Hi Module%20Orbit, I saw your sample websites. I want one for my business.')}">Chat on WhatsApp</a></span></div></div>
 <div class="w"><div class="gh"><h1>Sample websites for Kerala businesses.</h1><p>Open any sample on your phone. Every button works and sends a WhatsApp message, just like your own site would. Your website uses your name, photos and prices.</p></div>
 <div class="grid g3">{cards}</div>
-<div class="cta"><h2>Want one like this? ₹4,999 for the first year.</h2><a href="https://wa.me/{WA}?text={quote('Hi Bytevarc, I saw your sample websites. I want one for my business.')}">Chat on WhatsApp</a></div></div>
+<div class="cta"><h2>Want one like this? ₹4,999 for the first year.</h2><a href="https://wa.me/{WA}?text={quote('Hi Module%20Orbit, I saw your sample websites. I want one for my business.')}">Chat on WhatsApp</a></div></div>
 </body></html>"""
 open(os.path.join(OUT, "index.html"), "w").write(gal)
 print("samples built:", sorted(os.listdir(OUT)))
