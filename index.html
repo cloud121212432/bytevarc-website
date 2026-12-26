@@ -36,7 +36,7 @@
 <a class="skip" href="#main">Skip to content</a>
 <header class="nav"><div class="wrap">
 <a class="brand" href="index.html" aria-label="Bytevarc home"><svg aria-hidden="true" width="34" height="34" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#5B3DF5"/><path d="M12 11a5 5 0 0 1 10 0V59H12Z" fill="#fff"/><path d="M17 24H33A15 15 0 0 1 33 54H17" fill="none" stroke="#fff" stroke-width="10" stroke-linejoin="round"/><rect x="28.5" y="35" width="8" height="8" rx="2" fill="#2EE6A6"/></svg><span>byte<b>varc</b></span></a>
-<nav aria-label="Main"><button class="menu-btn" aria-expanded="false" aria-controls="menu">Menu</button><ul id="menu"><li><a href="services.html">Services</a></li><li><a href="cloud.html">Cloud</a></li><li><a href="pricing.html">Pricing</a></li><li><a href="about.html">About</a></li><li><a href="contact.html">Contact</a></li><li><a class="btn btn-primary" href="https://wa.me/919496770894">Chat on WhatsApp</a></li></ul></nav>
+<nav aria-label="Main"><button class="menu-btn" aria-expanded="false" aria-controls="menu">Menu</button><ul id="menu"><li><a href="services.html">Services</a></li><li><a href="apps.html">Apps</a></li><li><a href="cloud.html">Cloud</a></li><li><a href="pricing.html">Pricing</a></li><li><a href="about.html">About</a></li><li><a href="contact.html">Contact</a></li><li><a class="btn btn-primary" href="https://wa.me/919496770894">Chat on WhatsApp</a></li></ul></nav>
 </div></header>
 <main id="main">
 <section class="hero"><div class="wrap">
@@ -70,7 +70,30 @@
 <p class="samples-note">Sample designs made by Bytevarc to show the style. Business names are examples. <a href="samples/" style="color:var(--violet-ink);font-weight:700">See all 103 sample websites</a></p>
 </div></section>
 
-<section class="band white" aria-labelledby="who"><div class="wrap">
+<!--apps:home--><section class="band white" id="apps" aria-labelledby="apps-h"><div class="wrap"><style>
+.apps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.app{background:var(--white);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column}
+.app .top{padding:18px 20px 16px;color:#fff}
+.app .top small{display:block;font:700 13px var(--body);opacity:.8}
+.app .top h3{color:#fff;font-size:24px;margin-top:4px}
+.app .body{padding:18px 20px 20px;display:flex;flex-direction:column;gap:12px;flex:1}
+.app .body p{color:var(--ink-2)}
+.app ul{list-style:none;display:grid;gap:6px;font-size:15px}
+.app li{padding-left:22px;position:relative}
+.app li::before{content:"";position:absolute;left:2px;top:.55em;width:10px;height:10px;border-radius:3px;background:var(--acc)}
+.app .price{font:700 15px var(--body);color:var(--ink)}
+.app .acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto}
+.app .acts a{display:inline-flex;align-items:center;justify-content:center;padding:11px 16px;border-radius:12px;font:700 15px var(--body);text-decoration:none;border:2px solid var(--ink)}
+.app .acts .p{background:var(--ink);color:#fff}
+.apps-note{margin-top:14px;color:var(--ink-3);font-size:14px}
+@media (max-width:900px){.apps{grid-template-columns:1fr}}
+</style><div class="band-head"><h2 id="apps-h">Ready-made apps for your shop.</h2><p>Beyond websites: tools that bring customers back and take work off your hands. Each one is live, so try it before you talk to us.</p></div><div class="apps"><article class="app" style="--acc:#E8A317"><div class="top" style="background:#1F3D2B"><small>Restaurants, bakeries, cafés</small><h3>Direct ordering, no commission</h3></div><div class="body">
+<p>Customers scan a QR at the table or on the parcel bag and order from their phone. Orders land on your counter screen. No delivery app taking 20–30% of the bill.</p><ul><li>QR menu with photos and prices</li><li>Dine-in, parcel and delivery orders</li><li>Live order screen and status for the customer</li><li>Daily sales report and Excel download</li></ul>
+<div class="acts"><a class="p" href="order/owner?qr=1">Try the live demo</a><a href="order/">How it works</a><a href="https://wa.me/919496770894?text=Hi%20Bytevarc,%20I'm%20interested%20in%20direct%20ordering,%20no%20commission%20for%20my%20business.">WhatsApp us</a></div></div></article><article class="app" style="--acc:#D62839"><div class="top" style="background:#141518"><small>Salons, barber shops, spas</small><h3>Online slot booking</h3></div><div class="body">
+<p>Customers pick a service, a barber and a free time. Taken times are crossed out, so no double bookings and no hour-long wait on Sunday morning.</p><ul><li>Only free slots shown, per barber</li><li>Walk-ins and breaks in two taps</li><li>WhatsApp reminders to cut no-shows</li><li>Customers cancel themselves, slot opens up</li></ul>
+<div class="acts"><a class="p" href="book/salon?qr=1">Try the live demo</a><a href="book/">How it works</a><a href="https://wa.me/919496770894?text=Hi%20Bytevarc,%20I'm%20interested%20in%20online%20slot%20booking%20for%20my%20business.">WhatsApp us</a></div></div></article><article class="app" style="--acc:#E4572E"><div class="top" style="background:#12263A"><small>Clinics, dental, labs, counters</small><h3>Token and queue system</h3></div><div class="body">
+<p>Patients take a token from a QR and see how many people are ahead on their phone. They wait at home, not in a crowded OP, and get a buzz when it's their turn.</p><ul><li>Live position and expected time</li><li>One-tap Call next at reception</li><li>TV screen for the waiting room</li><li>Separate queue for each doctor</li></ul>
+<div class="acts"><a class="p" href="clinic/desk?qr=1">Try the live demo</a><a href="clinic/">How it works</a><a href="https://wa.me/919496770894?text=Hi%20Bytevarc,%20I'm%20interested%20in%20token%20and%20queue%20system%20for%20my%20business.">WhatsApp us</a></div></div></article></div><p class="apps-note">Demos use made-up businesses (Kalavara Kitchen, Groom Room, Sunrise Family Clinic). Open the demo on a laptop and scan its QR code with your phone to see it work.</p></div></section><!--/apps:home--><section class="band white" aria-labelledby="who"><div class="wrap">
 <div class="band-head"><h2 id="who">Who builds your website.</h2><p>Hi, I’m Athul, a cloud engineer from Thrissur. By day I run cloud and Kubernetes platforms for banks and large companies. Bytevarc is where I build for local businesses. You talk to me directly, from the first WhatsApp message to launch day.</p></div>
 <style>@media(min-width:901px){.svc-grid.four{grid-template-columns:repeat(4,minmax(0,1fr))}.svc-grid.four a:nth-child(4){padding-left:28px;border-left:1px solid var(--line)}}</style><div class="svc-grid four"><a href="https://ktunotes.in/" target="_blank" rel="noopener"><h3>KTU Notes</h3><p>Free B.Tech notes, question papers and syllabus for KTU students. Grew to 200,000+ users.</p></a><a href="https://careerlook.in/" target="_blank" rel="noopener"><h3>CareerLook</h3><p>IT job alerts on WhatsApp and Telegram, with paid plans, Google sign-in and online payments.</p></a><a href="https://exoticterras.in/" target="_blank" rel="noopener"><h3>ExoticTerras</h3><p>Online shop for isopods, springtails and terrariums, shipped across India.</p></a><a href="https://kidilanspots.in/" target="_blank" rel="noopener"><h3>Kidilan Spots</h3><p>Kerala’s best places in every district, ranked by local people.</p></a></div>
 <p class="samples-note">Real websites I built and run myself, not samples.</p>
