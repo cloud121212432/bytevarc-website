@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#1F3B34">
+<title>Attendance and fees — Bright Minds Tuition Centre</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--board:#1F3B34;--chalk:#F6F4EC;--card:#fff;--ink:#1B1F1D;--mu:#626B66;--line:#E1DED2;--hl:#F2C94C;--red:#C8553D;--ok:#2E7D5B}
+*{box-sizing:border-box}
+body{margin:0;background:var(--chalk);color:var(--ink);font:16px/1.45 Lexend,system-ui,sans-serif}
+.demo{background:var(--ink);color:#C9CFCB;font-size:13px;padding:7px 16px;text-align:center}.demo a{color:#fff}
+header{background:var(--board);color:#fff;padding:20px 18px 26px}
+header .in{max-width:520px;margin:auto}
+header small{color:#B9CCC5}
+h1{margin:4px 0 2px;font-size:30px;font-weight:800}
+header p{margin:0;color:#D5E2DD}
+main{max-width:520px;margin:-14px auto 0;padding:0 16px 40px}
+.card{background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:16px;margin-bottom:14px}
+.card h2{margin:0 0 10px;font-size:17px}
+.big{display:flex;align-items:baseline;gap:10px}
+.big b{font-size:52px;font-weight:800;line-height:1}
+.big span{color:var(--mu)}
+.bar{height:10px;background:#EEEBE1;border-radius:6px;overflow:hidden;margin:10px 0 4px}
+.bar i{display:block;height:100%;background:var(--ok);border-radius:6px}
+.bar i.low{background:var(--hl)}
+.note{color:var(--mu);font-size:14px;margin:6px 0 0}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin-top:12px}
+.cal .h{font-size:11px;color:var(--mu);text-align:center;font-weight:600}
+.cal span{aspect-ratio:1;border-radius:8px;display:grid;place-items:center;font-size:12px;color:#B5B1A3;background:#F4F2EA}
+.cal span.p{background:#DDEFE5;color:var(--ok);font-weight:700}
+.cal span.a{background:#F9E1DB;color:var(--red);font-weight:700}
+.legend{display:flex;gap:14px;font-size:13px;color:var(--mu);margin-top:10px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:4px;vertical-align:0}
+.fee{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px dashed var(--line)}
+.fee:last-of-type{border-bottom:0}
+.fee .t{font-size:13px;font-weight:700;border-radius:6px;padding:2px 8px}
+.fee .t.y{background:#E3F1EA;color:var(--ok)}.fee .t.n{background:#FBE7E2;color:var(--red)}
+.pay{display:block;width:100%;margin-top:12px;border:0;border-radius:12px;background:var(--board);color:#fff;font:inherit;font-weight:700;padding:13px;cursor:pointer}
+.err{text-align:center;color:var(--mu);padding:40px 16px}
+</style>
+</head>
+<body>
+<div class="demo">Demo by <a href="https://bytevarc.in/tuition/">Bytevarc</a>. Bright Minds is a made-up centre.</div>
+<div id="app"><p class="err">Loading…</p></div>
+<script>
+const $ = s => document.querySelector(s);
+const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const rs = n => "₹" + Number(n || 0).toLocaleString("en-IN");
+const P = new URLSearchParams(location.search);
+const mName = m => new Date(m + "-01T00:00:00Z").toLocaleDateString("en-IN", { timeZone: "UTC", month: "long", year: "numeric" });
+fetch(`/api/tuition/parent?r=${encodeURIComponent(P.get("r") || "")}&p=${encodeURIComponent(P.get("p") || "")}`).then(async r => {
+  const d = await r.json(); if (!r.ok) throw new Error(d.error);
+  const month = d.today.slice(0, 7), mine = d.att.filter(a => a.day.startsWith(month));
+  const pres = mine.filter(a => a.present).length, pct = mine.length ? Math.round(pres * 100 / mine.length) : null;
+  // last 5 weeks calendar, Monday first
+  const days = [], end = new Date(d.today + "T00:00:00Z"), start = new Date(end); start.setUTCDate(end.getUTCDate() - 34 - ((end.getUTCDay() + 6) % 7) + 6 - 6);
+  const s0 = new Date(end); s0.setUTCDate(end.getUTCDate() - 34); while (s0.getUTCDay() !== 1) s0.setUTCDate(s0.getUTCDate() - 1);
+  for (const t = new Date(s0); t <= end; t.setUTCDate(t.getUTCDate() + 1)) days.push(t.toISOString().slice(0, 10));
+  const at = Object.fromEntries(d.att.map(a => [a.day, a.present]));
+  // fees from joining month to now
+  const months = []; for (let m = new Date((d.student.joined || d.today).slice(0, 7) + "-01T00:00:00Z"); m.toISOString().slice(0, 7) <= month; m.setUTCMonth(m.getUTCMonth() + 1)) months.push(m.toISOString().slice(0, 7));
+  const paid = Object.fromEntries(d.fees.map(f => [f.month, f]));
+  const dueNow = months.filter(m => !paid[m]);
+  $("#app").innerHTML = `<header><div class="in"><small>Bright Minds Tuition Centre</small><h1>${esc(d.student.name)}</h1><p>${esc(d.batch.name)} · ${esc(d.batch.days)} · ${esc(d.batch.time)}</p></div></header><main>
+<div class="card"><h2>Attendance in ${mName(month).split(" ")[0]}</h2>${pct == null ? `<p class="note">No classes marked yet this month.</p>` : `<div class="big"><b>${pct}%</b><span>${pres} of ${mine.length} classes</span></div><div class="bar"><i class="${pct < 75 ? "low" : ""}" style="width:${pct}%"></i></div><p class="note">${pct < 75 ? "Below 75%. Please talk to the teacher if something is wrong." : "Good attendance. Keep it up!"}</p>`}
+<div class="cal">${["M", "T", "W", "T", "F", "S", "S"].map(x => `<div class="h">${x}</div>`).join("")}${days.map(x => `<span class="${x in at ? (at[x] ? "p" : "a") : ""}" title="${x}">${+x.slice(8)}</span>`).join("")}</div>
+<div class="legend"><span><i style="background:#DDEFE5"></i>Present</span><span><i style="background:#F9E1DB"></i>Absent</span><span><i style="background:#F4F2EA"></i>No class</span></div></div>
+<div class="card"><h2>Fees</h2>${months.slice().reverse().map(m => `<div class="fee"><span>${mName(m)}<br><small style="color:var(--mu)">${paid[m] ? "Paid " + rs(paid[m].amount) + " by " + paid[m].mode.toUpperCase() + " on " + new Date(paid[m].paid_at).toLocaleDateString("en-IN", { day: "numeric", month: "short" }) : rs(d.batch.fee) + " due"}</small></span><span class="t ${paid[m] ? "y" : "n"}">${paid[m] ? "Paid" : "Due"}</span></div>`).join("")}
+${dueNow.length ? `<button class="pay" id="pay">Pay ${rs(dueNow.length * d.batch.fee)} by UPI</button><p class="note" id="payN"></p>` : `<p class="note">All fees are paid. Thank you!</p>`}</div>
+<p class="note" style="text-align:center">This page always shows the latest. Save the link or keep the WhatsApp message.</p></main>`;
+  const pb = $("#pay"); if (pb) pb.onclick = () => { $("#payN").textContent = "In a real setup this opens Google Pay, PhonePe or Paytm with the amount filled in, and the centre sees it as paid."; };
+}).catch(e => { $("#app").innerHTML = `<p class="err">${esc(e.message)}</p>`; });
+</script>
+</body>
+</html>

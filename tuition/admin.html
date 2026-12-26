@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#1F3B34">
+<title>Centre manager — Bright Minds Tuition Centre</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--board:#1F3B34;--chalk:#F6F4EC;--card:#fff;--ink:#1B1F1D;--mu:#626B66;--line:#E1DED2;--hl:#F2C94C;--red:#C8553D;--ok:#2E7D5B}
+*{box-sizing:border-box}
+body{margin:0;background:var(--chalk);color:var(--ink);font:15px/1.45 Lexend,system-ui,sans-serif}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--hl);outline-offset:2px}
+.top{background:var(--board);color:#fff;padding:14px 18px 0}
+.top .in{max-width:1000px;margin:auto}
+.top h1{margin:0;font-size:22px;font-weight:700}
+.top h1 small{display:block;font-weight:400;font-size:13px;color:#B9CCC5}
+.stats{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}
+.stats div{background:rgba(255,255,255,.08);border-radius:12px;padding:8px 14px;font-size:13px;color:#B9CCC5}
+.stats b{display:block;color:#fff;font-size:20px}
+.stats .due b{color:var(--hl)}
+.tabs{display:flex;gap:4px}
+.tabs button{border:0;background:none;color:#B9CCC5;padding:10px 16px;border-radius:12px 12px 0 0;font-weight:600}
+.tabs button[aria-selected=true]{background:var(--chalk);color:var(--ink)}
+main{max-width:1000px;margin:auto;padding:18px}
+.seed{background:#FFF6D8;border:1.5px solid #EED78A;border-radius:12px;padding:10px 14px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:14px}
+.seed[hidden]{display:none}
+.seed button{border:0;background:var(--ink);color:#fff;border-radius:10px;padding:8px 12px;font-weight:700}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips button{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:7px 13px;font-weight:600}
+.chips button[aria-pressed=true]{background:var(--board);border-color:var(--board);color:#fff}
+input,select{border:1.5px solid var(--line);border-radius:10px;padding:8px 10px;background:#fff}
+.card{background:var(--card);border:1.5px solid var(--line);border-radius:16px;overflow:hidden}
+.card h2{margin:0;font-size:17px;padding:14px 16px;border-bottom:1.5px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.card h2 small{font-weight:400;color:var(--mu);font-size:13px}
+.row{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;padding:10px 16px;border-bottom:1px solid #EEEBE1}
+.row:last-child{border-bottom:0}
+.row b{display:block}
+.row span.s{color:var(--mu);font-size:13px}
+.pa{display:flex;border:1.5px solid var(--line);border-radius:10px;overflow:hidden}
+.pa button{border:0;background:#fff;padding:7px 14px;font-weight:700;color:var(--mu)}
+.pa button[aria-pressed=true].p{background:var(--ok);color:#fff}
+.pa button[aria-pressed=true].a{background:var(--red);color:#fff}
+.btn{border:1.5px solid var(--ink);background:#fff;border-radius:10px;padding:8px 12px;font-weight:700;text-decoration:none;color:var(--ink);display:inline-block;font-size:14px}
+.btn.p{background:var(--board);border-color:var(--board);color:#fff}
+.btn.w{border-color:var(--ok);color:var(--ok)}
+.btn.x{border-color:var(--line);color:var(--red)}
+.acts{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.foot{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:12px 16px;background:#FAF9F4;border-top:1.5px solid var(--line);flex-wrap:wrap}
+.after{margin-top:14px}
+.tag{display:inline-block;font-size:12px;font-weight:600;border-radius:6px;padding:1px 7px;margin-left:6px}
+.tag.paid{background:#E3F1EA;color:var(--ok)}.tag.due{background:#FBE7E2;color:var(--red)}.tag.low{background:#FFF1C9;color:#8A6400}
+.forms{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px}
+.forms form{background:#fff;border:1.5px solid var(--line);border-radius:16px;padding:14px 16px;display:grid;gap:8px}
+.forms h3{margin:0;font-size:16px}
+.forms .two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.forms input,.forms select{width:100%}
+.err{color:var(--red);font-weight:600;min-height:1.2em;margin:0;font-size:14px}
+.sum{display:flex;gap:16px;flex-wrap:wrap;font-size:14px;color:var(--mu)}
+.sum b{color:var(--ink);font-size:18px;display:block}
+.empty{padding:20px 16px;color:var(--mu);text-align:center}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:#fff;font-weight:700;padding:12px 18px;border-radius:12px;display:none;z-index:30}
+.pg{max-width:1000px;margin:0 auto 30px;padding:0 18px;color:var(--mu);font-size:13px}
+.pg button{border:1.5px solid var(--line);background:#fff;border-radius:8px;padding:5px 9px;font-weight:600;margin-left:6px}
+@media (max-width:720px){.forms{grid-template-columns:1fr}.row{grid-template-columns:1fr}.acts{justify-content:flex-start}.tabs button{padding:10px 10px}}
+</style>
+</head>
+<body>
+<div class="top"><div class="in">
+<h1>Bright Minds Tuition Centre<small>Centre manager · Chembukkavu, Thrissur</small></h1>
+<div class="stats"><div><b id="sS">0</b>Students</div><div><b id="sA">–</b>Present today</div><div><b id="sC">₹0</b>Fees this month</div><div class="due"><b id="sD">₹0</b>Still due</div></div>
+<div class="tabs" role="tablist"><button role="tab" data-tab="att" aria-selected="true">Attendance</button><button role="tab" data-tab="fee" aria-selected="false">Fees</button><button role="tab" data-tab="stu" aria-selected="false">Students &amp; batches</button></div>
+</div></div>
+<main>
+<div class="seed" id="seed" hidden><span><b>New demo, no students yet.</b> Add 3 batches, 24 students and 5 weeks of attendance and fees.</span><button id="seedBtn">Add sample data</button></div>
+<section id="tab-att"></section>
+<section id="tab-fee" hidden></section>
+<section id="tab-stu" hidden></section>
+</main>
+<p class="pg">Demo by <a href="/tuition/">Bytevarc</a>. Bright Minds is a made-up centre. WhatsApp buttons open a ready message; nothing is sent until you press send. Demo data is deleted after 2 days. <button id="reset">Start a fresh demo</button></p>
+<div class="toast" id="toast" role="status"></div>
+<script>
+const $ = s => document.querySelector(s);
+const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const rs = n => "₹" + Number(n || 0).toLocaleString("en-IN");
+const api = (p, o) => fetch("/api/tuition/" + p, o).then(async r => { const j = await r.json().catch(() => ({})); if (!r.ok) throw new Error(j.error || "Something went wrong."); return j; });
+const CENTRE = "Bright Minds Tuition Centre";
+let C, D, tab = "att", batch = null, day = null, month = null, marks = {}, saved = null, fbatch = "all";
+const H = () => ({ "X-Owner-Key": C.k });
+const monthName = m => new Date(m + "-01T00:00:00Z").toLocaleDateString("en-IN", { timeZone: "UTC", month: "long", year: "numeric" });
+const dayName = d => new Date(d + "T00:00:00Z").toLocaleDateString("en-IN", { timeZone: "UTC", weekday: "short", day: "numeric", month: "short" });
+const wa = (ph, msg) => { const p = String(ph || "").replace(/\D/g, "").slice(-10); return p.length === 10 ? `https://wa.me/91${p}?text=${encodeURIComponent(msg)}` : ""; };
+const parentUrl = s => location.origin + "/tuition/parent?r=" + C.r + "&p=" + s.pk;
+
+async function getCentre(fresh) {
+  try { C = JSON.parse(localStorage.getItem("tu_centre") || "null"); } catch (e) {}
+  if (!C || fresh) { C = await api("centre", { method: "POST" }); localStorage.setItem("tu_centre", JSON.stringify(C)); }
+}
+async function load() {
+  try { D = await api(`all?r=${C.r}&day=${day || ""}&month=${month || ""}`, { headers: H() }); }
+  catch (e) { if (/Owner key/.test(e.message)) { await getCentre(true); return load(); } toast(e.message); return; }
+  day = D.day; month = D.month;
+  if (!batch || !D.batches.some(b => b.id === batch)) batch = D.batches[0] ? D.batches[0].id : null;
+  marks = {}; D.att.forEach(a => marks[a.student] = a.present);
+  draw();
+}
+function stats() {
+  $("#seed").hidden = D.students.length > 2;
+  $("#sS").textContent = D.students.length;
+  const mine = D.att, pres = mine.filter(a => a.present).length;
+  $("#sA").textContent = mine.length ? `${pres} of ${mine.length}` : "Not marked";
+  const paid = D.fees.reduce((a, f) => a + f.amount, 0);
+  const fee = id => (D.batches.find(b => b.id === id) || {}).fee || 0;
+  const due = D.students.filter(s => !D.fees.some(f => f.student === s.id)).reduce((a, s) => a + fee(s.batch), 0);
+  $("#sC").textContent = rs(paid); $("#sD").textContent = rs(due);
+}
+function draw() { stats(); drawAtt(); drawFee(); drawStu(); }
+
+function drawAtt() {
+  const b = D.batches.find(x => x.id === batch);
+  if (!b) { $("#tab-att").innerHTML = `<div class="card"><p class="empty">Add a batch and students first, in Students &amp; batches.</p></div>`; return; }
+  const list = D.students.filter(s => s.batch === batch);
+  const marked = list.some(s => s.id in marks);
+  const absent = saved && saved.batch === batch && saved.day === day ? list.filter(s => marks[s.id] === 0) : [];
+  $("#tab-att").innerHTML = `<div class="bar"><div class="chips">${D.batches.map(x => `<button data-batch="${x.id}" aria-pressed="${x.id === batch}">${esc(x.name)}</button>`).join("")}</div>
+<label style="margin-left:auto">Day <input type="date" id="day" value="${day}" max="${D.today}"></label></div>
+<div class="card"><h2>${esc(b.name)} · ${dayName(day)}<small>${esc(b.days)} · ${esc(b.time)} · ${marked ? "Saved earlier, you can change it" : "Not marked yet"}</small></h2>
+${list.map(s => { const v = s.id in marks ? marks[s.id] : 1; return `<div class="row"><span><b>${esc(s.name)}</b><span class="s">Parent: ${esc(s.parent || "–")}</span></span><div class="pa" role="group" aria-label="${esc(s.name)}"><button class="p" data-m="${s.id}|1" aria-pressed="${v === 1}">Present</button><button class="a" data-m="${s.id}|0" aria-pressed="${v === 0}">Absent</button></div></div>`; }).join("") || `<p class="empty">No students in this batch yet.</p>`}
+<div class="foot"><span class="s">${list.filter(s => (s.id in marks ? marks[s.id] : 1) === 0).length} absent of ${list.length}</span><button class="btn p" id="saveAtt" ${list.length ? "" : "disabled"}>Save attendance</button></div></div>
+${absent.length ? `<div class="card after"><h2>Tell parents of absent students<small>One tap opens WhatsApp with the message ready</small></h2>${absent.map(s => { const link = wa(s.phone, `Dear ${s.parent || "parent"}, ${s.name} was absent for ${b.name} class today (${dayName(day)}). Please let us know if everything is okay. — ${CENTRE}`); return `<div class="row"><span><b>${esc(s.name)}</b><span class="s">${esc(s.parent || "")} · ${esc(s.phone || "no phone")}</span></span><div class="acts">${link ? `<a class="btn w" href="${link}" target="_blank" rel="noopener">WhatsApp parent</a>` : ""}</div></div>`; }).join("")}</div>` : ""}`;
+  $("#day").onchange = e => { day = e.target.value; saved = null; load(); };
+}
+
+function drawFee() {
+  const fee = id => (D.batches.find(b => b.id === id) || {}).fee || 0;
+  const bn = id => (D.batches.find(b => b.id === id) || {}).name || "";
+  const list = D.students.filter(s => fbatch === "all" || s.batch === fbatch);
+  const paidOf = s => D.fees.find(f => f.student === s.id);
+  const due = list.filter(s => !paidOf(s)), paid = list.filter(paidOf);
+  const mm = monthName(month);
+  const row = s => {
+    const f = paidOf(s);
+    const msg = `Dear ${s.parent || "parent"}, this is a reminder that the tuition fee of ${rs(fee(s.batch))} for ${s.name} (${bn(s.batch)}) for ${mm} is due. You can pay at the centre or by UPI. Thank you. — ${CENTRE}`;
+    return `<div class="row"><span><b>${esc(s.name)}${f ? `<span class="tag paid">Paid · ${f.mode.toUpperCase()}</span>` : `<span class="tag due">Due</span>`}</b><span class="s">${esc(bn(s.batch))} · ${rs(fee(s.batch))}${f ? " · paid " + new Date(f.paid_at).toLocaleDateString("en-IN", { day: "numeric", month: "short" }) : ""}</span></span>
+<div class="acts">${f ? `<button class="btn x" data-undo="${s.id}">Undo</button>` : `<button class="btn" data-pay="${s.id}|upi|${fee(s.batch)}">Paid UPI</button><button class="btn" data-pay="${s.id}|cash|${fee(s.batch)}">Paid cash</button>${wa(s.phone, msg) ? `<a class="btn w" href="${wa(s.phone, msg)}" target="_blank" rel="noopener">Remind</a>` : ""}`}</div></div>`;
+  };
+  $("#tab-fee").innerHTML = `<div class="bar"><div class="chips"><button data-fb="all" aria-pressed="${fbatch === "all"}">All batches</button>${D.batches.map(x => `<button data-fb="${x.id}" aria-pressed="${x.id === fbatch}">${esc(x.name)}</button>`).join("")}</div>
+<label style="margin-left:auto">Month <input type="month" id="month" value="${month}" max="${D.today.slice(0, 7)}"></label></div>
+<div class="card"><h2>Fees for ${mm}<span class="sum"><span><b>${rs(paid.reduce((a, s) => a + paidOf(s).amount, 0))}</b>collected (${paid.length})</span><span><b style="color:var(--red)">${rs(due.reduce((a, s) => a + fee(s.batch), 0))}</b>due (${due.length})</span></span></h2>
+${due.map(row).join("")}${paid.map(row).join("") || (due.length ? "" : `<p class="empty">No students yet.</p>`)}</div>`;
+  $("#month").onchange = e => { month = e.target.value; load(); };
+}
+
+function drawStu() {
+  const pct = id => { const m = D.monthAtt.find(a => a.student === id); return m && m.n ? Math.round(m.p * 100 / m.n) : null; };
+  $("#tab-stu").innerHTML = `<div class="forms">
+<form id="fs"><h3>Add a student</h3><input name="name" placeholder="Student name" maxlength="40" aria-label="Student name"><div class="two"><input name="parent" placeholder="Parent name" maxlength="40" aria-label="Parent name"><input name="phone" type="tel" placeholder="Parent WhatsApp" maxlength="15" aria-label="Parent phone"></div><select name="batch" aria-label="Batch">${D.batches.map(b => `<option value="${b.id}">${esc(b.name)}</option>`).join("") || "<option value=''>Add a batch first</option>"}</select><p class="err" id="fsE"></p><button class="btn p">Add student</button></form>
+<form id="fb"><h3>Add a batch</h3><input name="name" placeholder="e.g. Plus One Physics" maxlength="40" aria-label="Batch name"><div class="two"><input name="days" placeholder="Mon, Wed, Fri" maxlength="30" aria-label="Days"><input name="time" placeholder="6:00 pm" maxlength="20" aria-label="Time"></div><input name="fee" type="number" min="0" placeholder="Monthly fee (₹)" aria-label="Monthly fee"><p class="err" id="fbE"></p><button class="btn p">Add batch</button></form></div>
+${D.batches.map(b => { const list = D.students.filter(s => s.batch === b.id); return `<div class="card" style="margin-bottom:14px"><h2>${esc(b.name)}<small>${esc(b.days)} · ${esc(b.time)} · ${rs(b.fee)}/month · ${list.length} students</small></h2>
+${list.map(s => { const p = pct(s.id), share = wa(s.phone, `Dear ${s.parent || "parent"}, you can see ${s.name}'s attendance and fee details any time here: ${parentUrl(s)} — ${CENTRE}`); return `<div class="row"><span><b>${esc(s.name)}${p != null ? `<span class="tag ${p < 75 ? "low" : "paid"}">${p}% this month</span>` : ""}</b><span class="s">${esc(s.parent || "–")} · ${esc(s.phone || "no phone")}</span></span><div class="acts">${share ? `<a class="btn w" href="${share}" target="_blank" rel="noopener">Send parent link</a>` : ""}<a class="btn" href="${parentUrl(s)}" target="_blank" rel="noopener">Parent view</a><button class="btn x" data-rm="${s.id}" aria-label="Remove ${esc(s.name)}">Remove</button></div></div>`; }).join("") || `<p class="empty">No students yet.</p>`}</div>`; }).join("")}`;
+  $("#fs").onsubmit = async e => { e.preventDefault(); const f = e.target; try { await post("student", { name: f.name.value, parent: f.parent.value, phone: f.phone.value, batch: f.batch.value }); toast("Student added"); } catch (er) { $("#fsE").textContent = er.message; } };
+  $("#fb").onsubmit = async e => { e.preventDefault(); const f = e.target; try { await post("batch", { name: f.name.value, days: f.days.value, time: f.time.value, fee: f.fee.value }); toast("Batch added"); } catch (er) { $("#fbE").textContent = er.message; } };
+}
+
+async function post(p, b) { await api(p, { method: "POST", headers: H(), body: JSON.stringify({ r: C.r, ...b }) }); await load(); }
+document.addEventListener("click", async e => {
+  const t = e.target.closest("[data-tab]"); if (t) { tab = t.dataset.tab; document.querySelectorAll("[data-tab]").forEach(x => x.setAttribute("aria-selected", x === t)); ["att", "fee", "stu"].forEach(k => $("#tab-" + k).hidden = k !== tab); }
+  const b = e.target.closest("[data-batch]"); if (b) { batch = b.dataset.batch; saved = null; drawAtt(); }
+  const fb = e.target.closest("[data-fb]"); if (fb) { fbatch = fb.dataset.fb; drawFee(); }
+  const m = e.target.closest("[data-m]"); if (m) { const [s, v] = m.dataset.m.split("|"); marks[s] = +v; drawAtt(); }
+  if (e.target.id === "saveAtt") {
+    const list = D.students.filter(s => s.batch === batch);
+    e.target.disabled = true;
+    try { await post("attendance", { day, batch, marks: list.map(s => [s.id, s.id in marks ? marks[s.id] : 1]) }); saved = { batch, day }; drawAtt(); toast("Attendance saved"); } catch (er) { toast(er.message); e.target.disabled = false; }
+  }
+  const p = e.target.closest("[data-pay]"); if (p) { const [s, mode, amount] = p.dataset.pay.split("|"); p.disabled = true; await post("fee", { student: s, month, mode, amount }); }
+  const u = e.target.closest("[data-undo]"); if (u) { u.disabled = true; await post("fee", { student: u.dataset.undo, month, undo: true }); }
+  const rm = e.target.closest("[data-rm]"); if (rm) { rm.disabled = true; await post("remove", { id: rm.dataset.rm }); toast("Student removed"); }
+});
+$("#seedBtn").onclick = async () => { $("#seedBtn").disabled = true; $("#seedBtn").textContent = "Adding…"; try { await post("seed", {}); } catch (e) { toast(e.message); } };
+$("#reset").onclick = async () => { await getCentre(true); batch = null; saved = null; load(); };
+function toast(m) { const t = $("#toast"); t.textContent = m; t.style.display = "block"; clearTimeout(t._t); t._t = setTimeout(() => t.style.display = "none", 3000); }
+(async () => { try { await getCentre(); await load(); } catch (e) { $("main").innerHTML = `<p class="empty">${esc(e.message)}</p>`; } })();
+</script>
+</body>
+</html>
