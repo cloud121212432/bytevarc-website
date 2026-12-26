@@ -325,11 +325,11 @@ footer{background:var(--ink);color:#fff;overflow:hidden;padding-top:70px}
   .hero{justify-content:flex-start;padding:62px 0 26px}
   .stage{position:relative;top:auto;height:50vh;margin-bottom:6px}
   .big{top:25vh;font-size:26vw}
-  .phone{width:min(190px,48vw);margin-left:calc(min(190px,48vw) / -2)}
-  .oc{width:104px;margin:-64px 0 0 -52px;border-radius:14px}
-  .oc img{height:74px}.oc b{font-size:11px;padding:6px 8px 0}.oc small{display:none}.oc em{font-size:9px}
+  .oc{width:86px;margin:-50px 0 0 -43px;border-radius:12px}
+  .oc img{height:58px}.oc b{font-size:10px;padding:5px 7px 6px}.oc small{display:none}.oc em{display:none}
   .hint{display:none}
-  .ping{width:196px;font-size:11px;padding:8px 10px}.ping i{width:28px;height:28px;font-size:14px}
+  .pings{display:none}
+  .phone{width:min(210px,54vw);margin-left:calc(min(210px,54vw) / -2)}
   .bar{grid-template-columns:1fr;gap:14px}
   .bar h1{font-size:31px}
   .bar p{min-height:4.6em;font-size:14.5px}
@@ -548,7 +548,7 @@ $("#cards").innerHTML = OC.map(([s, n, t, img, e]) => `<a class="oc" href="https
 const cards = [...document.querySelectorAll(".oc")], stage = $("#stage"), rings = [...document.querySelectorAll(".ring3")];
 let ang = 0, vel = reduce ? 0 : .0035, drag = null, lastX = 0, moved = 0;
 function place() {
-  const W = stage.offsetWidth, H2 = stage.offsetHeight, R = Math.min(450, W * .75), tilt = H2 * (innerWidth < 760 ? .26 : .34);
+  const mob = innerWidth < 760, W = stage.offsetWidth, H2 = stage.offsetHeight, R = mob ? W * .5 : Math.min(450, W * .75), tilt = H2 * (mob ? .4 : .34);
   rings.forEach(r => { r.style.height = tilt * 2 + "px"; r.style.marginTop = -tilt + "px"; r.style.width = R * 2 + 150 + "px"; r.style.marginLeft = -(R + 75) + "px"; });
   cards.forEach((c, i) => {
     const a = ang + i * Math.PI * 2 / cards.length, x = Math.sin(a) * R, z = Math.cos(a), y = z * tilt - 20;
@@ -588,7 +588,7 @@ function ping() {
   box.appendChild(el);
   setTimeout(() => { el.classList.add("bye"); setTimeout(() => el.remove(), 500); }, mob ? 2400 : 3600);
 }
-if (!reduce) { setTimeout(ping, 1400); setInterval(ping, 1900); }
+if (!reduce && innerWidth >= 760) { setTimeout(ping, 1400); setInterval(ping, 1900); }
 
 // ---------- stack: build your orbit ----------
 const SV = {
