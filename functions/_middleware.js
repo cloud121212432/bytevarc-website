@@ -99,7 +99,7 @@ function rebrand(h) {
   return h.replace(/@bytevarc\.in/g, "\u0000AT\u0000")
     .replace(/(?<![\w-])bytevarc\.in/g, BASE)
     .replace(/\u0000AT\u0000/g, "@bytevarc.in")
-    .replace(/((?:href|content|src)="[^"]*)/g, m => m.replace(/Bytevarc/g, "Module%20Orbit"))
+    .replace(/((?:href|src)="[^"]*)/g, m => m.replace(/Bytevarc/g, "Module%20Orbit"))
     .replace(/%20Bytevarc/g, "%20Module%20Orbit")
     .replace(/Bytevarc/g, "Module Orbit");
 }
@@ -114,7 +114,7 @@ export async function onRequest(ctx) {
   const code = ctx.request.method === "GET" || ctx.request.method === "HEAD" ? 301 : 308;
   // the wildcard Worker forwards *.moduleorbit.in (and old *.bytevarc.in) to the pages.dev site with the real host in X-BV-Host
   const fwd = (ctx.request.headers.get("X-BV-Host") || "").toLowerCase();
-  const forwarded = host.endsWith(".pages.dev") && SUBRE.test(fwd);
+  const forwarded = host.endsWith(".pages.dev") && (SUBRE.test(fwd) || fwd === BASE);
   if (forwarded) { host = fwd; url.hostname = fwd; }
   // old name and www go to the new domain, same path
   if (host === OLD || host === "www." + OLD || host === "www." + BASE) return Response.redirect(moved(url, BASE), code);
@@ -123,7 +123,13 @@ export async function onRequest(ctx) {
   if (host === BASE && url.pathname === "/opens") return opensPage(ctx, url);
   const sub = m ? m[1] : "";
   const d = INFO[sub];
-  if (!d) return forwarded ? Response.redirect("https://" + BASE + "/samples/", 302) : ctx.next();
+  if (!d) {
+    if (forwarded && sub) return Response.redirect("https://" + BASE + "/samples/", 302);
+    if (!forwarded) return ctx.next();
+    // moduleorbit.in itself arrives through the Worker: serve the site under its real host
+    const t = new URL(ctx.request.url);
+    return ctx.next(new Request(t, ctx.request));
+  }
   if (url.pathname === "/__bv/demo.js") {
     const t = new URL(url); t.pathname = "/bv-demo.js"; t.search = "";
     return ctx.env.ASSETS.fetch(new Request(t, ctx.request));
