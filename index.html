@@ -600,12 +600,13 @@ hero(0); auto();
 // 3D orbit of real sample sites, drag to spin
 const OC = [["restaurant7", "Red Ember", "Kochi", "photo-1563379091339-03b21ab4a4f8", "🍜"], ["dental", "Pearline Dental", "Thrissur", "photo-1629909613654-28e377c37b09", "🦷"], ["homestay", "Kayal Veedu", "Kumarakom", "photo-1677559401235-fe6d5ba9a4df", "🏡"], ["restaurant8", "Stackd Burger Co.", "Thrissur", "photo-1568901346375-23c9450c58cd", "🍔"], ["salon", "Mirror & Rose", "Thrissur", "photo-1684868268327-7e5590bcfbd6", "💇"], ["jewellery", "Swarnam Jewellers", "Thrissur", "photo-1601121141461-9d6647bca1ed", "💍"], ["gym", "Iron Temple", "Thrissur", "photo-1517836357463-d25dfeac3438", "🏋️"], ["builder", "Aurum Villas", "Thrissur", "photo-1721815693498-cc28507c0ba2", "🏠"]];
 $("#cards").innerHTML = OC.map(([s, n, t, img, e]) => `<a class="oc" href="https://${s}.moduleorbit.in/" target="_blank" rel="noopener" tabindex="-1"><img src="https://images.unsplash.com/${img}?w=320&h=260&q=55&auto=format&fit=crop" alt=""><em>${e} live sample</em><b>${n}</b><small>${t}</small></a>`).join("");
-const cards = [...document.querySelectorAll(".oc")], stage = $("#stage");
+const cards = [...document.querySelectorAll(".oc")], stage = $("#stage"), rings = [...document.querySelectorAll(".ring3")];
 let ang = 0, vel = reduce ? 0 : .0035, drag = null, lastX = 0, moved = 0;
 function place() {
-  const W = stage.offsetWidth, R = Math.min(450, W * .75), tilt = R * .14;
+  const W = stage.offsetWidth, H2 = stage.offsetHeight, R = Math.min(450, W * .75), tilt = H2 * (innerWidth < 760 ? .26 : .34);
+  rings.forEach(r => { r.style.height = tilt * 2 + "px"; r.style.marginTop = -tilt + "px"; r.style.width = R * 2 + 150 + "px"; r.style.marginLeft = -(R + 75) + "px"; });
   cards.forEach((c, i) => {
-    const a = ang + i * Math.PI * 2 / cards.length, x = Math.sin(a) * R, z = Math.cos(a), y = -z * tilt;
+    const a = ang + i * Math.PI * 2 / cards.length, x = Math.sin(a) * R, z = Math.cos(a), y = z * tilt - 20;
     const s = .62 + (z + 1) * .22;
     c.style.transform = `translate(${x}px,${y}px) scale(${s}) rotate(${Math.sin(a) * -6}deg)`;
     c.style.zIndex = z > 0 ? 55 + Math.round(z * 10) : 10 + Math.round((z + 1) * 10);
