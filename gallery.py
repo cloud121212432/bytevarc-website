@@ -1,4 +1,4 @@
-# Builds bytevarc.in/samples/index.html: a gallery of every live sample site.
+# Builds moduleorbit.in/samples/index.html: a gallery of every live sample site.
 import os, re, html, sys
 from urllib.parse import quote
 
@@ -44,12 +44,12 @@ def info(sub):
 
 def card(d):
     lab, desc = STYLE[d["kind"]]
-    url = f"https://{d['sub']}.bytevarc.in"
+    url = f"https://{d['sub']}.moduleorbit.in"
     src = f"https://images.unsplash.com/{d['img']}?w=640&h=440&q=60&auto=format&fit=crop"
     return f"""<a class="sc s-{d['kind']}" href="{url}" target="_blank" rel="noopener">
 <span class="shot"><img src="{src}" alt="" loading="lazy" width="640" height="440"><span class="sty" title="{desc}">{lab}</span></span>
 <span class="meta"><b>{html.escape(d['biz'])}</b><span class="tl">{html.escape(d['tag'])}</span>
-<span class="ft"><i style="background:{d['ac']}"></i>{d['sub']}.bytevarc.in<em>Open site</em></span></span></a>"""
+<span class="ft"><i style="background:{d['ac']}"></i>{d['sub']}.moduleorbit.in<em>Open site</em></span></span></a>"""
 
 
 def build():
@@ -57,7 +57,7 @@ def build():
     for key, title, line, grp in CATS:
         ds = [info(key + n) for n in ("", "2", "3")]
         total += len(ds)
-        msg = quote(f"Hi Bytevarc, I saw your {title.lower()} samples. I want a website like this for my business.")
+        msg = quote(f"Hi Module Orbit, I saw your {title.lower()} samples. I want a website like this for my business.")
         secs.append(f"""<section class="cat" id="{key}" data-g="{grp}"><div class="ch"><h2>{html.escape(title)}</h2><p>{line}</p>
 <a class="ask" href="https://wa.me/{WA}?text={msg}">Ask about this type</a></div>
 <div class="row" aria-label="3 styles, swipe to see more">{''.join(card(d) for d in ds)}</div></section>""")
@@ -77,11 +77,11 @@ def build():
     jump = "".join(f'<a href="#{k}">{t.split(" & ")[0]}</a>' for k, t, _, _ in CATS)
 
     page = f"""<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{total} sample websites for Kerala businesses — Bytevarc</title>
-<meta name="description" content="Open {total} live sample websites Bytevarc built for Kerala shops, clinics, restaurants, homestays, gyms, tuition centres and builders. Each type in 3 styles. From ₹4,999 for the first year.">
-<meta name="theme-color" content="#F5F6FB"><link rel="canonical" href="https://bytevarc.in/samples/">{icon}<link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<meta property="og:type" content="website"><meta property="og:title" content="{total} sample websites for Kerala businesses — Bytevarc">
-<meta property="og:description" content="Live sample websites for {len(CATS)} types of business, each in 3 styles."><meta property="og:url" content="https://bytevarc.in/samples/"><meta property="og:image" content="https://bytevarc.in/og.png">
+<title>{total} sample websites for Kerala businesses — Module Orbit</title>
+<meta name="description" content="Open {total} live sample websites Module%20Orbit built for Kerala shops, clinics, restaurants, homestays, gyms, tuition centres and builders. Each type in 3 styles. From ₹4,999 for the first year.">
+<meta name="theme-color" content="#F5F6FB"><link rel="canonical" href="https://moduleorbit.in/samples/">{icon}<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:type" content="website"><meta property="og:title" content="{total} sample websites for Kerala businesses — Module%20Orbit">
+<meta property="og:description" content="Live sample websites for {len(CATS)} types of business, each in 3 styles."><meta property="og:url" content="https://moduleorbit.in/samples/"><meta property="og:image" content="https://moduleorbit.in/og.png">
 {head_links}
 <style>
 .gh{{padding:clamp(40px,6vw,80px) 0 18px}}
@@ -136,7 +136,7 @@ def build():
 <div class="wrap">
 {''.join(secs)}
 <div class="endcta"><div><h2>Like one? We’ll make it yours.</h2><p>Send us the link of the sample you like. We’ll build it with your shop name, photos, prices and WhatsApp number.</p></div>
-<div class="acts"><a class="btn btn-mint" href="https://wa.me/{WA}?text={quote('Hi Bytevarc, I saw your sample websites. I want one for my business.')}">Chat on WhatsApp</a><a class="btn btn-ghost" href="/pricing.html" style="background:transparent;color:#fff;border-color:rgba(255,255,255,.4)">See pricing</a></div></div>
+<div class="acts"><a class="btn btn-mint" href="https://wa.me/{WA}?text={quote('Hi Module%20Orbit, I saw your sample websites. I want one for my business.')}">Chat on WhatsApp</a><a class="btn btn-ghost" href="/pricing.html" style="background:transparent;color:#fff;border-color:rgba(255,255,255,.4)">See pricing</a></div></div>
 </div></main>
 {footer}
 {appjs}
