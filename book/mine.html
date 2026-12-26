@@ -42,7 +42,7 @@ main{max-width:520px;margin:auto;padding:18px 16px 40px}
 </style>
 </head>
 <body>
-<div class="demo">Demo by <a href="https://bytevarc.in/book/">Bytevarc</a>. Groom Room is a made-up salon.</div>
+<div class="demo">Demo by <a href="https://moduleorbit.in/book/">Module Orbit</a>. Groom Room is a made-up salon.</div>
 <main id="m"><p class="err">Loading your booking…</p></main>
 <script src="salon.js"></script>
 <script>
@@ -71,7 +71,7 @@ ${upcoming ? `<p class="note">Running late or can't make it? Cancel here so some
   if (!upcoming) return;
   $("#cal").onclick = () => {
     const d = o.day.replace(/-/g, ""), t = m => String(Math.floor(m / 60)).padStart(2, "0") + String(m % 60).padStart(2, "0") + "00";
-    const ics = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Bytevarc//Groom Room demo//EN", "BEGIN:VEVENT", "UID:" + ID + "@bytevarc.in", "DTSTAMP:" + new Date().toISOString().replace(/[-:]/g, "").slice(0, 15) + "Z",
+    const ics = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Module Orbit//Groom Room demo//EN", "BEGIN:VEVENT", "UID:" + ID + "@bytevarc.in", "DTSTAMP:" + new Date().toISOString().replace(/[-:]/g, "").slice(0, 15) + "Z",
       "DTSTART;TZID=Asia/Kolkata:" + d + "T" + t(o.start), "DTEND;TZID=Asia/Kolkata:" + d + "T" + t(o.start + o.dur),
       "SUMMARY:" + o.services.map(s => GR.services[s][0]).join(" + ") + " at Groom Room", "LOCATION:Round South\\, Thrissur", "DESCRIPTION:With " + GR.barbers[o.barber][0] + ". Booking: " + location.href,
       "BEGIN:VALARM", "TRIGGER:-PT1H", "ACTION:DISPLAY", "DESCRIPTION:Haircut in 1 hour", "END:VALARM", "END:VEVENT", "END:VCALENDAR"].join("\r\n");
