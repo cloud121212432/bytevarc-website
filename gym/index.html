@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gym membership software in Kerala — Bytevarc</title>
+<meta name="description" content="Members, plan expiry, renewals, WhatsApp reminders and QR check-in for gyms and fitness studios. Try the live demo.">
+<meta name="theme-color" content="#0F0F10">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0F0F10;--card:#18181B;--ink:#F4F4F5;--mu:#A1A1AA;--line:#2E2E33;--acc:#FF5A1F;--accink:#111;--page:#0F0F10}
+*{box-sizing:border-box}
+body{margin:0;background:var(--page);color:var(--ink);font:17px/1.55 'Inter Tight',system-ui,sans-serif}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+.top{display:flex;justify-content:space-between;align-items:center;max-width:1000px;margin:auto;padding:16px 20px}
+.top a{text-decoration:none;font-weight:800}
+.top .wa{background:var(--acc);color:var(--accink);border-radius:999px;padding:8px 16px;font-weight:700;font-size:15px}
+.hero{max-width:1000px;margin:auto;padding:26px 20px 36px}
+h1{font:400 1em Anton,sans-serif;font-size:clamp(42px,7vw,76px);line-height:.95;letter-spacing:.01em;margin:0 0 18px;max-width:14ch}
+.lead{font-size:19px;color:var(--mu);margin:0 0 24px;max-width:34em}
+.cta{display:flex;flex-wrap:wrap;gap:10px}
+.cta a{text-decoration:none;border-radius:14px;padding:14px 20px;font-weight:800}
+.cta .p{background:var(--acc);color:var(--accink)}
+.cta .s{border:2px solid var(--line)}
+.links{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;font-size:15px;color:var(--mu)}
+.links a{font-weight:600}
+section{max-width:1000px;margin:auto;padding:26px 20px}
+h2{font:400 1em Anton,sans-serif;font-size:34px;line-height:1.05;margin:0 0 16px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;list-style:none;padding:0;margin:0;counter-reset:s}
+.steps li{background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:18px;counter-increment:s}
+.steps li::before{content:counter(s);display:inline-grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--acc);color:var(--accink);font-weight:800;margin-bottom:8px}
+.steps b{display:block;font-size:19px}
+.steps span{color:var(--mu)}
+.gets{columns:2;gap:30px;padding-left:20px}
+.gets li{margin-bottom:8px;break-inside:avoid}
+.fit{background:var(--card);border-left:5px solid var(--acc);border-radius:0 14px 14px 0;padding:16px 20px}
+.fit p{margin:0}
+footer{text-align:center;color:var(--mu);font-size:14px;padding:30px 20px 40px}
+@media (max-width:760px){.steps{grid-template-columns:1fr}.gets{columns:1}}
+</style>
+</head>
+<body>
+<div class="top"><a href="/">Bytevarc</a><a class="wa" href="https://wa.me/919496770894?text=Hi%20Bytevarc%2C%20I%20saw%20the%20gym%20membership%20demo.%20I%20want%20this%20for%20our%20gym." target="_blank" rel="noopener">WhatsApp us</a></div>
+<div class="hero"><h1>KNOW WHO'S DUE BEFORE THEY GHOST.</h1><p class="lead">See every member whose plan ends this week, renew them in two taps, and send a WhatsApp reminder. Members check in by scanning a QR at the door, so you know who's actually coming.</p>
+<div class="cta"><a class="p" href="admin?qr=1">Try the live demo</a><a class="s" href="in">See the check-in page</a></div><p class="links"></p></div>
+<section><h2>Try it in one minute</h2><ol class="steps"><li><b>Open the members screen</b><span>Add 24 sample members with plans and check-ins.</span></li><li><b>Tap Ending in 7 days</b><span>Send a renewal reminder or renew on the spot.</span></li><li><b>Scan the check-in QR</b><span>Type a member's phone and watch them appear as in today.</span></li></ol></section>
+<section><h2>What you get</h2><ul class="gets"><li>Members with plan, start and end date</li><li>Active, ending this week and expired, at a glance</li><li>Renew in two taps, UPI or cash</li><li>WhatsApp renewal reminders and win-back messages</li><li>QR check-in at the door, phone remembers the member</li><li>Today's check-ins live on the desk screen</li><li>A membership card link with days left and streak</li><li>Money collected this month</li></ul></section>
+<section><div class="fit"><p><b>For gyms, CrossFit boxes, yoga and Zumba studios, martial arts and swimming classes.</b> We add your plans and members and print the check-in QR poster.</p></div></section>
+<footer>Made by <a href="/">Bytevarc</a>, Thrissur. Iron Temple Fitness in the demo is a made-up gym.</footer>
+</body>
+</html>

@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#0F0F10">
+<title>My membership — Iron Temple Fitness</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0F0F10;--s1:#18181B;--s2:#232327;--or:#FF5A1F;--txt:#F4F4F5;--mu:#A1A1AA;--line:#2E2E33;--ok:#4ADE80;--amb:#FACC15;--red:#F87171}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--txt);font:16px/1.45 "Inter Tight",system-ui,sans-serif}
+.demo{background:#000;color:var(--mu);font-size:13px;padding:7px 16px;text-align:center}.demo a{color:#fff}
+main{max-width:440px;margin:auto;padding:20px 16px 40px}
+.card{border-radius:22px;padding:22px;background:linear-gradient(135deg,#FF5A1F,#C2410C 60%,#7C2D12);color:#111;position:relative;overflow:hidden}
+.card::after{content:"";position:absolute;right:-40px;top:-40px;width:180px;height:180px;border-radius:50%;border:26px solid rgba(255,255,255,.14)}
+.card .g{font-family:Anton;font-size:22px;text-transform:uppercase;letter-spacing:.03em}
+.card h1{font-family:Anton;font-weight:400;font-size:40px;text-transform:uppercase;line-height:1;margin:22px 0 4px}
+.card p{margin:0;font-weight:600}
+.card .st{display:inline-block;margin-top:14px;background:#111;color:#fff;border-radius:999px;padding:5px 12px;font-weight:700;font-size:14px}
+.card .st.x{color:var(--red)}.card .st.w{color:var(--amb)}.card .st.ok{color:var(--ok)}
+.meta{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0}
+.meta div{background:var(--s1);border:1.5px solid var(--line);border-radius:14px;padding:12px;text-align:center}
+.meta b{display:block;font-family:Anton;font-weight:400;font-size:28px;color:var(--or)}
+.meta span{font-size:12px;color:var(--mu)}
+.box{background:var(--s1);border:1.5px solid var(--line);border-radius:16px;padding:16px}
+.box h2{margin:0 0 10px;font-size:16px}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}
+.cal .h{font-size:11px;color:var(--mu);text-align:center}
+.cal span{aspect-ratio:1;border-radius:7px;background:var(--s2);display:grid;place-items:center;font-size:11px;color:#55555C}
+.cal span.in{background:var(--or);color:#111;font-weight:700}
+.cal span.out{opacity:.35}
+.note{color:var(--mu);font-size:14px;text-align:center;margin-top:14px}
+.err{text-align:center;color:var(--mu);padding:40px 0}
+</style>
+</head>
+<body>
+<div class="demo">Demo by <a href="https://bytevarc.in/gym/">Bytevarc</a>. Iron Temple is a made-up gym.</div>
+<main id="m"><p class="err">Loading…</p></main>
+<script src="gym.js"></script>
+<script>
+const $ = s => document.querySelector(s);
+const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const P = new URLSearchParams(location.search);
+GY.api(`me?r=${encodeURIComponent(P.get("r") || "")}&m=${encodeURIComponent(P.get("m") || "")}`).then(d => {
+  const st = d.left < 0 ? ["x", "Expired on " + GY.short(d.expiry)] : d.left <= 7 ? ["w", d.left === 0 ? "Ends today" : "Ends in " + d.left + " days"] : ["ok", "Active"];
+  const month = d.today.slice(0, 7), mv = d.ins.filter(x => x.startsWith(month)).length;
+  let streak = 0; for (let i = 0; ; i++) { const day = new Date(Date.parse(d.today + "T00:00:00Z") - i * 864e5).toISOString().slice(0, 10); if (d.ins.includes(day)) streak++; else if (i > 0) break; }
+  const days = [], end = new Date(d.today + "T00:00:00Z"), s = new Date(end); s.setUTCDate(s.getUTCDate() - 34); while (s.getUTCDay() !== 1) s.setUTCDate(s.getUTCDate() - 1);
+  for (const t = new Date(s); t <= end; t.setUTCDate(t.getUTCDate() + 1)) days.push(t.toISOString().slice(0, 10));
+  $("#m").innerHTML = `<div class="card"><div class="g">Iron Temple Fitness</div><h1>${esc(d.name)}</h1><p>${esc(d.plan)} plan · ${GY.short(d.start)} – ${GY.date(d.expiry)}</p><span class="st ${st[0]}">${st[1]}</span></div>
+<div class="meta"><div><b>${Math.max(0, d.left)}</b><span>days left</span></div><div><b>${mv}</b><span>visits this month</span></div><div><b>${streak}</b><span>day streak</span></div></div>
+<div class="box"><h2>Last 5 weeks</h2><div class="cal">${["M", "T", "W", "T", "F", "S", "S"].map(x => `<div class="h">${x}</div>`).join("")}${days.map(x => `<span class="${d.ins.includes(x) ? "in" : ""}${x < d.start || x > d.expiry ? " out" : ""}" title="${x}">${+x.slice(8)}</span>`).join("")}</div></div>
+<p class="note">${d.left < 0 ? "Renew at the desk to start training again." : d.left <= 7 ? "Renew at the desk before your plan ends to keep your streak going." : "Keep showing up. Save this page to see your progress."}</p>`;
+}).catch(e => { $("#m").innerHTML = `<p class="err">${esc(e.message)}</p>`; });
+</script>
+</body>
+</html>

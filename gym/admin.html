@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#0F0F10">
+<title>Members — Iron Temple Fitness</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0F0F10;--s1:#18181B;--s2:#232327;--or:#FF5A1F;--txt:#F4F4F5;--mu:#A1A1AA;--line:#2E2E33;--ok:#4ADE80;--amb:#FACC15;--red:#F87171}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--txt);font:15px/1.4 "Inter Tight",system-ui,sans-serif}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--or);outline-offset:2px}
+.top{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;padding:14px 18px;border-bottom:1px solid var(--line)}
+.top h1{margin:0;font-family:Anton;font-weight:400;font-size:30px;letter-spacing:.02em;text-transform:uppercase;line-height:1}
+.top h1 small{display:block;font-family:"Inter Tight";text-transform:none;letter-spacing:0;font-size:13px;color:var(--mu);margin-top:4px}
+.tools{display:flex;gap:6px;flex-wrap:wrap;margin-left:auto}
+.tb{border:1.5px solid var(--line);background:var(--s1);color:var(--txt);border-radius:10px;padding:8px 12px;font-weight:600;text-decoration:none}
+.tb.or{background:var(--or);border-color:var(--or);color:#111}
+main{max-width:1100px;margin:auto;padding:16px 18px 30px}
+.stats{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-bottom:14px}
+.stats button{border:1.5px solid var(--line);background:var(--s1);border-radius:14px;padding:10px 14px;text-align:left;color:var(--mu);font-size:13px}
+.stats button b{display:block;font-family:Anton;font-weight:400;font-size:30px;color:var(--txt);line-height:1.1}
+.stats button[aria-pressed=true]{border-color:var(--or)}
+.stats .w b{color:var(--amb)}.stats .x b{color:var(--red)}
+.seed{background:#2A1E0E;border:1.5px solid #7A4A12;border-radius:12px;padding:10px 14px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:14px}
+.seed[hidden]{display:none}
+.seed button{border:0;background:var(--or);color:#111;border-radius:10px;padding:8px 12px;font-weight:700}
+.cols{display:grid;grid-template-columns:2fr 1fr;gap:14px;align-items:start}
+.card{background:var(--s1);border:1.5px solid var(--line);border-radius:16px;overflow:hidden}
+.card h2{margin:0;padding:12px 16px;font-size:16px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.card h2 small{color:var(--mu);font-weight:500;font-size:13px}
+.search{width:100%;border:0;border-bottom:1px solid var(--line);background:var(--s2);padding:10px 16px}
+.row{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;padding:10px 16px;border-bottom:1px solid var(--line)}
+.row:last-child{border-bottom:0}
+.row b{display:block}
+.row .s{color:var(--mu);font-size:13px}
+.badge{display:inline-block;font-size:12px;font-weight:700;border-radius:6px;padding:1px 7px;margin-left:6px;vertical-align:1px}
+.badge.ok{background:rgba(74,222,128,.14);color:var(--ok)}.badge.w{background:rgba(250,204,21,.14);color:var(--amb)}.badge.x{background:rgba(248,113,113,.14);color:var(--red)}
+.acts{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.btn{border:1.5px solid var(--line);background:var(--s2);border-radius:9px;padding:7px 11px;font-weight:600;font-size:14px;text-decoration:none;color:var(--txt)}
+.btn.or{background:var(--or);border-color:var(--or);color:#111}
+.btn.w{border-color:#25D366;color:#86EFAC}
+.ins .row{grid-template-columns:auto 1fr;gap:12px}
+.ins time{font-family:Anton;font-size:20px;color:var(--or)}
+.empty{padding:18px 16px;color:var(--mu);text-align:center}
+dialog{border:0;border-radius:18px;padding:20px;width:min(420px,calc(100% - 24px));background:var(--s1);color:var(--txt)}
+dialog::backdrop{background:rgba(0,0,0,.7)}
+dialog h2{margin:0;font-family:Anton;font-weight:400;font-size:28px;text-transform:uppercase}
+dialog .sub{margin:4px 0 12px;color:var(--mu)}
+label{display:block;font-weight:600;font-size:14px;margin:10px 0 4px}
+dialog input,dialog select{width:100%;border:1.5px solid var(--line);background:var(--s2);border-radius:10px;padding:10px}
+.plans{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.plans button{border:1.5px solid var(--line);background:var(--s2);border-radius:10px;padding:9px;text-align:left}
+.plans button b{display:block}.plans button span{color:var(--mu);font-size:13px}
+.plans button[aria-pressed=true]{border-color:var(--or);background:#2A1A12}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:var(--s2);border-radius:10px;padding:4px}
+.seg button{border:0;background:none;border-radius:8px;padding:8px;font-weight:700;color:var(--mu)}
+.seg button[aria-pressed=true]{background:var(--txt);color:#111}
+.da{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
+.da button,.da a{border:1.5px solid var(--line);background:var(--s2);border-radius:10px;padding:10px;font-weight:700;text-align:center;text-decoration:none;color:var(--txt)}
+.da .or{background:var(--or);border-color:var(--or);color:#111}
+.err{color:var(--red);font-weight:600;min-height:1.2em;margin:8px 0 0}
+.qr{background:#fff;border-radius:12px;padding:10px;display:grid;place-items:center}.qr svg{width:220px;height:220px}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--or);color:#111;font-weight:800;padding:12px 18px;border-radius:12px;display:none;z-index:30}
+.foot{max-width:1100px;margin:0 auto 30px;padding:0 18px;color:var(--mu);font-size:13px}
+.foot a{color:var(--or)}
+.foot button{border:1.5px solid var(--line);background:none;border-radius:8px;padding:5px 9px;font-weight:600;margin-left:6px}
+@media (max-width:860px){.cols{grid-template-columns:1fr}.stats{grid-template-columns:repeat(3,1fr)}.row{grid-template-columns:1fr}.acts{justify-content:flex-start}}
+</style>
+</head>
+<body>
+<div class="top"><h1>Iron Temple Fitness<small>Members · Ayyanthole, Thrissur</small></h1>
+<div class="tools"><button class="tb or" id="addBtn">Add member</button><button class="tb" id="qrBtn">Check-in QR</button></div></div>
+<main>
+<div class="seed" id="seed" hidden><span><b>New demo, no members yet.</b> Add 24 sample members with plans, renewals and 6 weeks of check-ins.</span><button id="seedBtn">Add sample members</button></div>
+<div class="stats" role="group" aria-label="Filter members">
+<button data-f="active" aria-pressed="true"><b id="sA">0</b>Active members</button>
+<button data-f="soon" aria-pressed="false" class="w"><b id="sW">0</b>Ending in 7 days</button>
+<button data-f="expired" aria-pressed="false" class="x"><b id="sX">0</b>Expired</button>
+<button data-f="all" aria-pressed="false"><b id="sT">0</b>In today</button>
+<button data-f="all" aria-pressed="false"><b id="sP">₹0</b>Collected this month</button>
+</div>
+<div class="cols">
+<div class="card"><h2 id="listH">Active members</h2><input class="search" id="q" placeholder="Search name or phone" aria-label="Search members"><div id="list"></div></div>
+<div class="card ins"><h2>Checked in today<small id="insN"></small></h2><div id="ins"></div></div>
+</div>
+</main>
+<p class="foot">Demo by <a href="/gym/">Bytevarc</a>. Iron Temple is a made-up gym. Members scan the check-in QR at the door and type their phone number. WhatsApp buttons open a ready message; nothing is sent until you press send. Demo data is deleted after 2 days. <button id="reset">Start a fresh demo</button></p>
+<dialog id="md" aria-labelledby="mdh"></dialog>
+<dialog id="qd" aria-labelledby="qdh"><h2 id="qdh">Check-in QR</h2><p class="sub">Stick this at the entrance. Members scan it, type their phone number once, and they're checked in. Their phone remembers them after that.</p><div class="qr" id="qr"></div><div class="da"><a class="or" id="qOpen" target="_blank" rel="noopener">Open check-in page</a><button id="qX">Close</button></div></dialog>
+<div class="toast" id="toast" role="status"></div>
+<script src="gym.js"></script>
+<script src="/order/qrcode.js"></script>
+<script>
+const $ = s => document.querySelector(s);
+const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const GYM = "Iron Temple Fitness";
+let K, D, filter = "active", query = "", timer, seen = null;
+const H = () => ({ "X-Owner-Key": K.k });
+async function getGym(fresh) { try { K = JSON.parse(localStorage.getItem("gy_gym") || "null"); } catch (e) {} if (!K || fresh) { K = await GY.api("gym", { method: "POST" }); localStorage.setItem("gy_gym", JSON.stringify(K)); seen = null; } }
+const meUrl = m => location.origin + "/gym/me?r=" + K.r + "&m=" + m.mk;
+const inUrl = () => location.origin + "/gym/in?r=" + K.r;
+const wa = (ph, msg) => { const p = String(ph || "").replace(/\D/g, "").slice(-10); return p.length === 10 ? `https://wa.me/91${p}?text=${encodeURIComponent(msg)}` : ""; };
+const left = m => GY.diff(m.expiry, D.today);
+const state = m => { const l = left(m); return l < 0 ? "x" : l <= 7 ? "w" : "ok"; };
+
+async function load() {
+  clearTimeout(timer);
+  try {
+    D = await GY.api("all?r=" + K.r, { headers: H() });
+    const ids = new Set(D.todayIns.map(i => i.member));
+    if (seen) { const fresh = D.todayIns.filter(i => !seen.has(i.member)); if (fresh.length) { const m = D.members.find(x => x.id === fresh[0].member); if (m) toast(`${m.name} just checked in`); } }
+    seen = ids;
+    draw();
+  } catch (e) { if (/Owner key/.test(e.message)) { await getGym(true); return load(); } }
+  timer = setTimeout(load, document.hidden ? 20000 : 6000);
+}
+function draw() {
+  $("#seed").hidden = D.members.length > 2;
+  const act = D.members.filter(m => left(m) >= 0), soon = act.filter(m => left(m) <= 7), exp = D.members.filter(m => left(m) < 0);
+  $("#sA").textContent = act.length; $("#sW").textContent = soon.length; $("#sX").textContent = exp.length;
+  $("#sT").textContent = D.todayIns.length; $("#sP").textContent = GY.rs(D.paid.s);
+  let list = filter === "active" ? act : filter === "soon" ? soon : filter === "expired" ? exp : D.members;
+  list = filter === "expired" ? list.slice().sort((a, b) => b.expiry.localeCompare(a.expiry)) : list;
+  if (query) list = list.filter(m => (m.name + " " + m.phone).toLowerCase().includes(query.toLowerCase()));
+  $("#listH").innerHTML = `${{ active: "Active members", soon: "Ending in the next 7 days", expired: "Expired members", all: "All members" }[filter]}<small>${list.length}</small>`;
+  const visits = id => (D.monthVisits.find(v => v.member === id) || {}).c || 0;
+  const lastIn = id => (D.visits.find(v => v.member === id) || {}).last;
+  $("#list").innerHTML = list.map(m => {
+    const l = left(m), st = state(m), li = lastIn(m.id);
+    const badge = st === "x" ? `<span class="badge x">Expired ${-l}d ago</span>` : st === "w" ? `<span class="badge w">${l === 0 ? "Ends today" : l === 1 ? "1 day left" : l + " days left"}</span>` : `<span class="badge ok">Active</span>`;
+    const msg = st === "x" ? `Hi ${m.name.split(" ")[0]}, your ${GY.plans[m.plan][0].toLowerCase()} membership at ${GYM} ended on ${GY.date(m.expiry)}. We miss you! Renew today and get back on track. 💪`
+      : `Hi ${m.name.split(" ")[0]}, your ${GY.plans[m.plan][0].toLowerCase()} membership at ${GYM} ends on ${GY.date(m.expiry)}. Renew at the desk or by UPI to keep training without a break. 💪`;
+    return `<div class="row"><span><b>${esc(m.name)}${badge}</b><span class="s">${GY.plans[m.plan][0]} · till ${GY.short(m.expiry)} · ${visits(m.id)} visit${visits(m.id) === 1 ? "" : "s"} this month${li ? " · last in " + (li === D.today ? "today" : GY.short(li)) : ""}</span></span>
+<div class="acts"><button class="btn or" data-renew="${m.id}">Renew</button>${st !== "ok" && wa(m.phone, msg) ? `<a class="btn w" href="${wa(m.phone, msg)}" target="_blank" rel="noopener">${st === "x" ? "Win back" : "Remind"}</a>` : ""}<button class="btn" data-more="${m.id}" aria-label="More for ${esc(m.name)}">More</button></div></div>`;
+  }).join("") || `<p class="empty">${D.members.length ? "No members here." : "No members yet. Add one or add sample members."}</p>`;
+  $("#insN").textContent = D.todayIns.length ? D.todayIns.length + " so far" : "";
+  $("#ins").innerHTML = D.todayIns.map(i => { const m = D.members.find(x => x.id === i.member); return m ? `<div class="row"><time>${new Date(i.at).toLocaleTimeString("en-IN", { hour: "numeric", minute: "2-digit" })}</time><span><b>${esc(m.name)}</b><span class="s">${GY.plans[m.plan][0]} · ${left(m) === 1 ? "1 day" : left(m) + " days"} left</span></span></div>` : ""; }).join("") || `<p class="empty">No one yet today. Scan the check-in QR with your phone to try it.</p>`;
+}
+function planPicker(sel) { return `<div class="plans" role="group" aria-label="Plan">${Object.entries(GY.plans).map(([k, [n, d, p]]) => `<button type="button" data-plan="${k}" aria-pressed="${k === sel}"><b>${n}</b><span>${d} days · ${GY.rs(p)}</span></button>`).join("")}</div>`; }
+function modePicker() { return `<div class="seg" role="group" aria-label="Paid by"><button type="button" data-mode="upi" aria-pressed="true">UPI</button><button type="button" data-mode="cash" aria-pressed="false">Cash</button></div>`; }
+function wire(dlg, onSave) {
+  let plan = dlg.querySelector('[data-plan][aria-pressed="true"]').dataset.plan, mode = "upi";
+  dlg.onclick = e => {
+    const p = e.target.closest("[data-plan]"); if (p) { plan = p.dataset.plan; dlg.querySelectorAll("[data-plan]").forEach(x => x.setAttribute("aria-pressed", x === p)); const ex = dlg.querySelector("#newExp"); if (ex) ex.textContent = ex.dataset.calc ? GY.date(new Date(Date.parse(ex.dataset.calc + "T00:00:00Z") + GY.plans[plan][1] * 864e5).toISOString().slice(0, 10)) : ""; }
+    const m = e.target.closest("[data-mode]"); if (m) { mode = m.dataset.mode; dlg.querySelectorAll("[data-mode]").forEach(x => x.setAttribute("aria-pressed", x === m)); }
+    if (e.target.id === "dx") dlg.close();
+    if (e.target.id === "dsave") onSave(plan, mode);
+  };
+}
+function addMember() {
+  const d = $("#md");
+  d.innerHTML = `<h2 id="mdh">Add member</h2><p class="sub">Membership starts today.</p><label for="nN">Name</label><input id="nN" maxlength="40"><label for="nP">Phone (WhatsApp)</label><input id="nP" type="tel" maxlength="15"><label>Plan</label>${planPicker("m1")}<label>Paid by</label>${modePicker()}<p class="err" id="dE" role="alert"></p><div class="da"><button class="or" id="dsave">Add &amp; mark paid</button><button id="dx">Close</button></div>`;
+  d.showModal(); $("#nN").focus();
+  wire(d, async (plan, mode) => { try { await GY.api("add", { method: "POST", headers: H(), body: JSON.stringify({ r: K.r, name: $("#nN").value, phone: $("#nP").value, plan, mode }) }); d.close(); toast("Member added"); load(); } catch (e) { $("#dE").textContent = e.message; } });
+}
+function renew(m) {
+  const d = $("#md"), from = m.expiry >= D.today ? m.expiry : D.today;
+  d.innerHTML = `<h2 id="mdh">Renew</h2><p class="sub">${esc(m.name)} · ${left(m) < 0 ? "expired on " + GY.date(m.expiry) : "current plan ends " + GY.date(m.expiry)}</p><label>Plan</label>${planPicker(m.plan)}<p class="sub" style="margin-top:10px">New end date: <b id="newExp" data-calc="${from}"></b></p><label>Paid by</label>${modePicker()}<p class="err" id="dE" role="alert"></p><div class="da"><button class="or" id="dsave">Renew &amp; mark paid</button><button id="dx">Close</button></div>`;
+  d.showModal();
+  d.querySelector(`[data-plan="${m.plan}"]`).click();
+  wire(d, async (plan, mode) => { try { const r = await GY.api("renew", { method: "POST", headers: H(), body: JSON.stringify({ r: K.r, id: m.id, plan, mode }) }); d.close(); toast(`Renewed till ${GY.date(r.expiry)}`); load(); } catch (e) { $("#dE").textContent = e.message; } });
+}
+function more(m) {
+  const d = $("#md"), link = meUrl(m), share = wa(m.phone, `Hi ${m.name.split(" ")[0]}, here's your ${GYM} membership card. It shows your plan, end date and visits: ${link}`);
+  d.innerHTML = `<h2 id="mdh">${esc(m.name)}</h2><p class="sub">${esc(m.phone)} · member since ${GY.date(m.start)}</p><div class="da">${share ? `<a class="btn w" href="${share}" target="_blank" rel="noopener" style="grid-column:1/-1">Send membership card on WhatsApp</a>` : ""}<a href="${link}" target="_blank" rel="noopener">Open member card</a><a href="tel:${esc(m.phone)}">Call</a><button id="rm" style="color:var(--red)">Remove member</button><button id="dx">Close</button></div>`;
+  d.showModal();
+  d.onclick = async e => { if (e.target.id === "dx") d.close(); if (e.target.id === "rm") { e.target.disabled = true; await GY.api("remove", { method: "POST", headers: H(), body: JSON.stringify({ r: K.r, id: m.id }) }); d.close(); toast("Member removed"); load(); } };
+}
+document.addEventListener("click", e => {
+  const f = e.target.closest("[data-f]"); if (f) { filter = f.dataset.f; document.querySelectorAll("[data-f]").forEach(x => x.setAttribute("aria-pressed", x === f)); draw(); }
+  const r = e.target.closest("[data-renew]"); if (r) renew(D.members.find(m => m.id === r.dataset.renew));
+  const mo = e.target.closest("[data-more]"); if (mo) more(D.members.find(m => m.id === mo.dataset.more));
+});
+$("#q").oninput = e => { query = e.target.value; draw(); };
+$("#addBtn").onclick = addMember;
+$("#qrBtn").onclick = () => { const q = qrcode(0, "M"); q.addData(inUrl()); q.make(); $("#qr").innerHTML = q.createSvgTag({ cellSize: 4, margin: 2, scalable: true }); $("#qOpen").href = inUrl(); $("#qd").showModal(); };
+$("#qX").onclick = () => $("#qd").close();
+$("#seedBtn").onclick = async () => { $("#seedBtn").disabled = true; $("#seedBtn").textContent = "Adding…"; try { await GY.api("seed", { method: "POST", headers: H(), body: JSON.stringify({ r: K.r }) }); } catch (e) { toast(e.message); } load(); };
+$("#reset").onclick = async () => { await getGym(true); load(); };
+function toast(m) { const t = $("#toast"); t.textContent = m; t.style.display = "block"; clearTimeout(t._t); t._t = setTimeout(() => t.style.display = "none", 4000); }
+document.addEventListener("visibilitychange", () => { if (!document.hidden) load(); });
+(async () => { try { await getGym(); await load(); if (new URLSearchParams(location.search).has("qr")) $("#qrBtn").click(); } catch (e) { $("main").innerHTML = `<p class="empty">${esc(e.message)}</p>`; } })();
+</script>
+</body>
+</html>
