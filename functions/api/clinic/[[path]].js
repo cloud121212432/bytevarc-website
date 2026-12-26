@@ -29,7 +29,7 @@ async function owner(db, r, k) {
 
 // the public picture of each doctor's queue: numbers only, no names
 async function queue(db, r, day) {
-  const { results } = await db.prepare("SELECT doc, no, status, called, done FROM tokens WHERE r = ? AND day = ? AND status != 'cancelled' ORDER BY no").bind(r, day).all();
+  const { results } = await db.prepare("SELECT doc, no, name, status, called, done FROM tokens WHERE r = ? AND day = ? AND status != 'cancelled' ORDER BY no").bind(r, day).all();
   const st = (await db.prepare("SELECT doc, paused, note FROM qstate WHERE r = ?").bind(r).all()).results;
   const out = {};
   for (const [d, [name, spec, avg]] of Object.entries(DOCTORS)) {
@@ -37,8 +37,10 @@ async function queue(db, r, day) {
     const cur = mine.filter(t => t.status === "called").sort((a, b) => b.called - a.called)[0];
     const recent = mine.filter(t => t.status === "done" && t.called && t.done).slice(-6).map(t => (t.done - t.called) / 60000).filter(m => m > 0.5 && m < 40);
     const s = st.find(x => x.doc === d) || {};
+    const first = n => String(n || "").split(" ")[0].slice(0, 14); // first name only, for the TV
     out[d] = {
-      name, spec, now: cur ? cur.no : null,
+      name, spec, now: cur ? cur.no : null, nowName: cur ? first(cur.name) : "",
+      next: mine.filter(t => t.status === "waiting").slice(0, 4).map(t => [t.no, first(t.name)]),
       waiting: mine.filter(t => t.status === "waiting").map(t => t.no),
       seen: mine.filter(t => t.status === "done").length,
       last: mine.length ? mine[mine.length - 1].no : 0,
