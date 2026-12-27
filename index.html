@@ -398,16 +398,16 @@ footer{background:var(--ink);color:#fff;overflow:hidden;padding-top:70px}
 <section class="stack" id="stack" aria-labelledby="sth">
 <div class="wrap">
 <div class="sg">
-<div><h2 class="h2" id="sth">Build your <em>orbit.</em></h2><p class="lede">Every business starts with a website. Tap the modules you need and watch them join its orbit. Send it to us and we confirm the price the same day.</p>
+<div><h2 class="h2" id="sth">Build your <em>orbit.</em></h2><p class="lede">Every business starts with a website. Tap the modules you need and watch them join its orbit. Send it to us and we reply the same day with a plan for your business.</p>
 <div class="mods" id="mods"></div></div>
 <div class="sys" id="sys" aria-hidden="true">
 <div class="orb dash" style="width:62%;height:62%"></div><div class="orb" style="width:96%;height:96%"></div>
-<div class="core"><div class="site"><div class="bar1"><i></i><i></i><i></i></div><div class="im"></div><div class="tx"><b>Your shop, online</b><span>Order on WhatsApp</span></div></div><span class="lbl">Website · ₹4,999</span></div>
+<div class="core"><div class="site"><div class="bar1"><i></i><i></i><i></i></div><div class="im"></div><div class="tx"><b>Your shop, online</b><span>Order on WhatsApp</span></div></div><span class="lbl">Your website</span></div>
 <div id="sats"></div>
 <p class="empty" id="empty">Tap a module to add it</p>
 </div>
 </div>
-<div class="total"><div class="chips" id="chips"></div><div class="sum"><small id="totNote">First year total</small><span class="n" id="tot">₹4,999</span></div><a class="btn p" id="sendPlan" target="_blank" rel="noopener">Send this plan on WhatsApp</a></div>
+<div class="total"><div class="chips" id="chips"></div><div class="sum"><small id="totNote">Modules in your orbit</small><span class="n" id="tot">1</span></div><a class="btn p" id="sendPlan" target="_blank" rel="noopener">Send this plan on WhatsApp</a></div>
 </div>
 </section>
 
@@ -600,14 +600,14 @@ const SV = {
   app: '<svg viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/></svg>',
 };
 const MODS = [
-  ["wa", "WhatsApp ordering", "+₹1,500", 1500, "#1DAA61", SV.wa],
-  ["ml", "Malayalam version", "+₹1,500", 1500, "#E2557F", "അ"],
-  ["upi", "UPI payments", "+₹2,000", 2000, "#2A7DE1", "₹"],
-  ["store", "Online store", "+₹4,000", 4000, "#F26B21", SV.store],
-  ["logo", "Logo design", "+₹1,000", 1000, "#B44BE0", SV.logo],
-  ["care", "Care plan", "₹499 a month", 499 * 12, "#E8A317", SV.care],
-  ["app", "Ready-made app", "Price on enquiry", 0, "#14B8A6", SV.app],
-  ["pages", "Extra pages", "₹500 each", 500, "#64748B", SV.pages],
+  ["wa", "WhatsApp ordering", "Orders land in your chat", 1500, "#1DAA61", SV.wa],
+  ["ml", "Malayalam version", "Speak your customers’ language", 1500, "#E2557F", "അ"],
+  ["upi", "UPI payments", "Get paid before they arrive", 2000, "#2A7DE1", '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M9.5 12.5l2 2 3.5-4"/></svg>'],
+  ["store", "Online store", "Sell to all of Kerala", 4000, "#F26B21", SV.store],
+  ["logo", "Logo design", "A look people remember", 1000, "#B44BE0", SV.logo],
+  ["care", "Care plan", "We handle changes and posters", 499 * 12, "#E8A317", SV.care],
+  ["app", "Ready-made app", "Booking, tokens, fees and more", 0, "#14B8A6", SV.app],
+  ["pages", "Extra pages", "Add as needed", 500, "#64748B", SV.pages],
 ];
 const pick = { pages: 0 };
 const on = k => k === "pages" ? pick.pages > 0 : !!pick[k];
@@ -641,12 +641,12 @@ function orbitTick() {
 }
 function drawTotal(bump) {
   const list = MODS.filter(m => on(m[0]));
-  let t = 4999; list.forEach(m => t += m[0] === "pages" ? 500 * pick.pages : m[3]);
-  const n = $("#tot"); n.textContent = rs(t); if (bump) { n.classList.remove("bump"); void n.offsetWidth; n.classList.add("bump"); }
-  $("#chips").innerHTML = `<span class="base">Website ₹4,999</span>` + list.map(m => `<span>${m[0] === "pages" ? pick.pages + " extra page" + (pick.pages > 1 ? "s" : "") : m[1]}</span>`).join("");
-  $("#totNote").textContent = pick.app ? "First year total, plus your app" : pick.care ? "First year total, care plan included" : "First year total";
-  const lines = ["Website Starter Package (₹4,999 first year)"].concat(list.map(m => m[0] === "pages" ? `${pick.pages} extra page${pick.pages > 1 ? "s" : ""} (${rs(500 * pick.pages)})` : m[0] === "care" ? "Care plan (₹499 a month)" : m[0] === "app" ? "A ready-made app (please share the price)" : `${m[1]} (${m[2]})`));
-  $("#sendPlan").href = `https://wa.me/${WA}?text=${encodeURIComponent("Hi Module Orbit, this is the plan I built on your website:\n" + lines.map(l => "• " + l).join("\n") + "\nFirst year total: " + rs(t) + "\nMy business: ")}`;
+  const t = 1 + list.length;
+  const n = $("#tot"); n.textContent = t; if (bump) { n.classList.remove("bump"); void n.offsetWidth; n.classList.add("bump"); }
+  $("#chips").innerHTML = `<span class="base">Website</span>` + list.map(m => `<span>${m[0] === "pages" ? pick.pages + " extra page" + (pick.pages > 1 ? "s" : "") : m[1]}</span>`).join("");
+  $("#totNote").textContent = t === 1 ? "Module in your orbit" : "Modules in your orbit";
+  const lines = ["Website"].concat(list.map(m => m[0] === "pages" ? `${pick.pages} extra page${pick.pages > 1 ? "s" : ""}` : m[1]));
+  $("#sendPlan").href = `https://wa.me/${WA}?text=${encodeURIComponent("Hi Module Orbit, this is the plan I built on your website:\n" + lines.map(l => "• " + l).join("\n") + "\nPlease send me a quote.\nMy business: ")}`;
 }
 function refresh(bump) { drawMods(); drawSats(); drawTotal(bump); }
 $("#mods").addEventListener("click", e => {
