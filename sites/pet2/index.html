@@ -920,7 +920,7 @@ footer .fcols a:hover{color:var(--ink);text-decoration:underline}
 
 <main id="top">
   <div class="wrap pgbar" id="pgbar"><a href="#shop">← Back to shop</a></div>
-  <section class="hero cover etHero">
+  <section class="hero cover"><div class="etCov" aria-hidden="true"></div>
     <div class="wrap">
       <div>
         <span class="pill"><i></i>New cultures ready this week</span>
@@ -933,11 +933,6 @@ footer .fcols a:hover{color:var(--ink);text-decoration:underline}
           <a class="btn ghost" href="#how">How to order</a>
         </div>
         <div data-pinslot></div>
-      </div>
-      <div class="etHeroStage" id="etHeroStage" aria-label="3D terrarium. Drag to rotate.">
-        <div class="etHeroGL" id="etHeroGL"></div>
-        <div class="etShapes" role="group" aria-label="Terrarium shape"><button type="button" data-t="jar" aria-pressed="true">Cork jar</button><button type="button" data-t="cube" aria-pressed="false">Cube</button><button type="button" data-t="tube" aria-pressed="false">Cylinder</button><button type="button" data-t="rect" aria-pressed="false">Tall glass</button><button type="button" data-t="mini" aria-pressed="false">Moss arch</button></div>
-        <div class="etHint">Drag to turn it · real 3D, built in your browser</div>
       </div>
       <div class="tank">
         <div id="tankScene"></div>
@@ -957,11 +952,12 @@ footer .fcols a:hover{color:var(--ink);text-decoration:underline}
     <div class="etStage" id="etStage"><div class="etDrum" id="etDrum"></div></div>
   </section>
 
-  <section class="etSec etShelfS" id="shelf3d" aria-labelledby="etSh">
-    <div class="wrap"><div class="etHd"><div><span class="etEye">Made to order in Kerala</span><h2 id="etSh">Terrariums, in real 3D</h2></div><p>Five shapes we build, live on the shelf. Point at one to lift it, tap to see sizes and get a price on WhatsApp.</p></div>
-      <div class="etShelfGL" id="etShelfGL" role="img" aria-label="Five 3D terrariums on a wooden shelf"></div>
-      <div class="etShelfNames" id="etShelfNames"></div>
-      <div class="etSf"><span>Each one hand-built with live moss, plants and springtails</span><a href="#p-tjar">Design your own →</a></div></div>
+  <section class="etWalk" id="shelf3d" aria-labelledby="etWk">
+    <div class="etPin">
+      <div class="etRoom"><div class="etCam" id="etCam"></div></div>
+      <div class="etWtx"><span class="etEye">Made to order in Kerala</span><h2 id="etWk">Walk through our terrariums</h2><p>Scroll to walk in. Tap any glass to see sizes and ask for a price.</p></div>
+      <div class="etChips" id="etChips"></div>
+    </div>
   </section>
 
 
@@ -2536,26 +2532,30 @@ loadSheet();
 .etIso .s.low{background:rgba(255,181,71,.14);color:#FFC872}.etIso .s.out{background:rgba(255,122,102,.14);color:#FF9C8C}
 .etIso .c{position:absolute;top:10px;left:10px;font:800 11px Manrope,sans-serif;padding:5px 9px;border-radius:99px;background:rgba(6,14,10,.78);color:#A4E05A}
 
-.hero.cover.etHero{background:radial-gradient(70% 90% at 75% 55%,rgba(164,224,90,.16),transparent 60%),radial-gradient(50% 60% at 80% 100%,rgba(240,198,107,.08),transparent 70%),transparent!important;min-height:min(92vh,760px);padding:40px 0}
-.hero.cover.etHero::before{display:none}
-.hero.cover.etHero .wrap{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:20px;align-items:center}
-.hero.cover.etHero .tank{display:none!important}
-.etHeroStage{position:relative;height:min(68vh,600px);min-height:420px}
-.etHeroStage::before{content:"";position:absolute;left:14%;right:14%;bottom:14%;height:30%;border-radius:50%;background:radial-gradient(closest-side,rgba(164,224,90,.22),transparent);filter:blur(8px)}
-.etHeroGL{position:absolute;inset:0;cursor:grab}.etHeroGL:active{cursor:grabbing}
-.etHeroGL canvas{width:100%!important;height:100%!important;display:block}
-.etShapes{position:absolute;left:50%;bottom:44px;transform:translateX(-50%);display:flex;gap:6px;flex-wrap:wrap;justify-content:center;width:max-content;max-width:100%;z-index:2}
-.etShapes button{font:700 13px Manrope,sans-serif;padding:8px 13px;border-radius:999px;border:1px solid rgba(164,224,90,.3);background:rgba(6,14,10,.7);color:#ECF3EE;cursor:pointer;backdrop-filter:blur(6px)}
-.etShapes button[aria-pressed=true]{background:#A4E05A;color:#06120B;border-color:#A4E05A}
-.etHeroStage .etHint{position:absolute;left:0;right:0;bottom:12px;text-align:center;font-size:12.5px;color:var(--muted);margin:0}
-.etHeroLoad{position:absolute;inset:0;display:grid;place-items:center;color:var(--muted);font-size:14px}
-.etShelfGL{position:relative;height:440px;margin-top:10px;cursor:pointer}
-.etShelfGL canvas{width:100%!important;height:100%!important;display:block}
-.etShelfNames{display:grid;grid-template-columns:repeat(5,1fr);text-align:center;margin-top:4px}
-.etShelfNames button{background:none;border:0;color:var(--muted);font:600 15px Fraunces,Georgia,serif;cursor:pointer;padding:6px;transition:color .2s}
-.etShelfNames button.on,.etShelfNames button:hover{color:#C9F27D}
-.etShelfNames small{display:block;font:600 11.5px Manrope,sans-serif;letter-spacing:.08em;text-transform:uppercase;opacity:.75}
-@media(max-width:860px){.hero.cover.etHero{padding:16px 0 30px;min-height:0}.hero.cover.etHero .wrap{grid-template-columns:1fr}.etHeroStage{order:-1;height:420px;min-height:0;margin-top:-10px}.etHeroGL{bottom:70px}.etShapes{bottom:4px;max-width:94%}.etShapes button{padding:7px 11px;font-size:12px}.etHeroStage .etHint{display:none}.etShelfGL{height:210px}.etShelfNames{grid-template-columns:repeat(5,1fr)}.etShelfNames button{font-size:12px}.etShelfNames small{display:none}}
+.hero.cover{position:relative}
+.etCov{position:absolute;inset:0;z-index:-2;background-color:#0B1410;background-image:url(/images/cover.jpg);background-repeat:no-repeat;background-position:inherit;background-size:inherit;transform-origin:70% 40%;transform:translate3d(var(--px,0),var(--py,0),0) scale(var(--z,1.04));will-change:transform}
+.hero.cover{background-image:none!important}
+.hero.cover .wrap{transform:translateY(var(--ty,0));opacity:var(--op,1)}
+.etWalk{height:320vh;position:relative}
+.etPin{position:sticky;top:0;height:100svh;overflow:hidden;perspective:900px;perspective-origin:50% 45%;background:radial-gradient(60% 30% at 50% 100%,rgba(90,140,60,.35),transparent 70%),radial-gradient(80% 60% at 50% 40%,#16281C,#060D09 75%)}
+.etRoom{position:absolute;inset:0;transform-style:preserve-3d}
+.etCam{position:absolute;left:50%;top:50%;transform-style:preserve-3d;will-change:transform}
+.etFlr{position:absolute;left:-1400px;width:2800px;height:5600px;top:250px;transform-origin:50% 0;transform:rotateX(90deg);background:linear-gradient(90deg,#0B1A10,#1E3A22 35%,#2A4A2A 50%,#1E3A22 65%,#0B1A10)}
+.etFlr::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,transparent 0 220px,rgba(164,224,90,.08) 220px 224px)}
+.etFr{position:absolute;width:320px;height:400px;margin:-200px 0 0 -160px;background:#0E1A12;border:10px solid #EDE6D6;box-shadow:0 40px 60px -20px rgba(0,0,0,.7);cursor:pointer;padding:0;display:block;color:#fff;text-align:left;font:inherit}
+.etFr img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.etFr span{position:absolute;left:0;right:0;bottom:0;padding:44px 16px 14px;background:linear-gradient(transparent,rgba(4,10,6,.9))}
+.etFr b{display:block;font:600 26px/1.05 Fraunces,Georgia,serif}
+.etFr small{font-size:12.5px;opacity:.85}
+.etFr:focus-visible{outline:3px solid #A4E05A;outline-offset:6px}
+.etWtx{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);text-align:center;z-index:5;pointer-events:none;padding:0 20px;transition:opacity .3s}
+.etWtx h2{font-size:clamp(40px,7vw,104px);line-height:1;margin:10px 0}
+.etWtx p{color:#C9D6CC;font-size:16px}
+.etChips{position:absolute;left:50%;bottom:24px;transform:translateX(-50%);display:flex;gap:6px;z-index:6;flex-wrap:wrap;justify-content:center;width:max-content;max-width:94%}
+.etChips button{font:700 13px Manrope,sans-serif;padding:8px 14px;border-radius:999px;border:1px solid rgba(164,224,90,.3);background:rgba(6,14,10,.75);color:#ECF3EE;cursor:pointer;backdrop-filter:blur(6px)}
+.etChips button[aria-current=true]{background:#A4E05A;color:#06120B}
+@media(max-width:700px){.etFr{width:210px;height:270px;margin:-135px 0 0 -105px;border-width:7px}.etFr b{font-size:19px}.etChips button{font-size:11.5px;padding:7px 10px}}
+@media(prefers-reduced-motion:reduce){.etWalk{height:auto}.etPin{position:relative}}
 
 .etShelf{position:relative;display:flex;justify-content:center;align-items:flex-end;gap:clamp(8px,2.2vw,34px);height:360px;margin-top:20px;padding:0 10px;perspective:1000px}
 .etShelf::after{content:"";position:absolute;left:0;right:0;bottom:-24px;height:26px;border-radius:5px;background:linear-gradient(180deg,#7B5634,#4A321D);box-shadow:0 22px 30px -10px rgba(0,0,0,.75),inset 0 2px 0 rgba(255,255,255,.2)}
@@ -2593,72 +2593,35 @@ loadSheet();
 })();
 </script>
 
+
 <script>
 (function(){
-  var RM=matchMedia("(prefers-reduced-motion: reduce)").matches;
-  function scene(host,o){
-    return loadThree().then(function(){
-      var T=THREE,R;try{R=new T.WebGLRenderer({antialias:true,alpha:true})}catch(e){return null}
-      R.setPixelRatio(Math.min(devicePixelRatio||1,2));R.shadowMap.enabled=true;R.shadowMap.type=T.PCFSoftShadowMap;R.toneMapping=T.ACESFilmicToneMapping;R.toneMappingExposure=1.08;
-      var sc=new T.Scene(),cam=new T.PerspectiveCamera(o.fov||34,1,.1,80);
-      sc.add(new T.HemisphereLight(0xeaf6ee,0x3a2a1c,.45));
-      try{var ec=document.createElement("canvas");ec.width=512;ec.height=256;var ex=ec.getContext("2d");var gr=ex.createLinearGradient(0,0,0,256);gr.addColorStop(0,"#9fb8b0");gr.addColorStop(.5,"#34413b");gr.addColorStop(1,"#120d08");ex.fillStyle=gr;ex.fillRect(0,0,512,256);ex.fillStyle="#fff";ex.fillRect(60,40,90,60);ex.fillRect(330,50,120,50);var et=new T.CanvasTexture(ec);et.mapping=T.EquirectangularReflectionMapping;var pm=new T.PMREMGenerator(R);sc.environment=pm.fromEquirectangular(et).texture;pm.dispose()}catch(e){}
-      var key=new T.DirectionalLight(0xfff3dc,1.1);key.position.set(3,7,5);key.castShadow=true;key.shadow.mapSize.set(1024,1024);Object.assign(key.shadow.camera,{left:-9,right:9,top:6,bottom:-6,near:1,far:30});key.shadow.bias=-.0008;key.shadow.radius=4;sc.add(key);
-      var rim=new T.DirectionalLight(0x9ED44A,.7);rim.position.set(-5,3,-4);sc.add(rim);
-      var el=R.domElement;el.style.touchAction="pan-y";host.appendChild(el);
-      function size(){var w=host.clientWidth||600,h=host.clientHeight||400;R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();if(o.fit)o.fit(cam,w,h)}
-      var ro=new ResizeObserver(size);ro.observe(host);size();
-      var vis=true;new IntersectionObserver(function(e){vis=e[0].isIntersecting}).observe(host);
-      function make(type,hgt){var b=build3D(type),root=b.root,box=new T.Box3().setFromObject(root),sz=new T.Vector3();box.getSize(sz);var k=hgt/Math.max(sz.y,.001);root.scale.setScalar(k);box.setFromObject(root);var c=new T.Vector3();box.getCenter(c);root.position.x-=c.x;root.position.z-=c.z;root.position.y-=box.min.y;var p=new T.Group();p.add(root);return p}
-      return {T:T,R:R,sc:sc,cam:cam,el:el,make:make,vis:function(){return vis}};
-    });
+  var RM=matchMedia("(prefers-reduced-motion: reduce)").matches,clamp=function(v,a,b){return Math.max(a,Math.min(b,v))};
+  // hero: cover photo zoom on scroll + light parallax
+  var hero=document.querySelector(".hero.cover"),cov=hero&&hero.querySelector(".etCov"),mx=0,my=0;
+  if(hero&&!RM){
+    if(matchMedia("(pointer:fine)").matches)hero.addEventListener("pointermove",function(e){var r=hero.getBoundingClientRect();mx=(e.clientX-r.left)/r.width-.5;my=(e.clientY-r.top)/r.height-.5;draw()});
+    function draw(){var r=hero.getBoundingClientRect(),p=clamp(-r.top/Math.max(1,r.height),0,1);
+      cov.style.setProperty("--z",(1.04+p*.22).toFixed(3));cov.style.setProperty("--px",(-mx*18)+"px");cov.style.setProperty("--py",(-my*12+p*40)+"px");
+      hero.style.setProperty("--ty",(-p*60)+"px");hero.style.setProperty("--op",(1-p*1.1).toFixed(2))}
+    addEventListener("scroll",draw,{passive:true});draw();
   }
-  // hero
-  var hh=document.getElementById("etHeroGL");
-  if(hh){
-    hh.innerHTML='<div class="etHeroLoad">Growing your terrarium…</div>';
-    scene(hh,{fov:32}).then(function(S){
-      hh.querySelector(".etHeroLoad").remove(); if(!S) return;
-      var T=S.T,piv=new T.Group();S.sc.add(piv);
-      var tb=new T.Mesh(new T.CircleGeometry(4,64),new T.ShadowMaterial({opacity:.45}));tb.rotation.x=-Math.PI/2;tb.position.y=-.01;tb.receiveShadow=true;S.sc.add(tb);
-      function hfit(){var a=hh.clientWidth/Math.max(1,hh.clientHeight),d=a<1.1?6.2:7.4;S.cam.position.set(0,a<1.1?2.1:2.4,d);S.cam.lookAt(0,1.2,0)}hfit();new ResizeObserver(hfit).observe(hh);
-      var cur=null;function show(t){if(cur){piv.remove(cur)}cur=S.make(t,2.5);piv.add(cur);cur.scale.setScalar(.01);grow=0}
-      var grow=1;show("jar");
-      var drag=false,lx=0,vy=0,idle=999,tilt=0;
-      S.el.addEventListener("pointerdown",function(e){drag=true;lx=e.clientX;idle=0;S.el.setPointerCapture(e.pointerId)});
-      S.el.addEventListener("pointermove",function(e){if(!drag)return;vy=(e.clientX-lx)*.01;piv.rotation.y+=vy;lx=e.clientX});
-      var up=function(){drag=false};S.el.addEventListener("pointerup",up);S.el.addEventListener("pointercancel",up);
-      document.querySelectorAll(".etShapes button").forEach(function(b){b.addEventListener("click",function(){document.querySelectorAll(".etShapes button").forEach(function(x){x.setAttribute("aria-pressed",x===b)});show(b.dataset.t)})});
-      (function loop(){requestAnimationFrame(loop);if(!S.vis())return;idle++;if(!drag){vy*=.94;piv.rotation.y+=vy+(RM?0:.004)}
-        if(grow<1){grow=Math.min(1,grow+.04);var e=1-Math.pow(1-grow,3);cur.scale.setScalar(.01+e*.99);cur.position.y=(1-e)*-.4}
-        piv.position.y=RM?0:Math.sin(performance.now()/1400)*.05;S.R.render(S.sc,S.cam)})();
-    });
-  }
-  // shelf
-  var sh=document.getElementById("etShelfGL"),names=document.getElementById("etShelfNames");
-  if(sh){
-    var ITEMS=[["cube","Cube","Custom","tjar"],["jar","Cork jar","Custom","tjar"],["mini","Moss arch","Mini terrarium","mini"],["tube","Cylinder","Custom","tjar"],["rect","Tall glass","Custom","tjar"]];
-    names.innerHTML=ITEMS.map(function(it,i){return '<button type="button" data-i="'+i+'">'+it[1]+'<small>'+it[2]+'</small></button>'}).join("");
-    var started=false;
-    new IntersectionObserver(function(es){if(es[0].isIntersecting&&!started){started=true;go()}},{rootMargin:"200px"}).observe(sh);
-    function open(i){var id=ITEMS[i][3];if(typeof openQV==="function"&&byId(id))openQV(id)}
-    names.addEventListener("click",function(e){var b=e.target.closest("button");if(b)open(+b.dataset.i)});
-    function go(){
-      scene(sh,{fov:30}).then(function(S){if(!S)return;var T=S.T;
-        var plank=new T.Mesh(new T.BoxGeometry(15,.35,2.6),new T.MeshStandardMaterial({color:0x7b5634,roughness:.7,map:t3Textures(T).bark||null}));plank.position.y=-.18;plank.receiveShadow=true;S.sc.add(plank);
-        var gap=2.9,items=ITEMS.map(function(it,i){var g=S.make(it[0],2.1);g.position.x=(i-2)*gap;g.rotation.y=i*.7;g.userData={i:i,lift:0};S.sc.add(g);return g});
-        function fit(){var w=sh.clientWidth,h=sh.clientHeight,asp=w/h,dist=Math.max(11.2,7.8/(.268*asp));S.cam.position.set(0,3.4,dist);S.cam.lookAt(0,1.1,0)}
-        fit();new ResizeObserver(fit).observe(sh);
-        var ray=new T.Raycaster(),m=new T.Vector2(),hov=-1;
-        function pick(e){var r=S.el.getBoundingClientRect();m.set((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1);ray.setFromCamera(m,S.cam);var best=-1,bd=1e9;items.forEach(function(g,i){var hit=ray.intersectObject(g,true)[0];if(hit&&hit.distance<bd){bd=hit.distance;best=i}});return best}
-        S.el.addEventListener("pointermove",function(e){hov=pick(e);S.el.style.cursor=hov<0?"default":"pointer";[].forEach.call(names.children,function(b,i){b.classList.toggle("on",i===hov)})});
-        S.el.addEventListener("pointerleave",function(){hov=-1;[].forEach.call(names.children,function(b){b.classList.remove("on")})});
-        S.el.addEventListener("click",function(e){var i=pick(e);if(i>=0)open(i)});
-        names.addEventListener("mouseover",function(e){var b=e.target.closest("button");hov=b?+b.dataset.i:-1});
-        (function loop(){requestAnimationFrame(loop);if(!S.vis())return;items.forEach(function(g,i){var t=i===hov?1:0;g.userData.lift+=(t-g.userData.lift)*.12;g.position.y=g.userData.lift*.45;g.scale.setScalar(1+g.userData.lift*.12);if(!RM)g.rotation.y+=i===hov?.02:.004});S.R.render(S.sc,S.cam)})();
-      });
-    }
-  }
+  // terrarium walk
+  var W=[["hut","hut.jpg","Glass house","Hinged roof, room for moss and wood"],["geo","geo.jpg","Geometric tank","Brass-framed faceted glass"],["bowl","bowl.jpg","Glass bowl","Open bowl with moss, fern and stone"],["tjar","customised-terrariums-showcase.jpg","Custom builds","Any jar, cube or cylinder"],["ncjar","ncjar.jpg","Nature jar","Clear jar with a lid"],["btank","btank.jpg","Black frame tank","Front-opening glass tank"],["tjar","terrarium-concept.jpg","Moss cube","Sealed moss and springtails"],["tjar","/images/cover.jpg","Built in Kerala","Every piece made to order"]];
+  var cam=document.getElementById("etCam"),wk=document.getElementById("shelf3d");if(!cam)return;
+  var mob=innerWidth<700,side=mob?250:540,step=mob?380:460,deep=W.length*step;
+  cam.innerHTML=W.map(function(w,i){var sd=i%2?1:-1,z=(mob?420:650)+i*step,src=w[1].charAt(0)=="/"?w[1]:"/images/"+w[1];
+    return '<button type="button" class="etFr" data-id="'+w[0]+'" style="transform:translate3d('+(sd*side)+'px,-30px,'+(-z)+'px) rotateY('+(-sd*58)+'deg)"><img src="'+src+'" alt="'+w[2]+'" loading="lazy"><span><b>'+w[2]+'</b><small>'+w[3]+'</small></span></button>'}).join("");
+  cam.addEventListener("click",function(e){var b=e.target.closest(".etFr");if(b&&typeof openQV==="function"&&byId(b.dataset.id))openQV(b.dataset.id)});
+  var CH=["Glass house","Geometric","Bowl","Custom","Jars & tanks"],chips=document.getElementById("etChips"),wtx=wk.querySelector(".etWtx");
+  chips.innerHTML=CH.map(function(c,i){return '<button type="button" data-i="'+i+'">'+c+'</button>'}).join("");
+  var stops=[0,1,2,3,4].map(function(i){return [0,1,2,3,5][i]});
+  function prog(){var r=wk.getBoundingClientRect();return clamp(-r.top/Math.max(1,r.height-innerHeight),0,1)}
+  function f(){var p=prog(),z=p*(deep-200),x=Math.sin(p*Math.PI*2)*40;cam.style.transform="translate3d("+(-x)+"px,0,"+z+"px)";wtx.style.opacity=1-clamp((p-.02)/.06,0,1);
+    var k=Math.round(p*(W.length-1)),cur=0;stops.forEach(function(s,i){if(k>=s)cur=i});[].forEach.call(chips.children,function(c,i){c.setAttribute("aria-current",p>.05&&i===cur)})}
+  chips.addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;var r=wk.getBoundingClientRect(),t=(stops[+b.dataset.i]+.6)/(W.length-1);
+    scrollTo({top:scrollY+r.top+(r.height-innerHeight)*clamp(t,0,1),behavior:RM?"auto":"smooth"})});
+  if(!RM){addEventListener("scroll",f,{passive:true});addEventListener("resize",f)}f();
 })();
 </script>
 <script src="/assets/et3d.js" defer></script>
