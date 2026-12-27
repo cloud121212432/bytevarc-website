@@ -71,3 +71,6 @@
     });
   }
 })();
+
+// logo: the mint dot orbits again when you hover the logo
+document.querySelectorAll('.brand').forEach(function (b) { b.addEventListener('mouseenter', function () { var a = b.querySelector('animateMotion'); if (a && a.beginElement) a.beginElement(); }); });
