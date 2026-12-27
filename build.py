@@ -193,7 +193,7 @@ home = f'''<section class="hero"><div class="wrap">
 
 <section class="band white" aria-labelledby="who"><div class="wrap founder">
 <div><h2 id="who">Built by an engineer, not a sales team.</h2>
-<div class="person"><span class="avatar" aria-hidden="true">A</span><div><b>Athul</b><span>Founder, Module Orbit · Thrissur</span></div></div></div>
+<div class="person"><span class="avatar" aria-hidden="true">M</span><div><b>Module Orbit</b><span>Thrissur</span></div></div></div>
 <div class="founder-copy">
 <p>I spend my days running cloud and Kubernetes platforms for banking, enterprise and government clients, where downtime isn’t an option.</p>
 <p>Module Orbit brings that same care to local businesses. When you message us, you talk to the person who builds your site.</p>
