@@ -882,8 +882,7 @@ footer .fcols a:hover{color:var(--ink);text-decoration:underline}
 .tsubs button[aria-pressed="true"]{background:var(--gold);color:#1B1200}
 </style>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dancing+Script&display=swap">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&family=Young+Serif&display=swap">
-<link rel="stylesheet" href="/assets/et-theme.css">
+<link rel="stylesheet" href="/assets/et-home.css">
 </head>
 <body>
 <i class="hero full" hidden></i><span class="hero-media" hidden data-thumb="https://images.unsplash.com/photo-1416879595882-3373a0480b5b?w=1200"></span><i hidden style="--ac:#2E7D4F"></i>
@@ -921,36 +920,33 @@ footer .fcols a:hover{color:var(--ink);text-decoration:underline}
 
 <main id="top">
   <div class="wrap pgbar" id="pgbar"><a href="#shop">← Back to shop</a></div>
-  <section class="gHero" id="gHero" aria-label="Welcome">
-    <div class="gPin">
-      <div class="gPh" role="img" aria-label="A glass house terrarium with moss, fern and tiny mushrooms"></div>
-      <span class="gTag">Handmade in Kerala</span>
-      <div class="gA">
-        <small><i></i>New cultures ready this week</small>
-        <h1>Live nature, <em>bred in Kerala.</em></h1>
-        <p>Isopods, springtails and hand-built terrariums. Captive bred here and shipped live across India.</p>
-        <div class="gCta"><a class="btn primary" href="/isopods/">Shop isopods</a><a class="btn ghost" href="/terrariums/">See terrariums</a></div>
-      </div>
-      <div class="gB" id="gB">
-        <h2>A small world, under glass.</h2>
-        <p>1-day delivery in Kerala. Live arrival guaranteed on every isopod.</p>
-        <div class="gCta" style="margin-bottom:16px"><a class="btn primary" href="/isopods/">Shop isopods</a><a class="btn ghost" style="border-color:#fff;color:#fff" href="#how">How to order</a></div>
-        <div data-pinslot></div>
-      </div>
-      <span class="gDown">Scroll to look inside</span>
+  <section class="xWalk" id="xWalk" aria-label="Welcome to ExoticTerras">
+    <div class="xpin">
+      <div class="xph xp1" role="img" aria-label="Glass house terrarium with moss, fern and tiny mushrooms"></div>
+      <div class="xph xp2" role="img" aria-label="Moss terrarium in a glass cube"></div>
+      <div class="xsh"></div>
+      <div class="h1w"><small>ExoticTerras · Kerala</small><span class="xscript">Live nature</span><h1>Isopods, springtails and <b>terrariums</b> from Kerala</h1><p>Scroll to step inside the glass</p><span class="xcue" aria-hidden="true">↓</span></div>
+      <div class="h2w"><h2>A small world, <span>under glass.</span></h2><p>Captive-bred cleanup crews, colourful morphs and made-to-order terrariums. Raised in Kerala, shipped live across India.</p>
+        <div class="xctas"><a class="btn primary" href="/isopods/">Shop isopods</a><a class="btn ghost" href="/terrariums/">Terrariums</a><a class="btn ghost" href="#how">How to order</a></div>
+        <div data-pinslot></div></div>
+      <div class="xstats"><div><b>1-day</b><span>delivery in Kerala</span></div><div><b>Live</b><span>arrival guaranteed</span></div><div><b>100%</b><span>captive bred</span></div></div>
     </div>
   </section>
+
+  <div class="xBand" aria-hidden="true"><div class="t" id="xBand"></div></div>
+
+  <section class="xSec" aria-labelledby="xAh"><div class="wrap">
+    <div class="xHd"><div><span class="ey">The ExoticTerras collection</span><h2 id="xAh">Six corners of the <i>forest floor</i></h2></div><p>Everything we breed and build, from cleanup crews to sealed glass worlds. Tap one to shop it.</p></div>
+    <div class="xArches" id="xArches"></div>
+  </div></section>
 
   <section class="cats" aria-label="Categories">
     <div class="wrap"><div class="gHd gRv"><h2>Pick your corner of the forest floor</h2><p>Everything we breed and build, sorted the way you shop. Tap one to filter the shop.</p></div></div>
     <div class="wrap catrow" id="catrow"></div>
   </section>
-  <section class="gRail" id="gRail" aria-labelledby="gRh">
-    <div class="gPin">
-      <div class="gHd"><h2 id="gRh">Meet the cleanup crew</h2><p>Every isopod species and morph we breed, photographed in our Kerala rooms. Keep scrolling to see them all.</p></div>
-      <div class="gTrack" id="gTrack"></div>
-      <div class="gBar"><i></i></div>
-    </div>
+  <section class="xSec" aria-labelledby="xFh" style="overflow:hidden;padding-bottom:20px"><div class="wrap">
+    <div class="xHd"><div><span class="ey">Captive bred in Kerala</span><h2 id="xFh">Pick your <i>isopod</i></h2></div><p>Point at a card to tilt it. Tap a card to see the species, or hit + to drop it in your cart.</p></div></div>
+    <div class="xFan" id="xFan"></div>
   </section>
 
   <section class="etWalk" id="shelf3d" aria-labelledby="etWk">
@@ -2537,6 +2533,8 @@ loadSheet();
   if(!RM){addEventListener("scroll",f,{passive:true});addEventListener("resize",f)}f();
 })();
 </script>
-<script src="/assets/et-theme.js" defer></script>
+
+<script src="/assets/et-home.js" defer></script>
+<script>(function(){var t=document.getElementById("xBand");if(!t)return;var B=["1-day delivery across Kerala","Live arrival guaranteed","Captive bred, never wild-caught","Hand-built terrariums","Fast delivery all over India"];var h=B.map(function(b){return "<span>"+b+"</span>"}).join("");t.innerHTML=h+h+h+h})();</script>
 </body>
 </html>
