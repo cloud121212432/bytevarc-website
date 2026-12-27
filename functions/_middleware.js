@@ -96,9 +96,7 @@ const BASE = "moduleorbit.in", OLD = "bytevarc.in";
 const SUBRE = /^([a-z0-9-]+)\.(moduleorbit|bytevarc)\.in$/;
 // sample pages were built under the old name; show the new one
 function rebrand(h) {
-  return h.replace(/@bytevarc\.in/g, "\u0000AT\u0000")
-    .replace(/(?<![\w-])bytevarc\.in/g, BASE)
-    .replace(/\u0000AT\u0000/g, "@bytevarc.in")
+  return h.replace(/(?<![\w-])bytevarc\.in/g, BASE)
     .replace(/((?:href|src)="[^"]*)/g, m => m.replace(/Bytevarc/g, "Module%20Orbit"))
     .replace(/%20Bytevarc/g, "%20Module%20Orbit")
     .replace(/Bytevarc/g, "Module Orbit");
