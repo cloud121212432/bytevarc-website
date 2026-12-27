@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chorum Meenum, Kuttippuram — Seafood &amp; Kerala fish meals</title>
+<meta name="description" content="Concept website for Chorum Meenum, Kuttippuram: Kerala fish meals, fish fry, prawns and Malabar seafood near Kuttippuram railway station. Designed by Module Orbit.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0E2A18">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chilanka&family=Gloock&family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--leaf:#0E2A18;--leaf2:#174A2A;--leaf3:#2F7A3F;--turmeric:#F2B13A;--chilli:#D8432B;--coconut:#F7F0E1;--ink:#16120C;--muted:#B9CBB8}
+*{box-sizing:border-box}html{scroll-behavior:smooth;overflow-x:clip}
+body{margin:0;background:var(--leaf);color:var(--coconut);font:400 17px/1.6 Figtree,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit}img{display:block;max-width:100%}
+.wrap{width:min(1180px,calc(100% - 40px));margin:0 auto}
+.ml{font-family:Chilanka,"Noto Sans Malayalam",cursive}
+h1,h2,h3{font-family:Gloock,Georgia,serif;font-weight:400;line-height:1.02;margin:0}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:14px 22px;border-radius:999px;font-weight:700;text-decoration:none;font-size:16px;border:2px solid transparent;transition:transform .2s,background .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn.t{background:var(--turmeric);color:var(--ink)}
+.btn.o{border-color:rgba(247,240,225,.5);color:var(--coconut)}
+.btn.o:hover{background:var(--coconut);color:var(--ink)}
+:focus-visible{outline:3px solid var(--turmeric);outline-offset:3px}
+
+/* concept ribbon */
+.concept{position:relative;z-index:60;background:var(--turmeric);color:var(--ink);font-size:13.5px;font-weight:600;text-align:center;padding:8px 16px}
+.concept a{font-weight:800}
+header{position:sticky;top:0;z-index:50;background:rgba(14,42,24,.82);backdrop-filter:blur(12px);border-bottom:1px solid rgba(247,240,225,.08)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+.logo{display:flex;align-items:baseline;gap:10px;text-decoration:none}
+.logo .ml{font-size:26px;color:var(--turmeric)}
+.logo span:last-child{font-family:Gloock,serif;font-size:19px}
+nav{display:flex;gap:26px;font-weight:600;font-size:15px}
+nav a{text-decoration:none;opacity:.85}nav a:hover{opacity:1;color:var(--turmeric)}
+@media(max-width:820px){nav{display:none}.logo span:last-child{display:none}header .btn{padding:9px 15px!important;font-size:14px!important}}
+
+/* hero: 3D plate stack */
+.hero{position:relative;height:230vh}
+.hero .pin{position:sticky;top:64px;height:calc(100svh - 64px);overflow:hidden;display:grid;grid-template-columns:1fr 1.05fr;align-items:center;width:min(1180px,calc(100% - 40px));margin:0 auto;gap:20px}
+.hero::before{content:"";position:absolute;inset:0;background:radial-gradient(60% 50% at 72% 45%,rgba(47,122,63,.55),transparent 70%),radial-gradient(40% 40% at 10% 90%,rgba(216,67,43,.18),transparent 70%);pointer-events:none}
+.htxt{position:relative;z-index:3}
+.htxt .ml{display:block;font-size:clamp(64px,9vw,128px);line-height:1;color:var(--turmeric);transform:rotate(-3deg);transform-origin:left;margin-bottom:6px}
+.htxt h1{font-size:clamp(34px,4.2vw,58px);margin-bottom:18px}
+.htxt p{font-size:clamp(17px,1.4vw,19px);color:var(--muted);max-width:30em;margin:0 0 26px}
+.htxt .row{display:flex;gap:12px;flex-wrap:wrap}
+.stage{position:relative;height:100%;perspective:1300px;perspective-origin:50% 40%}
+.stack{position:absolute;left:50%;top:50%;width:0;height:0;transform-style:preserve-3d;will-change:transform}
+.card{position:absolute;border-radius:22px;overflow:hidden;box-shadow:0 40px 70px -30px rgba(0,0,0,.8),0 0 0 1px rgba(247,240,225,.12);background:#222;will-change:transform}
+.card img{width:100%;height:100%;object-fit:cover}
+.card .lbl{position:absolute;left:14px;bottom:14px;background:rgba(14,42,24,.85);backdrop-filter:blur(6px);padding:7px 13px;border-radius:999px;font-weight:700;font-size:13.5px}
+.c1{width:300px;height:400px;margin:-200px 0 0 -150px}
+.c2{width:340px;height:240px;margin:-120px 0 0 -170px}
+.c3{width:250px;height:190px;margin:-95px 0 0 -125px}
+.c4{width:210px;height:160px;margin:-80px 0 0 -105px}
+.sticker{position:absolute;z-index:4;right:6%;top:12%;width:118px;height:118px;border-radius:50%;background:var(--chilli);display:grid;place-items:center;text-align:center;font-weight:800;font-size:13px;line-height:1.15;transform:rotate(12deg);box-shadow:0 14px 30px -10px rgba(0,0,0,.6)}
+.sticker b{display:block;font-family:Gloock,serif;font-weight:400;font-size:26px}
+.cue{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);font-size:13px;color:var(--muted);z-index:3}
+@media(max-width:820px){
+  .hero{height:200vh}
+  .hero .pin{grid-template-columns:1fr;grid-template-rows:auto 1fr;align-content:start;padding-top:22px;gap:0}
+  .htxt .ml{font-size:64px}.htxt h1{font-size:32px;margin-bottom:10px}.htxt p{font-size:16px;margin-bottom:14px}
+  .htxt .btn{padding:11px 17px;font-size:15px}
+  .stage{min-height:320px}
+  .c1{width:190px;height:250px;margin:-125px 0 0 -95px}.c2{width:210px;height:150px;margin:-75px 0 0 -105px}.c3{width:160px;height:120px;margin:-60px 0 0 -80px}.c4{width:140px;height:105px;margin:-52px 0 0 -70px}
+  .sticker{width:88px;height:88px;font-size:11px;top:auto;bottom:16%;right:4%}.sticker b{font-size:20px}
+}
+
+/* ticker */
+.tick{background:var(--turmeric);color:var(--ink);overflow:hidden;white-space:nowrap;transform:rotate(-1.2deg) scale(1.03);margin:-10px 0 0;position:relative;z-index:5;border-block:2px solid var(--ink)}
+.tick .t{display:inline-flex;animation:mq 30s linear infinite;padding:14px 0}
+.tick span{font-family:Gloock,serif;font-size:clamp(20px,2.4vw,30px);padding-right:30px}
+.tick span::after{content:"✺";margin-left:30px;color:var(--chilli)}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+section.s{padding:clamp(80px,10vw,130px) 0}
+.hd{display:grid;grid-template-columns:1fr auto;gap:16px 40px;align-items:end;margin-bottom:40px}
+.hd h2{font-size:clamp(40px,5.4vw,76px)}
+.hd h2 .ml{color:var(--turmeric);font-size:.8em;display:block;line-height:1.2}
+.hd p{max-width:340px;color:var(--muted);margin:0}
+@media(max-width:760px){.hd{grid-template-columns:1fr}}
+
+/* catch ring */
+.ringw{position:relative;height:520px;perspective:1400px;touch-action:pan-y;cursor:grab;user-select:none}
+.ringw:active{cursor:grabbing}
+.ring{position:absolute;left:50%;top:50%;transform-style:preserve-3d;will-change:transform}
+.dish{position:absolute;width:250px;height:340px;margin:-170px 0 0 -125px;border-radius:20px;overflow:hidden;background:#1d1d1d;backface-visibility:hidden;box-shadow:0 30px 50px -24px rgba(0,0,0,.85);border:1px solid rgba(247,240,225,.14)}
+.dish img{width:100%;height:100%;object-fit:cover;pointer-events:none}
+.dish div{position:absolute;inset:auto 0 0;padding:60px 18px 18px;background:linear-gradient(transparent,rgba(9,24,14,.95))}
+.dish h3{font-size:26px}
+.dish .ml{color:var(--turmeric);font-size:18px}
+.dish small{display:block;color:var(--muted);font-size:13.5px;margin-top:4px}
+.rnav{display:flex;justify-content:center;gap:10px;margin-top:6px}
+.rnav button{width:48px;height:48px;border-radius:50%;border:2px solid rgba(247,240,225,.35);background:transparent;color:var(--coconut);font-size:20px;cursor:pointer}
+.rnav button:hover{background:var(--coconut);color:var(--ink)}
+@media(max-width:700px){.ringw{height:420px}.dish{width:190px;height:260px;margin:-130px 0 0 -95px}.dish h3{font-size:21px}}
+
+/* leaf: meal arrives */
+.leafsec{position:relative;height:300vh;background:linear-gradient(180deg,var(--leaf),#0A2013)}
+.leafsec .pin{position:sticky;top:64px;height:calc(100svh - 64px);overflow:hidden;display:grid;grid-template-columns:.8fr 1.2fr;align-items:center;width:min(1180px,calc(100% - 40px));margin:0 auto;gap:30px}
+.steps{list-style:none;margin:20px 0 0;padding:0;display:grid;gap:12px}
+.steps li{display:flex;gap:14px;align-items:baseline;opacity:.35;transition:opacity .4s,transform .4s}
+.steps li.on{opacity:1;transform:translateX(6px)}
+.steps b{font-family:Gloock,serif;font-weight:400;color:var(--turmeric);font-size:22px;min-width:28px}
+.steps span{font-size:18px}
+.steps .ml{color:var(--muted);font-size:15px;margin-left:6px}
+.lstage{position:relative;height:100%;perspective:1100px}
+.leaf{position:absolute;left:50%;top:50%;width:min(620px,92%);aspect-ratio:1.7;transform-style:preserve-3d;will-change:transform}
+.leaf svg{position:absolute;inset:0;width:100%;height:100%;filter:drop-shadow(0 40px 40px rgba(0,0,0,.55))}
+.it{position:absolute;border-radius:50%;overflow:hidden;box-shadow:0 18px 26px -10px rgba(0,0,0,.6);border:3px solid rgba(247,240,225,.9);opacity:0;will-change:transform,opacity}
+.it img{width:100%;height:100%;object-fit:cover}
+.it.rice{left:36%;top:28%;width:30%;aspect-ratio:1;background:radial-gradient(circle at 40% 35%,#fffdf6,#efe6cf 60%,#d9cdb0);border-color:#fff}
+.it.cur{width:13%;aspect-ratio:1}
+.it.fish{left:62%;top:24%;width:28%;aspect-ratio:1}
+.it.pap{left:12%;top:58%;width:20%;aspect-ratio:1;background:radial-gradient(circle,#f3dc9a 0 2px,transparent 3px) 0 0/14px 14px,radial-gradient(circle at 50% 50%,#f6e3a8,#e2c06d);border-color:#f6e3a8}
+@media(max-width:820px){
+  .leafsec .pin{grid-template-columns:1fr;grid-template-rows:auto 1fr;align-content:start;padding-top:20px;gap:6px}
+  .steps{grid-template-columns:1fr 1fr;gap:6px 14px;margin-top:10px}.steps span{font-size:15px}.steps b{font-size:18px;min-width:20px}.steps .ml{display:none}
+  .leafsec h2{font-size:34px}
+}
+
+/* facts */
+.facts{display:grid;grid-template-columns:repeat(4,1fr);border-top:2px solid var(--coconut)}
+.facts div{padding:26px 22px 0 0}
+.facts div+div{padding-left:22px;border-left:1px solid rgba(247,240,225,.18)}
+.facts b{display:block;font-family:Gloock,serif;font-weight:400;font-size:clamp(38px,4.4vw,60px);color:var(--turmeric);line-height:1}
+.facts span{color:var(--muted)}
+@media(max-width:760px){.facts{grid-template-columns:1fr 1fr}.facts div:nth-child(3){padding-left:0;border-left:0}.facts div{padding-bottom:20px}}
+.kitchen{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center;margin-top:80px}
+.kitchen .ph{position:relative;aspect-ratio:4/3;border-radius:24px;overflow:hidden;transform:perspective(900px) rotateY(-8deg);box-shadow:0 40px 60px -30px rgba(0,0,0,.8)}
+.kitchen .ph img{width:100%;height:100%;object-fit:cover}
+.kitchen h2{font-size:clamp(36px,4.4vw,60px);margin-bottom:16px}
+.kitchen p{color:var(--muted)}
+@media(max-width:820px){.kitchen{grid-template-columns:1fr}.kitchen .ph{transform:none}}
+
+/* price board */
+.board{background:#0B1F12;border:2px solid rgba(247,240,225,.15);border-radius:24px;padding:clamp(24px,4vw,44px);display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:start}
+.board h2{font-size:clamp(34px,4vw,54px);margin-bottom:12px}
+.board p{color:var(--muted);margin:0 0 10px}
+.chalk{background:#1B2A22;border-radius:16px;padding:22px 24px;font-family:Chilanka,cursive;font-size:20px;box-shadow:inset 0 0 0 8px #5A3A22,inset 0 0 0 10px #3E2716}
+.chalk .row{display:flex;justify-content:space-between;border-bottom:1px dashed rgba(247,240,225,.2);padding:9px 0}
+.chalk .row span:last-child{color:var(--turmeric)}
+.chalk small{display:block;font-family:Figtree;font-size:12.5px;color:var(--muted);margin-top:12px}
+@media(max-width:820px){.board{grid-template-columns:1fr}}
+
+/* visit */
+.visit{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+.visit h2{font-size:clamp(40px,5vw,72px);margin-bottom:18px}
+.visit dl{display:grid;grid-template-columns:auto 1fr;gap:10px 18px;margin:0 0 26px}
+.visit dt{color:var(--turmeric);font-weight:700}.visit dd{margin:0}
+.mapc{aspect-ratio:1.1;border-radius:24px;background:linear-gradient(135deg,#174A2A,#0B1F12);position:relative;overflow:hidden;border:1px solid rgba(247,240,225,.15)}
+.mapc svg{position:absolute;inset:0;width:100%;height:100%}
+.pinmk{position:absolute;left:54%;top:46%;transform:translate(-50%,-100%);text-align:center}
+.pinmk i{display:block;width:26px;height:26px;margin:0 auto;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:var(--chilli);box-shadow:0 0 0 8px rgba(216,67,43,.25);animation:bob 2s ease-in-out infinite}
+@keyframes bob{50%{transform:rotate(-45deg) translate(4px,-4px)}}
+.pinmk b{display:inline-block;margin-top:10px;background:var(--coconut);color:var(--ink);padding:5px 11px;border-radius:999px;font-size:13px}
+@media(max-width:820px){.visit{grid-template-columns:1fr}}
+
+footer{border-top:1px solid rgba(247,240,225,.12);padding:50px 0 90px;color:var(--muted);font-size:15px}
+footer .big{font-size:clamp(70px,16vw,220px);line-height:.9;color:rgba(242,177,58,.14);margin-bottom:24px;white-space:nowrap;overflow:hidden}
+.mo{position:fixed;left:14px;bottom:14px;z-index:70;background:rgba(14,42,24,.92);border:1px solid rgba(242,177,58,.45);color:var(--coconut);border-radius:999px;padding:8px 14px;font-size:12.5px;font-weight:600;text-decoration:none;backdrop-filter:blur(8px)}
+.mo b{color:var(--turmeric)}
+.rv{opacity:0;transform:translateY(28px);transition:opacity .8s,transform .8s cubic-bezier(.2,.7,.2,1)}.rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.hero,.leafsec{height:auto}.hero .pin,.leafsec .pin{position:relative;height:auto;min-height:100svh}.tick .t{animation:none}.rv{opacity:1;transform:none}.it{opacity:1}}
+</style>
+</head>
+<body>
+<div class="concept">Concept design by Module Orbit. This is not the official Chorum Meenum website. <a href="https://wa.me/919496770894?text=Hi%20Module%20Orbit%2C%20I%20saw%20the%20Chorum%20Meenum%20concept%20website.">Want one like this?</a></div>
+<header><div class="wrap">
+  <a class="logo" href="#top"><span class="ml">ചോറും മീനും</span><span>Chorum Meenum</span></a>
+  <nav><a href="#catch">Today’s catch</a><a href="#meal">The meal</a><a href="#kitchen">Kitchen</a><a href="#visit">Visit</a></nav>
+  <a class="btn t" href="#visit" style="padding:10px 18px;font-size:15px">Find us</a>
+</div></header>
+
+<main id="top">
+<section class="hero" id="hero" aria-label="Chorum Meenum">
+  <div class="pin">
+    <div class="htxt">
+      <span class="ml" lang="ml">ചോറും മീനും</span>
+      <h1>Rice, fish and the Malabar coast, on one leaf.</h1>
+      <p>Kerala fish meals, fresh fish fry, prawns, squid and crab, cooked in an open kitchen in Kuttippuram.</p>
+      <div class="row"><a class="btn t" href="#catch">See today’s catch</a><a class="btn o" href="#visit">Get directions</a></div>
+    </div>
+    <div class="stage" id="stage">
+      <div class="stack" id="stack">
+        <div class="card c2" data-d="-140"><img src="https://i0.wp.com/pd.w.org/2024/03/97665fa48fce13fe9.83386297.jpg?w=900&ssl=1" alt="Kerala fish meal with rice, fried fish, papadam and curries"><span class="lbl">Fish meals</span></div>
+        <div class="card c1" data-d="0"><img src="https://i0.wp.com/pd.w.org/2026/06/5096a2bf133387d59.67644097.jpeg?w=800&ssl=1" alt="Three fried mackerel on a banana leaf"><span class="lbl">Ayala fry</span></div>
+        <div class="card c3" data-d="140"><img src="https://i0.wp.com/pd.w.org/2026/01/2266973125f3860e7.21844804.jpeg?w=700&ssl=1" alt="Crispy fried prawns"><span class="lbl">Prawn fry</span></div>
+        <div class="card c4" data-d="230"><img src="https://i0.wp.com/pd.w.org/2026/01/8469734b91bde242.63925745.jpeg?w=600&ssl=1" alt="Fresh raw prawns on a banana leaf"><span class="lbl">Fresh today</span></div>
+      </div>
+      <div class="sticker"><span><b>260+</b>seats</span></div>
+    </div>
+    <span class="cue">Scroll to open the plate</span>
+  </div>
+</section>
+
+<div class="tick" aria-hidden="true"><div class="t" id="tick"></div></div>
+
+<section class="s" id="catch" aria-labelledby="ch">
+  <div class="wrap">
+    <div class="hd rv"><h2 id="ch"><span class="ml" lang="ml">ഇന്നത്തെ മീൻ</span>Today’s catch</h2><p>Drag to turn the plate. What’s fried depends on what came in from the harbour this morning.</p></div>
+  </div>
+  <div class="ringw" id="ringw" aria-label="Dishes. Drag or use the arrows to turn."><div class="ring" id="ring"></div></div>
+  <div class="rnav"><button type="button" id="rp" aria-label="Previous dish">←</button><button type="button" id="rn" aria-label="Next dish">→</button></div>
+</section>
+
+<section class="leafsec" id="meal" aria-labelledby="mh">
+  <div class="pin">
+    <div>
+      <h2 id="mh" style="font-size:clamp(38px,4.6vw,64px)">How your meal arrives.</h2>
+      <ol class="steps" id="steps">
+        <li><b>1</b><span>The leaf goes down<span class="ml" lang="ml">ഇല</span></span></li>
+        <li><b>2</b><span>Hot rice<span class="ml" lang="ml">ചോറ്</span></span></li>
+        <li><b>3</b><span>Side curries<span class="ml" lang="ml">കറികൾ</span></span></li>
+        <li><b>4</b><span>Your fish fry<span class="ml" lang="ml">മീൻ വറുത്തത്</span></span></li>
+        <li><b>5</b><span>Papadam to finish<span class="ml" lang="ml">പപ്പടം</span></span></li>
+      </ol>
+    </div>
+    <div class="lstage">
+      <div class="leaf" id="leaf">
+        <svg viewBox="0 0 620 365" aria-hidden="true">
+          <defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4FA65A"/><stop offset=".55" stop-color="#2F7A3F"/><stop offset="1" stop-color="#1D5A2C"/></linearGradient></defs>
+          <path d="M14 182 C 40 40, 300 6, 606 20 L 606 345 C 300 360, 40 330, 14 182 Z" fill="url(#lg)"/>
+          <path d="M18 182 L 606 182" stroke="#BFE3A6" stroke-width="5" opacity=".75"/>
+          <g stroke="#9FD08A" stroke-width="1.6" opacity=".45" fill="none">
+            <path d="M80 182 C 120 120, 170 70, 220 40"/><path d="M160 182 C 200 120, 250 60, 300 28"/><path d="M240 182 C 280 120, 330 50, 380 22"/><path d="M320 182 C 360 120, 410 50, 460 20"/><path d="M400 182 C 440 120, 490 50, 540 20"/><path d="M480 182 C 520 120, 560 60, 600 28"/>
+            <path d="M80 182 C 120 250, 170 300, 220 330"/><path d="M160 182 C 200 250, 250 310, 300 342"/><path d="M240 182 C 280 250, 330 320, 380 348"/><path d="M320 182 C 360 250, 410 320, 460 350"/><path d="M400 182 C 440 250, 490 320, 540 348"/><path d="M480 182 C 520 250, 560 310, 600 340"/>
+          </g>
+        </svg>
+        <div class="it rice" data-s="1"></div>
+        <div class="it cur" data-s="2" style="left:14%;top:16%;background:radial-gradient(circle at 40% 35%,#E8A64B,#B5651D)"></div>
+        <div class="it cur" data-s="2" style="left:24%;top:38%;background:radial-gradient(circle at 40% 35%,#F2E6B8,#C9B26B)"></div>
+        <div class="it cur" data-s="2" style="left:70%;top:62%;background:radial-gradient(circle at 40% 35%,#D8432B,#8E2414)"></div>
+        <div class="it cur" data-s="2" style="left:52%;top:66%;background:radial-gradient(circle at 40% 35%,#8BC36A,#3F7A2C)"></div>
+        <div class="it fish" data-s="3"><img src="https://i0.wp.com/pd.w.org/2026/06/1546a20622386e064.53560726.jpeg?w=500&ssl=1" alt="Fried mackerel"></div>
+        <div class="it pap" data-s="4"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="s" id="kitchen" aria-labelledby="kh">
+  <div class="wrap">
+    <div class="facts rv">
+      <div><b>260+</b><span>seats for families and groups</span></div>
+      <div><b>1 km</b><span>from Kuttippuram railway station</span></div>
+      <div><b>NH66</b><span>easy stop on the highway</span></div>
+      <div><b>Open</b><span>kitchen, so you watch it fried</span></div>
+    </div>
+    <div class="kitchen">
+      <div class="ph rv"><img src="https://i0.wp.com/pd.w.org/2025/03/60967ea6a91c63677.08372510-rotated.jpg?w=1100&ssl=1" alt="Plates of fried fish ready to serve" loading="lazy"></div>
+      <div class="rv">
+        <h2 id="kh">Fried where you can see it.</h2>
+        <p>The kitchen is open, so you can watch your fish go into the masala and onto the pan before it reaches your leaf. Fish, prawns, squid and crab, depending on the day’s catch.</p>
+        <p>There’s plenty of parking, and it’s close to NH66, so it works well as a lunch stop on the highway.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="s" style="padding-top:0" aria-labelledby="bh">
+  <div class="wrap">
+    <div class="board rv">
+      <div>
+        <h2 id="bh">Today’s fish and price, before you order.</h2>
+        <p>A live board the restaurant updates each morning from the phone: which fish came in, and the price per piece, so every table knows the price before the fish is fried.</p>
+        <p style="color:var(--turmeric);font-weight:600">Concept feature: prices below are blank on purpose.</p>
+      </div>
+      <div class="chalk" aria-label="Sample fish board">
+        <div class="row"><span>മത്തി · Sardine</span><span>₹ —</span></div>
+        <div class="row"><span>അയല · Mackerel</span><span>₹ —</span></div>
+        <div class="row"><span>നെയ്മീൻ · Seer fish</span><span>₹ —</span></div>
+        <div class="row"><span>ചെമ്മീൻ · Prawns</span><span>₹ —</span></div>
+        <div class="row"><span>കൂന്തൽ · Squid</span><span>₹ —</span></div>
+        <div class="row"><span>ഞണ്ട് · Crab</span><span>₹ —</span></div>
+        <small>Updated every morning by the restaurant</small>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="s" id="visit" aria-labelledby="vh" style="padding-top:20px">
+  <div class="wrap visit">
+    <div class="rv">
+      <h2 id="vh">Come hungry.</h2>
+      <dl>
+        <dt>Where</dt><dd>Tirur–Kuttippuram Road, Athavanad, Kuttippuram, Malappuram 679571</dd>
+        <dt>Getting here</dt><dd>About 1 km from Kuttippuram railway station, close to NH66</dd>
+        <dt>Hours</dt><dd>8 AM – 4 PM (check on Google before you travel)</dd>
+        <dt>Parking</dt><dd>Ample parking space</dd>
+      </dl>
+      <div style="display:flex;gap:12px;flex-wrap:wrap"><a class="btn t" href="https://www.google.com/maps/search/?api=1&query=Chorum+Meenum+Kuttippuram" target="_blank" rel="noopener">Open in Google Maps</a><a class="btn o" href="tel:+919645251525">Call the restaurant</a></div>
+    </div>
+    <div class="mapc rv" aria-hidden="true">
+      <svg viewBox="0 0 400 360"><g fill="none" stroke="rgba(247,240,225,.18)" stroke-width="2"><path d="M-10 250 C 80 230, 160 200, 410 120"/><path d="M60 -10 C 90 120, 140 220, 210 370"/><path d="M-10 90 C 120 110, 260 170, 410 260"/></g><path d="M-10 300 C 100 280, 200 250, 410 170" stroke="#F2B13A" stroke-width="5" fill="none"/><text x="300" y="186" fill="#F2B13A" font-size="13" font-family="Figtree" font-weight="700">NH66</text><path d="M30 -10 L 140 370" stroke="rgba(247,240,225,.35)" stroke-width="3" stroke-dasharray="10 8"/><text x="70" y="60" fill="rgba(247,240,225,.6)" font-size="12" font-family="Figtree">Railway</text><path d="M330 -10 C 300 100, 360 200, 300 370" stroke="#3E86B8" stroke-width="16" fill="none" opacity=".5"/><text x="326" y="70" fill="#9CC7E6" font-size="12" font-family="Figtree">Bharathapuzha</text></svg>
+      <div class="pinmk"><i></i><b>Chorum Meenum</b></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap">
+  <div class="big ml" lang="ml">ചോറും മീനും</div>
+  <p>Chorum Meenum · Kuttippuram, Malappuram</p>
+  <p>This page is a concept website made by <a href="https://moduleorbit.in" target="_blank" rel="noopener">Module Orbit</a> to show what Chorum Meenum’s website could look like. Food photos are free-to-use photos from Kerala, not from the restaurant.</p>
+</div></footer>
+<a class="mo" href="https://moduleorbit.in" target="_blank" rel="noopener">Concept by <b>Module Orbit</b></a>
+
+<script>
+(function(){
+var RM=matchMedia("(prefers-reduced-motion: reduce)").matches,clamp=function(v,a,b){return Math.max(a,Math.min(b,v))};
+var mob=function(){return innerWidth<=820};
+function prog(el){var r=el.getBoundingClientRect();return clamp(-r.top/Math.max(1,r.height-innerHeight),0,1)}
+// ticker
+var T=["Fresh catch every day","Open kitchen","260+ seats","Near Kuttippuram station","Ample parking","Fish meals on banana leaf"];
+var th=T.map(function(t){return "<span>"+t+"</span>"}).join("");document.getElementById("tick").innerHTML=th+th+th;
+// hero stack
+var hero=document.getElementById("hero"),stack=document.getElementById("stack"),cards=[].slice.call(stack.children),mx=0,my=0;
+if(matchMedia("(pointer:fine)").matches)hero.addEventListener("pointermove",function(e){mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5;heroF()});
+var spread=[[-180,-120],[0,0],[170,110],[-60,190]],spreadM=[[-90,-90],[0,0],[90,70],[-50,120]];
+function heroF(){var p=RM?0:prog(hero),e=1-Math.pow(1-p,2),sp=mob()?spreadM:spread;
+  stack.style.transform="rotateX("+(48-e*40+my*-8)+"deg) rotateZ("+(-18+e*16+mx*6)+"deg) rotateY("+(mx*10)+"deg)";
+  cards.forEach(function(c,i){var d=+c.dataset.d,s=sp[i];c.style.transform="translate3d("+(s[0]*e)+"px,"+(s[1]*e)+"px,"+(d*(.4+e*.6))+"px) rotateZ("+((i-1)*6*e)+"deg)"})}
+// ring
+var D=[["Ayala fry","അയല വറുത്തത്","Mackerel in red masala","2026/06/1546a20622386e064.53560726.jpeg"],
+["Fish meals","മീൻ ഊണ്","Rice, curries, fish fry","2024/03/97665fa48fce13fe9.83386297.jpg"],
+["Prawn fry","ചെമ്മീൻ ഫ്രൈ","Crisp and spicy","2026/01/2266973125f3860e7.21844804.jpeg"],
+["Grilled fish","മീൻ ഗ്രിൽ","Green and red masala","2025/12/7966943dba85464d7.57385608.jpeg"],
+["Fish fry plates","മീൻ പൊരിച്ചത്","Ready for the table","2025/03/60967ea6a91c63677.08372510-rotated.jpg"],
+["Fresh prawns","ചെമ്മീൻ","In from the harbour","2026/01/8469734b91bde242.63925745.jpeg"],
+["Ayala on leaf","ഇലയിൽ അയല","Three to a leaf","2026/06/5096a2bf133387d59.67644097.jpeg"],
+["Parippu vada","പരിപ്പുവട","Tea-time crunch","2026/06/5956a21ba3610c9b5.26648677.jpeg"]];
+var ring=document.getElementById("ring"),rw=document.getElementById("ringw");
+ring.innerHTML=D.map(function(d){return '<article class="dish"><img src="https://i0.wp.com/pd.w.org/'+d[3]+'?w=520&ssl=1" alt="'+d[0]+'" loading="lazy" draggable="false"><div><span class="ml" lang="ml">'+d[1]+'</span><h3>'+d[0]+'</h3><small>'+d[2]+'</small></div></article>'}).join("");
+var dishes=[].slice.call(ring.children),N=dishes.length,step=360/N,rot=0,vel=0,drag=false,lx=0,target=null;
+function lay(){var R=mob()?300:430;dishes.forEach(function(d,i){d.style.transform="rotateY("+(i*step)+"deg) translateZ("+R+"px)"});ring.style.transform="translateZ(-"+R+"px) rotateY("+rot+"deg)"}
+rw.addEventListener("pointerdown",function(e){drag=true;lx=e.clientX;target=null;rw.setPointerCapture(e.pointerId)});
+rw.addEventListener("pointermove",function(e){if(!drag)return;var dx=e.clientX-lx;lx=e.clientX;vel=dx*.25;rot+=vel});
+["pointerup","pointercancel"].forEach(function(k){rw.addEventListener(k,function(){drag=false})});
+function snap(dir){var cur=Math.round(-rot/step);target=-(cur+dir)*step}
+document.getElementById("rn").onclick=function(){snap(1)};document.getElementById("rp").onclick=function(){snap(-1)};
+// leaf
+var ls=document.getElementById("meal"),leaf=document.getElementById("leaf"),its=[].slice.call(leaf.querySelectorAll(".it")),steps=[].slice.call(document.querySelectorAll("#steps li"));
+function leafF(){var p=RM?1:prog(ls);var tilt=58-clamp(p*1.6,0,1)*30;
+  leaf.style.transform="translate(-50%,-50%) rotateX("+tilt+"deg) rotateZ(-6deg) scale("+(mob()?1:1.05)+")";
+  var k=Math.floor(p*5.2);steps.forEach(function(s,i){s.classList.toggle("on",i<=k)});
+  its.forEach(function(el,i){var st=+el.dataset.s,on=k>=st,t=on?1:0;el.style.opacity=t;el.style.transform="translateZ("+(on?6:160)+"px) scale("+(on?1:.6)+")";el.style.transition="opacity .5s "+(i*.05)+"s, transform .6s cubic-bezier(.2,.8,.3,1.3) "+(i*.05)+"s"})}
+// loop
+(function loop(){requestAnimationFrame(loop);if(target!==null){rot+=(target-rot)*.12;if(Math.abs(target-rot)<.05){rot=target;target=null}}else if(!drag){vel*=.94;rot+=vel+(RM?0:.06)}
+  ring.style.transform="translateZ(-"+(mob()?300:430)+"px) rotateY("+rot+"deg)"})();
+function all(){heroF();leafF()}
+addEventListener("scroll",all,{passive:true});addEventListener("resize",function(){lay();all()});lay();all();
+// reveal
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}})},{rootMargin:"0px 0px -10% 0px"});
+document.querySelectorAll(".rv").forEach(function(el){RM?el.classList.add("in"):io.observe(el)});
+})();
+</script>
+</body>
+</html>
