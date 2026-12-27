@@ -9,7 +9,7 @@ FAV = "data:image/svg+xml," + MARK.replace('aria-hidden="true" width="34" height
 NAV = [("services.html", "Services"), ("cloud.html", "Cloud"), ("pricing.html", "Pricing"), ("about.html", "About"), ("contact.html", "Contact")]
 
 SITE = "https://moduleorbit.in"
-SCHEMA = '{"@context":"https://schema.org","@type":"ProfessionalService","name":"Module Orbit","url":"https://moduleorbit.in","logo":"https://moduleorbit.in/apple-touch-icon.png","image":"https://moduleorbit.in/og.png","email":"services@moduleorbit.in","telephone":"+91-9496770894","description":"Websites, WhatsApp automation, customer management and cloud engineering for local businesses and enterprises.","address":{"@type":"PostalAddress","addressLocality":"Thrissur","addressRegion":"Kerala","addressCountry":"IN"},"areaServed":"IN","sameAs":["https://www.instagram.com/bytevarc","https://www.linkedin.com/company/bytevarc"]}'
+SCHEMA = '{"@context":"https://schema.org","@type":"ProfessionalService","name":"Module Orbit","url":"https://moduleorbit.in","logo":"https://moduleorbit.in/apple-touch-icon.png","image":"https://moduleorbit.in/og.png","email":"services@moduleorbit.in","telephone":"+91-9496770894","description":"Websites, WhatsApp automation, customer management and cloud engineering for local businesses and enterprises.","address":{"@type":"PostalAddress","addressLocality":"Thrissur","addressRegion":"Kerala","addressCountry":"IN"},"areaServed":"IN","sameAs":["https://www.instagram.com/moduleorbit","https://www.linkedin.com/company/bytevarc"]}'
 def head(title, desc, three=True, path="", extra=""):
     url = SITE + "/" + path
     return f'''<!doctype html>
@@ -46,7 +46,7 @@ def nav(active):
 
 IG_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>'
 LI_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9.75h4v11H3v-11Zm6.5 0h3.8v1.5h.06c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.77 2.65 4.77 6.1v5.45h-4v-4.83c0-1.15-.02-2.64-1.6-2.64-1.62 0-1.86 1.26-1.86 2.56v4.91h-4v-11Z"/></svg>'
-SOCIALS = f'<div class="socials"><a href="https://www.instagram.com/bytevarc" rel="me noopener" target="_blank">{IG_SVG}@bytevarc</a><a href="https://www.linkedin.com/company/bytevarc" rel="me noopener" target="_blank">{LI_SVG}LinkedIn</a></div>'
+SOCIALS = f'<div class="socials"><a href="https://www.instagram.com/moduleorbit" rel="me noopener" target="_blank">{IG_SVG}@moduleorbit</a><a href="https://www.linkedin.com/company/bytevarc" rel="me noopener" target="_blank">{LI_SVG}LinkedIn</a></div>'
 def foot():
     return f'''<footer><div class="wrap">
 <div><a class="brand" href="index.html">{MARK}<span>module<b>orbit</b></span></a><p style="margin-top:14px;max-width:36ch">Websites, WhatsApp automation and cloud engineering for Kerala businesses. Based in Thrissur.</p>
