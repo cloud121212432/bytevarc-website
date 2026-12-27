@@ -169,6 +169,12 @@ section{position:relative}
 .sg{position:relative;display:grid;grid-template-columns:1fr 1.15fr;gap:40px;align-items:center}
 .stack .h2 em{font-style:normal;color:var(--mint)}
 .stack .lede{color:#C9C6F0}
+.otabs{display:flex;gap:6px;margin-top:26px;background:rgba(255,255,255,.06);padding:5px;border-radius:999px;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.1);width:max-content;max-width:100%}
+.otabs button{border:0;background:none;color:#CFCBF5;font:800 14px Manrope,sans-serif;padding:9px 16px;border-radius:999px;display:flex;align-items:center;gap:6px;cursor:pointer;transition:background .2s,color .2s}
+.otabs button[aria-selected="true"]{background:#fff;color:var(--ink)}
+.otabs i{font-style:normal;background:var(--mint);color:var(--ink);font-size:11px;min-width:18px;height:18px;border-radius:9px;display:grid;place-items:center;padding:0 4px}
+.otabs+.mods{margin-top:14px}
+@media(max-width:760px){.otabs{width:100%}.otabs button{flex:1;justify-content:center;padding:9px 6px;font-size:13px}}
 .mods{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:28px}
 .mod{position:relative;display:flex;gap:12px;align-items:center;text-align:left;border:0;background:rgba(255,255,255,.06);color:#fff;border-radius:18px;padding:12px 14px;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.1);transition:background .2s,box-shadow .2s,transform .15s}
 .mod:hover{background:rgba(255,255,255,.1)}
@@ -398,8 +404,8 @@ footer{background:var(--ink);color:#fff;overflow:hidden;padding-top:70px}
 <section class="stack" id="stack" aria-labelledby="sth">
 <div class="wrap">
 <div class="sg">
-<div><h2 class="h2" id="sth">Build your <em>orbit.</em></h2><p class="lede">Every business starts with a website. Tap the modules you need and watch them join its orbit. Send it to us and we reply the same day with a plan for your business.</p>
-<div class="mods" id="mods"></div></div>
+<div><h2 class="h2" id="sth">Build your <em>orbit.</em></h2><p class="lede">Every business starts with a website. Add apps, cloud and services around it, and watch each one join its orbit. Send it to us and we reply the same day with a plan for your business.</p>
+<div class="otabs" id="otabs" role="tablist" aria-label="Module groups"></div><div class="mods" id="mods"></div></div>
 <div class="sys" id="sys" aria-hidden="true">
 <div class="orb dash" style="width:62%;height:62%"></div><div class="orb" style="width:96%;height:96%"></div>
 <div class="core"><div class="site"><div class="bar1"><i></i><i></i><i></i></div><div class="im"></div><div class="tx"><b>Your shop, online</b><span>Order on WhatsApp</span></div></div><span class="lbl">Your website</span></div>
@@ -599,27 +605,64 @@ const SV = {
   care: '<svg viewBox="0 0 24 24"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.5-2.5z"/></svg>',
   app: '<svg viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/></svg>',
 };
+const UPI_IC = '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M9.5 12.5l2 2 3.5-4"/></svg>';
+const QR_IC = '<svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><path d="M14 14h3v3M21 14v.01M14 21h7v-4"/></svg>';
+const CAL_IC = '<svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2.5"/><path d="M3 10h18M8 3v4M16 3v4M9 15l2 2 4-4"/></svg>';
+const TK_IC = '<svg viewBox="0 0 24 24"><path d="M4 7a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v2a2.5 2.5 0 0 0 0 5v2a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-2a2.5 2.5 0 0 0 0-5z"/><path d="M10 10h4M10 14h4"/></svg>';
+const FEE_IC = '<svg viewBox="0 0 24 24"><path d="M4 19V5l8-2 8 2v14"/><path d="M4 19h16M9 19v-5h6v5M9 9h6"/></svg>';
+const BALL_IC = '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7l4 3-1.5 4.5h-5L8 10z"/></svg>';
+const GYM_IC = '<svg viewBox="0 0 24 24"><path d="M6 7v10M18 7v10M3 10v4M21 10v4M6 12h12"/></svg>';
+const SRV_IC = '<svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="7" rx="2"/><rect x="3" y="13" width="18" height="7" rx="2"/><path d="M7 7.5h.01M7 16.5h.01"/></svg>';
+const CLOUD_IC = '<svg viewBox="0 0 24 24"><path d="M7 18a4.5 4.5 0 0 1-.6-9A6 6 0 0 1 18 9.5a4 4 0 0 1-1 8.5z"/></svg>';
+const PULSE_IC = '<svg viewBox="0 0 24 24"><path d="M3 12h4l2.5-6 4 12 2.5-6H21"/></svg>';
+const LOOP_IC = '<svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 0 1-14 5.3M4 12a8 8 0 0 1 14-5.3"/><path d="M18 3v4h-4M6 21v-4h4"/></svg>';
+const HEX_IC = '<svg viewBox="0 0 24 24"><path d="M12 2.5l8.5 4.9v9.2L12 21.5l-8.5-4.9V7.4z"/><circle cx="12" cy="12" r="3"/></svg>';
+const SHIELD_IC = '<svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg>';
+const BOLT_IC = '<svg viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg>';
+const USERS_IC = '<svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.5a3.5 3.5 0 0 1 0 7M18 14a6 6 0 0 1 3.5 6"/></svg>';
+const PIN_IC = '<svg viewBox="0 0 24 24"><path d="M12 21s-7-6-7-11.5a7 7 0 0 1 14 0C19 15 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>';
+const GEAR_IC = '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg>';
+const IMG_IC = '<svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2.5"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-9 9"/></svg>';
+const GROUPS = [["web", "Website"], ["apps", "Apps"], ["cloud", "Cloud"], ["svc", "Services"]];
 const MODS = [
-  ["wa", "WhatsApp ordering", "Orders land in your chat", 1500, "#1DAA61", SV.wa],
-  ["ml", "Malayalam version", "Speak your customers’ language", 1500, "#E2557F", "അ"],
-  ["upi", "UPI payments", "Get paid before they arrive", 2000, "#2A7DE1", '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M9.5 12.5l2 2 3.5-4"/></svg>'],
-  ["store", "Online store", "Sell to all of Kerala", 4000, "#F26B21", SV.store],
-  ["logo", "Logo design", "A look people remember", 1000, "#B44BE0", SV.logo],
-  ["care", "Care plan", "We handle changes and posters", 499 * 12, "#E8A317", SV.care],
-  ["app", "Ready-made app", "Booking, tokens, fees and more", 0, "#14B8A6", SV.app],
-  ["pages", "Extra pages", "Add as needed", 500, "#64748B", SV.pages],
+  ["wa", "WhatsApp ordering", "Orders land in your chat", "web", "#1DAA61", SV.wa, "WhatsApp"],
+  ["ml", "Malayalam version", "Speak your customers’ language", "web", "#E2557F", "അ", "Malayalam"],
+  ["upi", "UPI payments", "Get paid before they arrive", "web", "#2A7DE1", UPI_IC, "UPI"],
+  ["store", "Online store", "Sell to all of Kerala", "web", "#F26B21", SV.store, "Store"],
+  ["logo", "Logo design", "A look people remember", "web", "#B44BE0", SV.logo, "Logo"],
+  ["pages", "Extra pages", "Add as needed", "web", "#64748B", SV.pages, "Pages"],
+  ["order", "QR ordering", "Your own orders, no commission", "apps", "#E8501E", QR_IC, "Ordering"],
+  ["book", "Slot booking", "Salons, clinics, studios", "apps", "#D63F7A", CAL_IC, "Booking"],
+  ["token", "Token queue", "Patients wait less", "apps", "#0E9F8E", TK_IC, "Tokens"],
+  ["fees", "Attendance and fees", "For tuition centres", "apps", "#6D4AE0", FEE_IC, "Fees"],
+  ["turf", "Turf booking", "Courts and halls by the hour", "apps", "#2F9E44", BALL_IC, "Turf"],
+  ["gym", "Gym tracker", "Members, renewals, reminders", "apps", "#1F2A44", GYM_IC, "Gym"],
+  ["host", "Hosting and backups", "Your site stays up", "cloud", "#2A4BDB", SRV_IC, "Hosting"],
+  ["aws", "AWS setup", "Move to the cloud safely", "cloud", "#F29111", CLOUD_IC, "AWS"],
+  ["mon", "Monitoring and alerts", "Know before customers do", "cloud", "#E0414F", PULSE_IC, "Alerts"],
+  ["cicd", "CI/CD and GitOps", "Ship updates without fear", "cloud", "#3B82F6", LOOP_IC, "CI/CD"],
+  ["k8s", "Kubernetes", "Run apps that scale", "cloud", "#326CE5", HEX_IC, "K8s"],
+  ["sec", "Cost and security review", "Spend less, sleep better", "cloud", "#0F766E", SHIELD_IC, "Security"],
+  ["wauto", "WhatsApp automation", "Instant replies and broadcasts", "svc", "#128C4B", BOLT_IC, "Auto-reply"],
+  ["crm", "Customer list", "Every customer in one place", "svc", "#7C3AED", USERS_IC, "Customers"],
+  ["gbp", "Google Business profile", "Show up in “near me”", "svc", "#EA4335", PIN_IC, "Google"],
+  ["care", "Care plan", "We handle changes and posters", "svc", "#E8A317", SV.care, "Care"],
+  ["tools", "Custom tools", "Billing, stock, forms connected", "svc", "#475569", GEAR_IC, "Tools"],
+  ["poster", "Offer posters", "Ready for Instagram and status", "svc", "#DB2777", IMG_IC, "Posters"],
 ];
 const pick = { pages: 0 };
 const on = k => k === "pages" ? pick.pages > 0 : !!pick[k];
+let tab = "web";
 function drawMods() {
-  $("#mods").innerHTML = MODS.map(([k, n, pr, , c, ic]) => k === "pages"
+  $("#otabs").innerHTML = GROUPS.map(([g, n]) => { const c = MODS.filter(m => m[3] === g && on(m[0])).length; return `<button data-tab="${g}" aria-selected="${g === tab}">${n}${c ? `<i>${c}</i>` : ""}</button>`; }).join("");
+  $("#mods").innerHTML = MODS.filter(m => m[3] === tab).map(([k, n, pr, , c, ic]) => k === "pages"
     ? `<div class="mod" style="--c:${c}" aria-pressed="${on(k)}"><span class="ic">${ic}</span><span class="tx"><b>${n}</b><small>${pr}</small></span><span class="qt"><button data-pg="-1" aria-label="One page less">−</button><span>${pick.pages}</span><button data-pg="1" aria-label="One page more">+</button></span></div>`
     : `<button class="mod" style="--c:${c}" data-m="${k}" aria-pressed="${on(k)}"><span class="ic">${ic}</span><span class="tx"><b>${n}</b><small>${pr}</small></span><span class="ck"></span></button>`).join("");
 }
 let sAng = 0, fresh = null;
 function drawSats() {
-  const list = MODS.filter(m => on(m[0]));
-  $("#sats").innerHTML = list.map(([k, n, , , c, ic]) => `<div class="sat${k === fresh ? " new" : ""}" data-k="${k}" style="--c:${c}"><div class="t">${ic}</div><span>${k === "pages" ? pick.pages + " page" + (pick.pages > 1 ? "s" : "") : n.split(" ")[0]}</span></div>`).join("");
+  const all = MODS.filter(m => on(m[0])), list = all.length > 12 ? all.slice(-11) : all;
+  $("#sats").innerHTML = list.map(([k, n, , , c, ic, sh]) => `<div class="sat${k === fresh ? " new" : ""}" data-k="${k}" style="--c:${c}"><div class="t">${ic}</div><span>${k === "pages" ? pick.pages + " page" + (pick.pages > 1 ? "s" : "") : sh}</span></div>`).join("") + (all.length > 12 ? `<div class="sat" style="--c:#14113A"><div class="t">+${all.length - 11}</div><span>more</span></div>` : "");
   $("#empty").style.display = list.length ? "none" : "";
   fresh = null;
 }
@@ -649,6 +692,7 @@ function drawTotal(bump) {
   $("#sendPlan").href = `https://wa.me/${WA}?text=${encodeURIComponent("Hi Module Orbit, this is the plan I built on your website:\n" + lines.map(l => "• " + l).join("\n") + "\nPlease send me a quote.\nMy business: ")}`;
 }
 function refresh(bump) { drawMods(); drawSats(); drawTotal(bump); }
+$("#otabs").addEventListener("click", e => { const t = e.target.closest("[data-tab]"); if (t) { tab = t.dataset.tab; drawMods(); } });
 $("#mods").addEventListener("click", e => {
   const b = e.target.closest("[data-m]"), g = e.target.closest("[data-pg]");
   if (b) { const k = b.dataset.m; pick[k] = !pick[k]; if (pick[k]) { fresh = k; toast(MODS.find(m => m[0] === k)[1] + " joined your orbit"); } refresh(true); }
