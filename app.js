@@ -27,7 +27,7 @@
     var msg = 'Hi Module Orbit, I\'m ' + d.get('name') + (d.get('business') ? ' from ' + d.get('business') : '') +
       '.\nI need: ' + d.get('need') + (d.get('message') ? '\n' + d.get('message') : '') + '\nPhone: ' + d.get('phone');
     if (wa) { window.open('https://wa.me/' + wa + '?text=' + encodeURIComponent(msg), '_blank', 'noopener'); note.textContent = 'WhatsApp opened with your message. Press send and we\'ll reply within one working day.'; }
-    else { location.href = 'mailto:services@bytevarc.in?subject=Website enquiry&body=' + encodeURIComponent(msg); }
+    else { location.href = 'mailto:services@moduleorbit.in?subject=Website enquiry&body=' + encodeURIComponent(msg); }
   });
 })();
 

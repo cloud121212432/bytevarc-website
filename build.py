@@ -3,13 +3,13 @@ V = str(int(time.time()))
 OUT = os.path.dirname(os.path.abspath(__file__))
 WA = "919496770894"  # WhatsApp number with country code, digits only, e.g. 919876543210
 WA_LINK = f"https://wa.me/{WA}" if WA else "contact.html"
-EMAIL = "services@bytevarc.in"
+EMAIL = "services@moduleorbit.in"
 MARK = '<svg aria-hidden="true" width="34" height="34" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#5B3DF5"/><defs><clipPath id="mos"><rect x="21" y="21" width="22" height="22" rx="6"/></clipPath></defs><ellipse cx="32" cy="32" rx="25" ry="8.5" fill="none" stroke="#fff" stroke-width="2.6" transform="rotate(-20 32 32)"/><rect x="21" y="21" width="22" height="22" rx="6" fill="#fff"/><path d="M7 32A25 8.5 0 0 0 57 32" fill="none" stroke="#5B3DF5" stroke-width="2.6" transform="rotate(-20 32 32)" clip-path="url(#mos)"/><circle class="mo-dot" cx="49.6" cy="20.4" r="5.4" fill="#2EE6A6" stroke="#5B3DF5" stroke-width="1.8"><animateMotion dur="1.6s" begin="0.6s" path="M0 0A25 8.5 -20 1 1 -35.2 23.2A25 8.5 -20 1 1 0 0"/></circle></svg>'
 FAV = "data:image/svg+xml," + MARK.replace('aria-hidden="true" width="34" height="34" ', 'xmlns="http://www.w3.org/2000/svg" ').replace('#', '%23').replace('"', "'")
 NAV = [("services.html", "Services"), ("cloud.html", "Cloud"), ("pricing.html", "Pricing"), ("about.html", "About"), ("contact.html", "Contact")]
 
 SITE = "https://moduleorbit.in"
-SCHEMA = '{"@context":"https://schema.org","@type":"ProfessionalService","name":"Module Orbit","url":"https://moduleorbit.in","logo":"https://moduleorbit.in/apple-touch-icon.png","image":"https://moduleorbit.in/og.png","email":"services@bytevarc.in","telephone":"+91-9496770894","description":"Websites, WhatsApp automation, customer management and cloud engineering for local businesses and enterprises.","address":{"@type":"PostalAddress","addressLocality":"Thrissur","addressRegion":"Kerala","addressCountry":"IN"},"areaServed":"IN","sameAs":["https://www.instagram.com/bytevarc","https://www.linkedin.com/company/bytevarc"]}'
+SCHEMA = '{"@context":"https://schema.org","@type":"ProfessionalService","name":"Module Orbit","url":"https://moduleorbit.in","logo":"https://moduleorbit.in/apple-touch-icon.png","image":"https://moduleorbit.in/og.png","email":"services@moduleorbit.in","telephone":"+91-9496770894","description":"Websites, WhatsApp automation, customer management and cloud engineering for local businesses and enterprises.","address":{"@type":"PostalAddress","addressLocality":"Thrissur","addressRegion":"Kerala","addressCountry":"IN"},"areaServed":"IN","sameAs":["https://www.instagram.com/bytevarc","https://www.linkedin.com/company/bytevarc"]}'
 def head(title, desc, three=True, path="", extra=""):
     url = SITE + "/" + path
     return f'''<!doctype html>
