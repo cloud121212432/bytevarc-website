@@ -882,7 +882,6 @@ footer .fcols a:hover{color:var(--ink);text-decoration:underline}
 .tsubs button[aria-pressed="true"]{background:var(--gold);color:#1B1200}
 </style>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dancing+Script&display=swap">
-<link rel="stylesheet" href="/assets/et-home.css">
 </head>
 <body>
 <i class="hero full" hidden></i><span class="hero-media" hidden data-thumb="https://images.unsplash.com/photo-1416879595882-3373a0480b5b?w=1200"></span><i hidden style="--ac:#2E7D4F"></i>
@@ -920,41 +919,38 @@ footer .fcols a:hover{color:var(--ink);text-decoration:underline}
 
 <main id="top">
   <div class="wrap pgbar" id="pgbar"><a href="#shop">← Back to shop</a></div>
-  <section class="xWalk" id="xWalk" aria-label="Welcome to ExoticTerras">
-    <div class="xpin">
-      <div class="xph xp1" role="img" aria-label="Glass house terrarium with moss, fern and tiny mushrooms"></div>
-      <div class="xph xp2" role="img" aria-label="Moss terrarium in a glass cube"></div>
-      <div class="xsh"></div>
-      <div class="h1w"><small>ExoticTerras · Kerala</small><span class="xscript">Live nature</span><h1>Isopods, springtails and <b>terrariums</b> from Kerala</h1><p>Scroll to step inside the glass</p><span class="xcue" aria-hidden="true">↓</span></div>
-      <div class="h2w"><h2>A small world, <span>under glass.</span></h2><p>Captive-bred cleanup crews, colourful morphs and made-to-order terrariums. Raised in Kerala, shipped live across India.</p>
-        <div class="xctas"><a class="btn primary" href="/isopods/">Shop isopods</a><a class="btn ghost" href="/terrariums/">Terrariums</a><a class="btn ghost" href="#how">How to order</a></div>
-        <div data-pinslot></div></div>
-      <div class="xstats"><div><b>1-day</b><span>delivery in Kerala</span></div><div><b>Live</b><span>arrival guaranteed</span></div><div><b>100%</b><span>captive bred</span></div></div>
+  <section class="hero cover">
+    <div class="wrap">
+      <div>
+        <span class="pill"><i></i>New cultures ready this week</span>
+        <span class="script" aria-hidden="true">Live nature</span>
+        <h1>Isopods, springtails and terrariums from Kerala</h1>
+        <p>Captive-bred cleanup crews, colourful morphs and made-to-order terrariums. Raised in Kerala, shipped live across India.</p>
+        <div class="ctas">
+          <a class="btn primary" href="/isopods/">Shop isopods</a>
+          <a class="btn ghost" href="/terrariums/">Terrariums</a>
+          <a class="btn ghost" href="#how">How to order</a>
+        </div>
+        <div data-pinslot></div>
+      </div>
+      <div class="tank">
+        <div id="tankScene"></div>
+        <p class="tankhint">Tap an isopod to watch it roll into a ball.</p>
+        <button class="nightbtn" id="nightBtn" aria-pressed="false" aria-label="Night mode" title="Night mode: isopods are more active at night"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="moon" d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/><g class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></g></svg></button>
+      </div>
     </div>
   </section>
-
-  <div class="xBand" aria-hidden="true"><div class="t" id="xBand"></div></div>
-
-  <section class="xSec" aria-labelledby="xAh"><div class="wrap">
-    <div class="xHd"><div><span class="ey">The ExoticTerras collection</span><h2 id="xAh">Six corners of the <i>forest floor</i></h2></div><p>Everything we breed and build, from cleanup crews to sealed glass worlds. Tap one to shop it.</p></div>
-    <div class="xArches" id="xArches"></div>
-  </div></section>
 
   <section class="cats" aria-label="Categories">
-    <div class="wrap"><div class="gHd gRv"><h2>Pick your corner of the forest floor</h2><p>Everything we breed and build, sorted the way you shop. Tap one to filter the shop.</p></div></div>
     <div class="wrap catrow" id="catrow"></div>
   </section>
-  <section class="xSec" aria-labelledby="xFh" style="overflow:hidden;padding-bottom:20px"><div class="wrap">
-    <div class="xHd"><div><span class="ey">Captive bred in Kerala</span><h2 id="xFh">Pick your <i>isopod</i></h2></div><p>Point at a card to tilt it. Tap a card to see the species, or hit + to drop it in your cart.</p></div></div>
-    <div class="xFan" id="xFan"></div>
-  </section>
 
-  <section class="etWalk" id="shelf3d" aria-labelledby="etWk">
-    <div class="etPin">
-      <div class="etRoom"><div class="etCam" id="etCam"></div></div>
-      <div class="etWtx"><span class="etEye">Made to order in Kerala</span><h2 id="etWk">Walk through our terrariums</h2><p>Scroll to walk in. Tap any glass to see sizes and ask for a price.</p></div>
-      <div class="etChips" id="etChips"></div>
-    </div>
+
+  <section class="etSec etWheel" id="wheel3d" aria-labelledby="etWh">
+    <div class="wrap etHd"><div><span class="etEye">Captive bred in Kerala</span><h2 id="etWh">Spin the isopod wheel</h2></div>
+      <div><p>Every species and morph we breed, on one wheel. Drag it, or let it drift. Tap one to see it up close.</p>
+      <div class="etCtl"><button type="button" id="etWp" aria-label="Previous isopod">‹</button><button type="button" class="on" id="etWpa" aria-label="Pause the wheel">❚❚</button><button type="button" id="etWn" aria-label="Next isopod">›</button></div></div></div>
+    <div class="etStage" id="etStage"><div class="etDrum" id="etDrum"></div></div>
   </section>
 
 
@@ -2508,33 +2504,70 @@ window.addEventListener("afterprint",()=>document.body.classList.remove("print-c
 renderGrid();renderCart();route();
 loadSheet();
 </script>
-
-
-
-
+<style>
+.etSec{padding:clamp(60px,8vw,110px) 0;position:relative;overflow:hidden}
+.etHd{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px 40px;align-items:end;margin-bottom:10px}
+.etHd p{color:var(--muted);max-width:380px;margin:0}
+.etEye{display:inline-flex;align-items:center;gap:10px;font:800 12.5px Manrope,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:#F0C66B;margin-bottom:10px}
+.etEye::before{content:"";width:26px;height:2px;background:#F0C66B}
+.etSec h2{font-size:clamp(36px,5vw,68px);line-height:1.02}
+.etCtl{display:flex;gap:8px;margin-top:14px}
+.etCtl button{width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:rgba(255,255,255,.03);color:var(--ink);font-size:18px;cursor:pointer}
+.etCtl button.on{background:#E7C46B;color:#06120B;border-color:#E7C46B}
+.etStage{position:relative;height:520px;perspective:1300px;touch-action:pan-y;cursor:grab;overflow:hidden}
+.etDrum{position:absolute;left:50%;top:50%;transform-style:preserve-3d;will-change:transform}
+.etIso{position:absolute;width:220px;height:322px;margin:-161px 0 0 -110px;border-radius:20px;overflow:hidden;background:#0E2318;border:1px solid rgba(231,196,107,.28);backface-visibility:hidden;text-align:left;cursor:pointer;color:var(--ink);padding:0;font:inherit;box-shadow:0 26px 40px -24px rgba(0,0,0,.85)}
+.etIso img{width:100%;aspect-ratio:1;object-fit:cover;display:block}
+.etIso .t{padding:11px 13px}
+.etIso b{display:block;font:600 19px/1.1 Fraunces,Georgia,serif}.etIso i{display:block;font-size:12px;color:var(--muted);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.etIso .r{display:flex;justify-content:space-between;align-items:center;margin-top:7px;font-weight:800;font-size:15px}
+.etIso .s{font-size:11px;font-weight:700;padding:3px 8px;border-radius:99px;background:rgba(75,226,155,.14);color:#7FF0B9}
+.etIso .s.low{background:rgba(255,181,71,.14);color:#FFC872}.etIso .s.out{background:rgba(255,122,102,.14);color:#FF9C8C}
+.etIso .c{position:absolute;top:10px;left:10px;font:800 11px Manrope,sans-serif;padding:5px 9px;border-radius:99px;background:rgba(6,14,10,.78);color:#E7C46B}
+@media(max-width:760px){.etHd{grid-template-columns:1fr}.etStage{height:400px}.etIso{width:160px;height:250px;margin:-125px 0 0 -80px}.etIso b{font-size:16px}}
+</style>
 <script>
 (function(){
-  var RM=matchMedia("(prefers-reduced-motion: reduce)").matches,clamp=function(v,a,b){return Math.max(a,Math.min(b,v))};
-  // terrarium walk
-  var W=[["hut","hut.jpg","Glass house","Hinged roof, room for moss and wood"],["geo","geo.jpg","Geometric tank","Brass-framed faceted glass"],["bowl","bowl.jpg","Glass bowl","Open bowl with moss, fern and stone"],["tjar","customised-terrariums-showcase.jpg","Custom builds","Any jar, cube or cylinder"],["ncjar","ncjar.jpg","Nature jar","Clear jar with a lid"],["btank","btank.jpg","Black frame tank","Front-opening glass tank"],["tjar","terrarium-concept.jpg","Moss cube","Sealed moss and springtails"],["tjar","/images/cover.jpg","Built in Kerala","Every piece made to order"]];
-  var cam=document.getElementById("etCam"),wk=document.getElementById("shelf3d");if(!cam)return;
-  var mob=innerWidth<700,side=mob?250:540,step=mob?380:460,deep=W.length*step;
-  cam.innerHTML=W.map(function(w,i){var sd=i%2?1:-1,z=(mob?420:650)+i*step,src=w[1].charAt(0)=="/"?w[1]:"/images/"+w[1];
-    return '<button type="button" class="etFr" data-id="'+w[0]+'" style="transform:translate3d('+(sd*side)+'px,-30px,'+(-z)+'px) rotateY('+(-sd*58)+'deg)"><img src="'+src+'" alt="'+w[2]+'" loading="lazy"><span><b>'+w[2]+'</b><small>'+w[3]+'</small></span></button>'}).join("");
-  cam.addEventListener("click",function(e){var b=e.target.closest(".etFr");if(b&&typeof openQV==="function"&&byId(b.dataset.id))openQV(b.dataset.id)});
-  var CH=["Glass house","Geometric","Bowl","Custom","Jars & tanks"],chips=document.getElementById("etChips"),wtx=wk.querySelector(".etWtx");
-  chips.innerHTML=CH.map(function(c,i){return '<button type="button" data-i="'+i+'">'+c+'</button>'}).join("");
-  var stops=[0,1,2,3,4].map(function(i){return [0,1,2,3,5][i]});
-  function prog(){var r=wk.getBoundingClientRect();return clamp(-r.top/Math.max(1,r.height-innerHeight),0,1)}
-  function f(){var p=prog(),z=p*(deep-200),x=Math.sin(p*Math.PI*2)*40;cam.style.transform="translate3d("+(-x)+"px,0,"+z+"px)";wtx.style.opacity=1-clamp((p-.02)/.06,0,1);
-    var k=Math.round(p*(W.length-1)),cur=0;stops.forEach(function(s,i){if(k>=s)cur=i});[].forEach.call(chips.children,function(c,i){c.setAttribute("aria-current",p>.05&&i===cur)})}
-  chips.addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;var r=wk.getBoundingClientRect(),t=(stops[+b.dataset.i]+.6)/(W.length-1);
-    scrollTo({top:scrollY+r.top+(r.height-innerHeight)*clamp(t,0,1),behavior:RM?"auto":"smooth"})});
-  if(!RM){addEventListener("scroll",f,{passive:true});addEventListener("resize",f)}f();
+  var RM=matchMedia("(prefers-reduced-motion: reduce)").matches, R=function(n){return "₹"+Math.round(n).toLocaleString("en-IN")};
+  var ST={in:["In stock",""],low:["Only a few left","low"],out:["Sold out","out"]};
+  var isos=PRODUCTS.filter(function(p){return p.cat==="iso"&&p.photo&&p.sci&&!p.acc&&p.hum});
+  var drum=document.getElementById("etDrum"), N=isos.length, step=360/N;
+  drum.innerHTML=isos.map(function(p,i){var s=ST[p.stock]||ST.in;return '<button type="button" class="etIso" data-id="'+p.id+'" aria-label="'+p.name+', '+R(p.price)+', '+s[0]+'"><span class="c">'+(p.rare?"Rare":p.care)+'</span><img src="'+p.photo+'" alt="" loading="lazy" draggable="false"><span class="t"><b>'+p.name+'</b><i>'+p.sci+'</i><span class="r"><span>'+R(p.price)+'</span><span class="s '+s[1]+'">'+s[0]+'</span></span></span></button>'}).join("");
+  var cards=[].slice.call(drum.children), ang=0, spin=!RM, dx=null, mv=0;
+  function rad(){return innerWidth<700?440:600}
+  function place(){cards.forEach(function(c,i){c.style.transform="rotateY("+(i*step)+"deg) translateZ("+rad()+"px)"})}
+  place(); addEventListener("resize",place);
+  var stage=document.getElementById("etStage"), vis=false;
+  new IntersectionObserver(function(es){vis=es[0].isIntersecting}).observe(stage);
+  (function loop(){if(vis){if(dx===null&&spin)ang-=.05;drum.style.transform="translateZ("+(-rad())+"px) rotateY("+ang+"deg)"}requestAnimationFrame(loop)})();
+  stage.addEventListener("pointerdown",function(e){dx=e.clientX;mv=0});
+  addEventListener("pointermove",function(e){if(dx===null)return;var d=e.clientX-dx;dx=e.clientX;mv+=Math.abs(d);ang+=d*.2});
+  addEventListener("pointerup",function(){dx=null});
+  cards.forEach(function(c){c.addEventListener("click",function(){if(mv>8)return;openQV(c.dataset.id)})});
+  document.getElementById("etWp").onclick=function(){ang=Math.round(ang/step)*step+step};
+  document.getElementById("etWn").onclick=function(){ang=Math.round(ang/step)*step-step};
+  var pa=document.getElementById("etWpa"); pa.onclick=function(){spin=!spin;pa.textContent=spin?"❚❚":"▶";pa.classList.toggle("on",spin);pa.setAttribute("aria-label",spin?"Pause the wheel":"Play the wheel")};
 })();
 </script>
 
-<script src="/assets/et-home.js" defer></script>
-<script>(function(){var t=document.getElementById("xBand");if(!t)return;var B=["1-day delivery across Kerala","Live arrival guaranteed","Captive bred, never wild-caught","Hand-built terrariums","Fast delivery all over India"];var h=B.map(function(b){return "<span>"+b+"</span>"}).join("");t.innerHTML=h+h+h+h})();</script>
+<style>
+@media (prefers-reduced-motion:no-preference){
+.hero .wrap>div:first-child>*{animation:etUp .9s cubic-bezier(.2,.7,.2,1) both}
+.hero .wrap>div:first-child>*:nth-child(2){animation-delay:.08s}.hero .wrap>div:first-child>*:nth-child(3){animation-delay:.16s}.hero .wrap>div:first-child>*:nth-child(4){animation-delay:.24s}.hero .wrap>div:first-child>*:nth-child(5){animation-delay:.32s}.hero .wrap>div:first-child>*:nth-child(6){animation-delay:.4s}
+@keyframes etUp{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+.etRv{opacity:0;transform:translateY(34px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.7,.2,1)}
+.etRv.in{opacity:1;transform:none}
+.catrow .cat{transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+.catrow .cat:hover{transform:translateY(-6px)}
+.catrow .cat .ic img{transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.catrow .cat:hover .ic img{transform:scale(1.08)}
+}
+</style>
+<script>
+(function(){if(matchMedia("(prefers-reduced-motion: reduce)").matches||!("IntersectionObserver" in window))return;
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}})},{rootMargin:"0px 0px -8% 0px"});
+  document.querySelectorAll(".etHd,.shophead,.statband .trust>div,.qcta,.rhead,.igtxt,.catrow").forEach(function(el){el.classList.add("etRv");io.observe(el)});
+})();
+</script>
 </body>
 </html>
