@@ -1,0 +1,439 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ExoticTerras, Kerala — Isopods, springtails and terrariums</title>
+<meta name="description" content="ExoticTerras, Kerala. Captive-bred isopods, springtail cultures, terrarium plants and glass tanks. Build your own terrarium and order on WhatsApp.">
+<meta name="theme-color" content="#07130D">
+<link rel="icon" href="https://exoticterras.in/images/logo-jar.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800;9..144,900&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#07130D;--bg2:#0C1F15;--moss:#133524;--lime:#A4E05A;--lime2:#C9F27D;--gold:#F0C66B;--cream:#EEF3E6;--mut:rgba(238,243,230,.66);--line:rgba(238,243,230,.12);--ac:#2E7D4F;
+--h:"Fraunces",Georgia,serif;--b:"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{font:400 17px/1.55 var(--b);color:var(--cream);background:var(--bg);overflow-x:hidden}
+img{display:block;max-width:100%}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--lime);outline-offset:3px;border-radius:8px}
+.skip{position:absolute;left:-999px;top:8px;z-index:300;background:#fff;color:#000;padding:10px 14px;border-radius:8px}.skip:focus{left:12px}
+.wrap{width:min(1240px,100% - 48px);margin-inline:auto}
+h1,h2,h3{font-family:var(--h);font-weight:800;letter-spacing:-.02em;line-height:1.02}
+h2{font-size:clamp(40px,5.4vw,76px)}
+h2 em,h1 em{font-style:italic;font-weight:600;color:var(--lime)}
+.eye{font:700 13px var(--b);letter-spacing:.18em;text-transform:uppercase;color:var(--gold);margin-bottom:12px;display:flex;gap:10px;align-items:center}
+.eye::before{content:"";width:28px;height:2px;background:var(--gold)}
+.sec{padding:clamp(70px,9vw,120px) 0;position:relative;overflow-x:clip}
+.bt{display:inline-flex;align-items:center;gap:12px;font:800 16px var(--b);text-decoration:none;border-radius:999px;padding:7px 7px 7px 22px;min-height:52px;transition:transform .2s}
+.bt i{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-style:normal;transition:transform .25s}
+.bt:hover i{transform:rotate(-45deg)}.bt:active{transform:scale(.97)}
+.bt.l{background:var(--lime);color:#0B1A10}.bt.l i{background:#0B1A10;color:var(--lime)}
+.bt.g{background:rgba(238,243,230,.08);border:1px solid var(--line);color:var(--cream);backdrop-filter:blur(8px)}.bt.g i{background:var(--cream);color:#0B1A10}
+section{position:relative}
+
+/* nav */
+.nav{position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:80;width:min(1100px,100% - 24px);display:flex;align-items:center;gap:6px;padding:7px 7px 7px 12px;border-radius:999px;background:rgba(7,19,13,.62);backdrop-filter:blur(16px) saturate(1.3);-webkit-backdrop-filter:blur(16px) saturate(1.3);border:1px solid rgba(164,224,90,.28);transition:top .4s}
+.nav.hide{top:-90px}
+.logo{display:flex;align-items:center;gap:9px;text-decoration:none;margin-right:auto;font:800 19px var(--b)}
+.logo img{width:34px;height:34px;border-radius:50%}.logo span{color:var(--lime)}
+.nl{display:flex;list-style:none;gap:2px}
+.nl a{display:block;text-decoration:none;font-weight:600;font-size:14.5px;padding:9px 14px;border-radius:999px;color:var(--mut)}
+.nl a:hover{color:var(--cream);background:rgba(238,243,230,.07)}.nl a.on{background:var(--lime);color:#0B1A10}
+.ic{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;position:relative;flex:none;border:1px solid var(--line)}
+.ic svg{width:19px;height:19px}
+.ic em{position:absolute;top:-3px;right:-3px;min-width:19px;height:19px;border-radius:10px;background:var(--gold);color:#0B1A10;font:800 11px/19px var(--b);font-style:normal;text-align:center;transform:scale(0);transition:transform .25s}.ic em.on{transform:scale(1)}
+.mb{display:none}
+@media(max-width:980px){.nl{display:none}.mb{display:grid}}
+.sheet{position:fixed;inset:0;z-index:90;background:var(--bg);display:flex;flex-direction:column;justify-content:center;padding:30px;gap:6px;opacity:0;visibility:hidden;transition:.3s}
+.sheet.on{opacity:1;visibility:visible}.sheet a{font:800 clamp(38px,10vw,58px)/1.1 var(--h);text-decoration:none}.sheet a:hover{color:var(--lime)}
+.sheet .x{position:absolute;top:20px;right:20px;width:48px;height:48px;border-radius:50%;background:var(--cream);color:#000;font-size:20px}
+.strip{position:fixed;left:0;right:0;bottom:0;z-index:70;height:40px;background:#0B1A10;border-top:1px solid rgba(164,224,90,.3);overflow:hidden;display:flex;align-items:center}
+.strip .t{display:flex;white-space:nowrap;animation:mq 50s linear infinite}
+.strip span{font:600 14px var(--b);color:var(--mut);padding-right:18px}.strip b{color:var(--lime);font-weight:800;margin-right:8px}
+.strip b::before{content:"✦";margin-right:10px;color:var(--gold)}
+@keyframes mq{to{transform:translateX(-50%)}}
+body{padding-bottom:40px}
+
+/* walk-in hero */
+.walk{height:270vh}
+.walk .pin{position:sticky;top:0;height:100svh;overflow:hidden}
+.walk .ph{position:absolute;inset:0;background:center/cover no-repeat;will-change:transform,opacity}
+.p1{background-image:url(https://exoticterras.in/images/cover.jpg);background-position:62% 50%!important}
+.p2{background:radial-gradient(80% 70% at 50% 40%,#1E4A2E,#07130D 75%);opacity:0}
+.p2 img{position:absolute;left:50%;top:50%;width:min(76vh,86vw);transform:translate(-50%,-50%);border-radius:24px;box-shadow:0 40px 80px -30px rgba(0,0,0,.8)}
+.walk .sh{position:absolute;inset:0;background:linear-gradient(90deg,rgba(7,19,13,.9),rgba(7,19,13,.3) 55%,rgba(7,19,13,0) 75%),linear-gradient(0deg,rgba(7,19,13,.85),transparent 40%);pointer-events:none}
+.h1w{position:absolute;left:clamp(24px,5vw,72px);top:calc(50% + 30px);transform:translateY(-50%);max-width:640px;will-change:transform,opacity}
+.h1w .sc{font:italic 600 clamp(30px,3.4vw,44px) var(--h);color:var(--lime2)}
+.h1w h1{font-size:clamp(44px,5.8vw,88px);margin:6px 0 16px}
+.h1w p{font-size:clamp(16px,1.4vw,19px);color:var(--mut);max-width:44ch;margin-bottom:24px}
+.hb{display:flex;flex-wrap:wrap;gap:12px}
+.pin-ck{margin-top:22px;max-width:420px}
+.pin-ck label{display:block;font:700 13px var(--b);color:var(--mut);margin-bottom:8px}
+.pin-ck div{display:flex;gap:8px}
+.pin-ck input{flex:1;font:600 16px var(--b);padding:13px 16px;border-radius:14px;border:1px solid var(--line);background:rgba(7,19,13,.6);color:var(--cream)}
+.pin-ck button{font-weight:800;padding:0 20px;border-radius:14px;background:var(--moss);border:1px solid rgba(164,224,90,.35)}
+.pin-ck p{font-size:14px;margin-top:8px;min-height:22px;color:var(--lime2)}
+.h2w{position:absolute;left:0;right:0;bottom:clamp(40px,8vh,80px);text-align:center;opacity:0;will-change:transform,opacity;padding:0 20px}
+.h2w h2{font-size:clamp(44px,6.4vw,92px);text-shadow:0 10px 40px rgba(0,0,0,.7)}
+.stats{display:flex;justify-content:center;gap:clamp(20px,4vw,60px);margin-top:18px;flex-wrap:wrap}
+.stats b{display:block;font:800 clamp(30px,3vw,42px)/1 var(--h);color:var(--lime)}.stats span{font-size:13.5px;color:var(--mut)}
+.cue{position:absolute;left:50%;bottom:58px;transform:translateX(-50%);font-size:13px;color:var(--mut);animation:cue 1.8s ease-in-out infinite}
+@keyframes cue{50%{transform:translate(-50%,6px)}}
+
+/* doors */
+.doors{display:flex;height:min(72svh,640px);min-height:540px;margin-top:40px;gap:0}
+.door{position:relative;flex:1 1 0;min-width:0;margin-left:-26px;clip-path:polygon(26px 0,100% 0,calc(100% - 26px) 100%,0 100%);transition:flex-grow .7s cubic-bezier(.2,.75,.25,1);overflow:hidden;text-align:left;background:#0E2318}
+.door:first-child{margin-left:0;clip-path:polygon(0 0,100% 0,calc(100% - 26px) 100%,0 100%)}
+.door:last-child{clip-path:polygon(26px 0,100% 0,100% 100%,0 100%)}
+.door img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(.42) saturate(.8);transition:filter .6s,transform .8s;transform:scale(1.15)}
+.door.on{flex-grow:3.4}.door.on img{filter:brightness(.72);transform:scale(1)}
+.door .lab{position:absolute;top:24px;left:50%;transform:translateX(-50%);writing-mode:vertical-rl;font:800 clamp(22px,2.2vw,30px)/1 var(--h);transition:opacity .4s;white-space:nowrap}
+.door.on .lab{opacity:0}
+.door .in{position:absolute;left:clamp(34px,4vw,56px);right:clamp(34px,4vw,56px);bottom:clamp(26px,4vw,44px);opacity:0;transition:opacity .5s .15s;pointer-events:none}
+.door.on .in{opacity:1;pointer-events:auto}
+.door .in h3{font-size:clamp(40px,5vw,72px)}.door .in p{color:var(--mut);max-width:36ch;margin:10px 0 16px}
+.door .in small{display:inline-block;font-weight:800;color:#0B1A10;background:var(--lime);border-radius:999px;padding:5px 12px;margin-bottom:12px;font-size:13px}
+@media(max-width:820px){.doors{flex-direction:column;height:auto}.door,.door:first-child,.door:last-child{margin-left:0;clip-path:none;flex:none;height:70px;border-bottom:1px solid var(--line)}.door.on{height:440px}.door .lab{writing-mode:horizontal-tb;transform:none;left:20px;top:22px}}
+
+/* isopod wheel */
+.wh2{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px;align-items:end}
+.wh2 p{max-width:360px;color:var(--mut)}
+.ctl{display:flex;gap:8px;margin-top:14px}
+.ctl button{width:46px;height:46px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;font-size:18px}
+.ctl button.d{background:var(--lime);color:#0B1A10;border-color:var(--lime)}
+.wheel{position:relative;overflow:hidden;height:520px;margin-top:30px;perspective:1300px;touch-action:pan-y;cursor:grab}
+.drum{position:absolute;left:50%;top:50%;transform-style:preserve-3d;will-change:transform}
+.ic3{position:absolute;width:230px;height:330px;margin:-165px 0 0 -115px;border-radius:20px;overflow:hidden;background:#0E2318;backface-visibility:hidden;text-align:left;border:1px solid rgba(164,224,90,.25);box-shadow:0 26px 40px -24px rgba(0,0,0,.8)}
+.ic3 img{width:100%;aspect-ratio:1;object-fit:cover}
+.ic3 .tx{padding:12px 14px}
+.ic3 b{display:block;font:800 20px/1.1 var(--h)}.ic3 i{display:block;font-size:12.5px;color:var(--mut);font-style:italic;margin-top:2px}
+.ic3 .rw{display:flex;justify-content:space-between;align-items:center;margin-top:8px;font-weight:800}
+.ic3 .st{font-size:11.5px;font-weight:700;padding:3px 8px;border-radius:99px;background:rgba(164,224,90,.15);color:var(--lime2)}
+.ic3 .st.lo{background:rgba(240,198,107,.15);color:var(--gold)}.ic3 .st.so{background:rgba(255,120,120,.14);color:#FF9C9C}
+.ic3 .tg{position:absolute;top:10px;left:10px;font:800 11px var(--b);padding:5px 9px;border-radius:99px;background:rgba(7,19,13,.75);color:var(--lime)}
+
+/* shelf */
+.shelfw{position:relative;margin-top:40px}
+.shelf{position:relative;display:flex;justify-content:center;align-items:flex-end;gap:clamp(8px,2vw,30px);padding:0 20px;height:380px;perspective:1000px}
+.shelf::after{content:"";position:absolute;left:0;right:0;bottom:-22px;height:24px;background:linear-gradient(180deg,#7B5634,#4A321D);border-radius:4px;box-shadow:0 20px 30px -10px rgba(0,0,0,.7),inset 0 2px 0 rgba(255,255,255,.2)}
+.tank{position:relative;width:clamp(130px,15vw,200px);transition:transform .45s cubic-bezier(.2,.75,.25,1),filter .4s;transform-origin:50% 100%}
+.tank img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:16px;-webkit-mask:radial-gradient(75% 75% at 50% 55%,#000 60%,transparent 100%);mask:radial-gradient(75% 75% at 50% 55%,#000 60%,transparent 100%)}
+.tank:hover,.tank:focus-visible{transform:translateY(-18px) scale(1.12) rotateY(-8deg);z-index:3}
+.shelf:hover .tank:not(:hover){filter:brightness(.55)}
+.tank span{position:absolute;left:50%;bottom:-62px;transform:translateX(-50%);white-space:nowrap;text-align:center;font-size:13px;color:var(--mut);opacity:0;transition:opacity .3s}
+.tank span b{display:block;color:var(--cream);font:800 16px var(--h)}
+.tank:hover span,.tank:focus-visible span{opacity:1}
+.sfoot{display:flex;justify-content:space-between;margin-top:80px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--mut)}
+@media(max-width:760px){.shelf{justify-content:flex-start;overflow-x:auto;height:300px;padding-top:40px}.tank{flex:none;width:140px}.tank span{opacity:1;bottom:-56px}.sfoot{margin-top:70px}}
+
+/* builder */
+.build{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(20px,4vw,50px);align-items:start}
+.stage{position:sticky;top:90px;border-radius:28px;background:radial-gradient(90% 80% at 50% 30%,#1F4C31,#0A1C12 80%);border:1px solid var(--line);aspect-ratio:1;overflow:hidden}
+.stage .num{position:absolute;inset:auto 0 6% 0;text-align:center;font:900 clamp(120px,18vw,260px)/.8 var(--h);color:rgba(164,224,90,.12);pointer-events:none}
+.stage img.tk{position:absolute;left:50%;top:46%;width:72%;transform:translate(-50%,-50%);border-radius:20px;transition:opacity .4s;-webkit-mask:radial-gradient(70% 70% at 50% 50%,#000 62%,transparent 100%);mask:radial-gradient(70% 70% at 50% 50%,#000 62%,transparent 100%)}
+.chipsx{position:absolute;left:16px;right:16px;bottom:16px;display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
+.chipsx span{font:700 12.5px var(--b);background:rgba(7,19,13,.8);border:1px solid rgba(164,224,90,.35);padding:6px 10px;border-radius:99px;animation:pop .35s ease-out}
+@keyframes pop{from{transform:scale(.6);opacity:0}}
+.steps{display:grid;gap:22px}
+.step h3{font-size:22px;display:flex;gap:10px;align-items:center;margin-bottom:12px}
+.step h3 i{font:800 13px var(--b);font-style:normal;width:28px;height:28px;border-radius:50%;background:var(--lime);color:#0B1A10;display:grid;place-items:center}
+.opts{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px}
+.op{display:flex;gap:10px;align-items:center;text-align:left;padding:8px;border-radius:14px;border:1px solid var(--line);background:rgba(238,243,230,.03);transition:border-color .2s,background .2s}
+.op img{width:44px;height:44px;border-radius:10px;object-fit:cover;flex:none}
+.op b{display:block;font-size:13.5px;line-height:1.2}.op small{color:var(--mut);font-size:12.5px}
+.op[aria-pressed=true]{border-color:var(--lime);background:rgba(164,224,90,.1)}
+.tot{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding:18px 20px;border-radius:20px;background:var(--moss);border:1px solid rgba(164,224,90,.3)}
+.tot s{color:var(--mut);margin-right:8px}.tot strong{font:800 30px var(--h)}
+.tot small{display:block;color:var(--mut);font-size:13px}
+@media(max-width:900px){.build{grid-template-columns:1fr}.stage{position:relative;top:0}}
+
+/* plants strip */
+.pl{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 4px 16px;margin-top:30px}
+.pc{flex:0 0 clamp(200px,22vw,260px);scroll-snap-align:start;border-radius:22px;overflow:hidden;background:#0E2318;border:1px solid var(--line);transition:transform .3s}
+.pc:hover{transform:translateY(-6px) rotate(-1deg)}
+.pc img{width:100%;aspect-ratio:1;object-fit:cover}
+.pc div{padding:12px 14px 14px}.pc b{font:800 19px var(--h)}.pc p{font-size:13px;color:var(--mut);margin:2px 0 10px}
+.pc .rw{display:flex;justify-content:space-between;align-items:center;font-weight:800}
+.add{font:800 13px var(--b);padding:8px 14px;border-radius:999px;background:var(--lime);color:#0B1A10}
+.add.ghost{background:transparent;border:1px solid var(--line);color:var(--cream)}
+
+/* quiz + promise */
+.prom{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:40px}
+.prom div{padding:22px;border-radius:20px;background:#0E2318;border:1px solid var(--line)}
+.prom b{display:block;font:800 22px var(--h);color:var(--lime2)}.prom span{color:var(--mut);font-size:15px}
+.quiz{border-radius:28px;padding:clamp(26px,4vw,50px);background:radial-gradient(90% 120% at 90% 0%,#2C6B40,#10291B 60%);border:1px solid rgba(164,224,90,.3);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:30px;align-items:center}
+.quiz p{color:var(--mut);margin:10px 0 18px}
+.qbox{background:rgba(7,19,13,.55);border-radius:20px;padding:20px;border:1px solid var(--line);min-height:240px}
+.qbox h4{font:800 20px var(--h);margin-bottom:12px}
+.qbox .qo{display:grid;gap:8px}
+.qbox .qo button{text-align:left;padding:12px 14px;border-radius:12px;border:1px solid var(--line);font-weight:600}
+.qbox .qo button:hover{border-color:var(--lime);background:rgba(164,224,90,.08)}
+.qbox .pg{font-size:12px;color:var(--mut);margin-bottom:6px}
+.qres{display:flex;gap:14px;align-items:center}.qres img{width:110px;border-radius:14px}
+@media(max-width:860px){.prom{grid-template-columns:1fr}.quiz{grid-template-columns:1fr}}
+
+/* footer */
+footer{padding:0 12px 12px}
+.plate{position:relative;border-radius:28px 28px 0 0;padding:clamp(44px,6vw,84px) clamp(24px,5vw,72px);overflow:hidden;background:linear-gradient(120deg,#A4E05A,#7CC24A);color:#0B1A10}
+.plate h2{font-size:clamp(50px,7.5vw,120px);max-width:10em}.plate h2 em{color:#0B1A10}
+.plate p{margin:14px 0 22px;font-weight:600;max-width:52ch}
+.plate .hb .bt.l{background:#0B1A10;color:var(--lime)}.plate .hb .bt.l i{background:var(--lime);color:#0B1A10}
+.plate .bt.g{color:#0B1A10;border-color:rgba(11,26,16,.3);background:rgba(255,255,255,.25)}.plate .bt.g i{background:#0B1A10;color:var(--lime)}
+.bug{position:absolute;width:46px;height:46px;pointer-events:none;offset-rotate:auto 90deg;animation:crawl linear infinite}
+@keyframes crawl{to{offset-distance:100%}}
+.fl{background:#040B07;border-radius:0 0 28px 28px;padding:36px clamp(24px,5vw,72px) 26px;display:grid;grid-template-columns:1.4fr repeat(3,1fr);gap:24px;font-size:14.5px}
+.fl h4{font:800 13px var(--b);color:var(--lime);margin-bottom:10px;letter-spacing:.06em;text-transform:uppercase}
+.fl a{display:block;text-decoration:none;color:var(--mut);padding:2px 0}.fl a:hover{color:var(--lime)}
+.fl p{color:var(--mut)}
+.fl .cp{grid-column:1/-1;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;border-top:1px solid var(--line);padding-top:16px;font-size:13px;color:var(--mut)}
+@media(max-width:800px){.fl{grid-template-columns:1fr 1fr}}
+
+/* modal + cart */
+.mo{position:fixed;inset:0;z-index:120;background:rgba(3,8,5,.8);backdrop-filter:blur(10px);display:grid;place-items:center;opacity:0;visibility:hidden;transition:.3s;padding:16px}
+.mo.on{opacity:1;visibility:visible}
+.mcard{width:min(860px,100%);max-height:92svh;overflow:auto;background:var(--bg2);border:1px solid rgba(164,224,90,.3);border-radius:26px;display:grid;grid-template-columns:1fr 1fr;transform:translateY(20px) scale(.97);transition:transform .35s}
+.mo.on .mcard{transform:none}
+.mcard img{width:100%;height:100%;object-fit:cover;min-height:300px}
+.mcard .tx{padding:28px;position:relative}
+.mcard h3{font-size:36px}.mcard i.sci{display:block;color:var(--mut);margin:4px 0 14px}
+.mcard dl{display:grid;grid-template-columns:auto 1fr;gap:8px 16px;font-size:14.5px;margin-bottom:18px}.mcard dt{color:var(--mut)}
+.qty{display:flex;align-items:center;gap:8px;margin-bottom:16px}
+.qty button{width:38px;height:38px;border-radius:50%;border:1px solid var(--line);font-size:18px}.qty b{min-width:32px;text-align:center;font-size:18px}
+.mcard .x{position:absolute;top:14px;right:14px;width:40px;height:40px;border-radius:50%;background:rgba(238,243,230,.1);font-size:18px}
+@media(max-width:700px){.mcard{grid-template-columns:1fr}.mcard img{min-height:0;aspect-ratio:1}}
+.cart{position:fixed;top:0;right:0;bottom:0;z-index:130;width:min(420px,100%);background:var(--bg2);border-left:1px solid var(--line);transform:translateX(105%);transition:transform .45s cubic-bezier(.2,.75,.25,1);display:flex;flex-direction:column}
+.cart.on{transform:none}
+.cart header{display:flex;justify-content:space-between;align-items:center;padding:20px 22px;border-bottom:1px solid var(--line)}.cart header b{font:800 24px var(--h)}
+.cart ul{list-style:none;flex:1;overflow:auto;padding:6px 22px}
+.cart li{display:grid;grid-template-columns:50px minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.cart li img{width:50px;height:50px;border-radius:10px;object-fit:cover}.cart li b{display:block;font-size:14.5px}.cart li span{font-size:13px;color:var(--mut)}
+.cart li button{width:32px;height:32px;color:var(--mut)}
+.cart .em{display:block;color:var(--mut);text-align:center;padding:30px 0}
+.cart footer{all:unset;display:block;padding:18px 22px;border-top:1px solid var(--line)}
+.cart .tt{display:flex;justify-content:space-between;font-weight:800;font-size:19px;margin-bottom:12px}
+.cart .wa{display:flex;justify-content:center;gap:10px;background:#25D366;color:#053B1E;text-decoration:none;font-weight:800;padding:15px;border-radius:999px}
+.scrim{position:fixed;inset:0;z-index:125;background:rgba(0,0,0,.5);opacity:0;visibility:hidden;transition:.3s}.scrim.on{opacity:1;visibility:visible}
+.toast{position:fixed;left:50%;bottom:56px;z-index:200;transform:translate(-50%,20px);background:var(--lime);color:#0B1A10;font-weight:700;padding:12px 20px;border-radius:999px;opacity:0;visibility:hidden;transition:.3s}
+.toast.on{opacity:1;visibility:visible;transform:translate(-50%,0)}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<span class="hero-media" hidden data-thumb="https://images.unsplash.com/photo-1416879595882-3373a0480b5b?w=1200"></span>
+
+<nav class="nav" id="nav" aria-label="Main">
+ <a class="logo" href="#top"><img src="https://exoticterras.in/images/logo-jar.webp" alt="">Exotic<span>Terras</span></a>
+ <ul class="nl" id="nl"><li><a href="#top" data-s="top" class="on">Home</a></li><li><a href="#shop" data-s="shop">Shop</a></li><li><a href="#isopods" data-s="isopods">Isopods</a></li><li><a href="#tanks" data-s="tanks">Tanks</a></li><li><a href="#build" data-s="build">Build yours</a></li><li><a href="#plants" data-s="plants">Plants</a></li><li><a href="#quiz" data-s="quiz">Quiz</a></li></ul>
+ <button class="ic" type="button" id="cartB" aria-label="Open cart"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M5 8h14l-1 12H6L5 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><em id="cartN">0</em></button>
+ <button class="ic mb" type="button" id="mB" aria-label="Open menu" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 8h16M4 16h16"/></svg></button>
+</nav>
+<div class="sheet" id="sheet" role="dialog" aria-label="Menu"><button class="x" type="button" id="sX" aria-label="Close menu">✕</button><a href="#top">Home</a><a href="#shop">Shop</a><a href="#isopods">Isopods</a><a href="#tanks">Tanks</a><a href="#build">Build yours</a><a href="#plants">Plants</a><a href="#quiz">Quiz</a></div>
+
+<main id="main">
+<section class="hero full walk" id="top" aria-label="ExoticTerras">
+ <div class="pin">
+  <div class="ph p1" id="p1" role="img" aria-label="A glass house terrarium with moss, ferns and tiny mushrooms"></div>
+  <div class="ph p2" id="p2"><img src="https://exoticterras.in/images/customised-terrariums-showcase.jpg" alt="A shelf of custom terrariums in different glass shapes"></div>
+  <div class="sh" id="shd"></div>
+  <div class="h1w" id="h1w">
+   <div class="sc">Live nature</div>
+   <h1>Isopods, springtails and <em>terrariums</em> from Kerala</h1>
+   <p>Captive-bred cleanup crews, colourful morphs and made-to-order terrariums. Raised in Kerala, shipped live across India.</p>
+   <div class="hb"><a class="bt l" href="#isopods">Shop isopods<i>↗</i></a><a class="bt g" href="#build">Build a terrarium<i>↗</i></a></div>
+   <form class="pin-ck" id="pinf" onsubmit="return false"><label for="pin">Check delivery to your area</label><div><input id="pin" inputmode="numeric" maxlength="6" placeholder="Pin code"><button type="submit">Check</button></div><p id="pinr" aria-live="polite"></p></form>
+  </div>
+  <div class="h2w" id="h2w"><h2>Step <em>inside</em> the glass</h2><div class="stats"><div><b>33</b><span>things to grow a tiny world</span></div><div><b>14</b><span>isopod species and morphs</span></div><div><b>1 day</b><span>delivery across Kerala</span></div></div></div>
+  <span class="cue" id="cue">Scroll to step inside ↓</span>
+ </div>
+</section>
+
+<section class="sec" id="shop" aria-labelledby="sh">
+ <div class="wrap"><div class="eye">Shop by category</div><h2 id="sh">Six ways into a <em>tiny world</em></h2>
+  <div class="doors" id="doors"></div></div>
+</section>
+
+<section class="sec" id="isopods" aria-labelledby="ih" style="background:linear-gradient(#07130D,#0A1C12)">
+ <div class="wrap wh2"><div><div class="eye">Captive bred in Kerala</div><h2 id="ih">The isopod <em>wheel</em></h2></div><div><p>Fourteen species and morphs, from beginner-proof Powder Orange to rare Rubber Ducky. Drag the wheel, tap one to meet it.</p><div class="ctl"><button type="button" id="wp" aria-label="Previous">‹</button><button type="button" class="d" id="wpa" aria-label="Pause the wheel">❚❚</button><button type="button" id="wn" aria-label="Next">›</button></div></div></div>
+ <div class="wheel" id="wheel"><div class="drum" id="drum"></div></div>
+</section>
+
+<section class="sec" id="tanks" aria-labelledby="th">
+ <div class="wrap"><div class="eye">Glass &amp; accessories</div><h2 id="th">Pick a tank <em>off the shelf</em></h2>
+  <div class="shelfw"><div class="shelf" id="shelf"></div><div class="sfoot"><span>Point at a tank · tap for details</span><span>Hand-packed, shipped safe</span></div></div></div>
+</section>
+
+<section class="sec" id="build" aria-labelledby="bh" style="background:linear-gradient(#07130D,#0C1F15)">
+ <div class="wrap"><div class="eye">Made to order</div><h2 id="bh" style="margin-bottom:34px">Build your <em>terrarium</em></h2>
+  <div class="build">
+   <div class="stage" id="stage"><div class="num" id="bnum">01</div><img class="tk" id="btk" alt=""><div class="chipsx" id="bch"></div></div>
+   <div class="steps">
+    <div class="step"><h3><i>1</i>Choose the glass</h3><div class="opts" id="o1"></div></div>
+    <div class="step"><h3><i>2</i>Add plants</h3><div class="opts" id="o2"></div></div>
+    <div class="step"><h3><i>3</i>Add a cleanup crew</h3><div class="opts" id="o3"></div></div>
+    <div class="step"><h3><i>4</i>Finishing touch</h3><div class="opts" id="o4"></div></div>
+    <div class="tot"><div><small>Your terrarium kit · save 10%</small><s id="bs"></s><strong id="bp">₹0</strong></div><button class="bt l" type="button" id="badd">Add kit to cart<i>+</i></button></div>
+   </div>
+  </div></div>
+</section>
+
+<section class="sec" id="plants" aria-labelledby="plh">
+ <div class="wrap"><div class="eye">Live plants</div><h2 id="plh">Small plants, <em>big jungle</em></h2>
+  <div class="pl" id="pl"></div></div>
+</section>
+
+<section class="sec" id="quiz" aria-labelledby="qh" style="padding-top:20px">
+ <div class="wrap">
+  <div class="prom"><div><b>Live arrival</b><span>guaranteed on every isopod order</span></div><div><b>Captive bred</b><span>never wild-caught, no protected species</span></div><div><b>1-day delivery</b><span>in Kerala, fast across India</span></div></div>
+  <div class="quiz"><div><div class="eye">30 seconds</div><h2 id="qh" style="font-size:clamp(36px,4.4vw,60px)">Which isopod is <em>right</em> for you?</h2><p>Answer four quick questions and we’ll match you with a species for your experience, setup and budget.</p></div>
+   <div class="qbox" id="qbox" aria-live="polite"></div></div>
+ </div>
+</section>
+</main>
+
+<footer id="contact">
+ <div class="plate" id="plate">
+  <h2>Grow a tiny <em>world</em> at home.</h2>
+  <p>Follow @exoticterras on Instagram and our WhatsApp channel for restocks, new terrariums and member-only offers.</p>
+  <div class="hb"><a class="bt l" href="https://wa.me/919496770894?text=Hi%20ExoticTerras" target="_blank" rel="noopener">Chat on WhatsApp<i>↗</i></a><a class="bt g" href="https://www.instagram.com/exoticterras" target="_blank" rel="noopener">Follow on Instagram<i>↗</i></a></div>
+ </div>
+ <div class="fl">
+  <div><h4>ExoticTerras</h4><p>Captive-bred isopods, springtails, plants and terrariums from Kerala. We ship across India with careful packing.</p></div>
+  <div><h4>Shop</h4><a href="#isopods">Isopods</a><a href="#tanks">Terrariums &amp; tanks</a><a href="#plants">Plants</a><a href="#build">Custom terrarium</a></div>
+  <div><h4>Help</h4><a href="#quiz">Isopod quiz</a><a href="https://wa.me/919496770894" target="_blank" rel="noopener">WhatsApp us</a><a href="#top">Check delivery</a></div>
+  <div><h4>Follow</h4><a href="https://www.instagram.com/exoticterras" target="_blank" rel="noopener">Instagram</a><a href="https://exoticterras.in/" target="_blank" rel="noopener">Current website</a></div>
+  <div class="cp"><span>© ExoticTerras, Kerala · All animals are captive bred. Not for release into the wild.</span><span>3D redesign sample by Module Orbit</span></div>
+ </div>
+</footer>
+
+<div class="strip" aria-hidden="true"><div class="t" id="strip"></div></div>
+<div class="mo" id="mo" role="dialog" aria-label="Product details"><div class="mcard"><img id="mimg" alt=""><div class="tx"><button class="x" type="button" id="mx" aria-label="Close">✕</button><h3 id="mn"></h3><i class="sci" id="ms"></i><dl id="mdl"></dl><div class="qty"><button type="button" id="qm" aria-label="One less">−</button><b id="qv">1</b><button type="button" id="qp" aria-label="One more">+</button></div><div id="mact"></div></div></div></div>
+<div class="scrim" id="scrim"></div>
+<aside class="cart" id="cart" aria-label="Your cart" aria-hidden="true"><header><b>Your cart</b><button class="ic" type="button" id="cX" aria-label="Close cart">✕</button></header><ul id="cL"></ul><footer><div class="tt"><span>Total</span><span id="cT">₹0</span></div><a class="wa" id="cW" href="#" target="_blank" rel="noopener">Order on WhatsApp</a></footer></aside>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const IM = f => "https://exoticterras.in/images/" + f, R = n => "₹" + Math.round(n).toLocaleString("en-IN"), WA = "919496770894";
+const RM = matchMedia("(prefers-reduced-motion: reduce)").matches, clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+const tE = $("#toast"); let tt; function toast(m) { tE.textContent = m; tE.classList.add("on"); clearTimeout(tt); tt = setTimeout(() => tE.classList.remove("on"), 2200); }
+function prog(el) { const r = el.getBoundingClientRect(); return clamp(-r.top / (r.height - innerHeight), 0, 1); }
+
+// data (from the live shop)
+const ISO = [["Powder Orange", "Porcellionides pruinosus", 40, "po-poster.webp", "Easy", "in", "#E8892E"], ["Dairy Cow", "Porcellio laevis", 75, "dc-poster.webp", "Easy", "lo", "#D9D2C2"], ["Orange Dalmatian", "Porcellio laevis ‘Orange Dalmatian’", 80, "od-poster.webp", "Easy", "in", "#F0A040"], ["Magic Potion", "Armadillidium vulgare", 190, "mp-poster.webp", "Easy", "so", "#8E6BC8"], ["Dwarf White", "Trichorhina tomentosa", 60, "dw-poster.webp", "Easy", "lo", "#F2F0E8"], ["Rubber Ducky", "Cubaris sp.", 360, "rd-poster.webp", "Rare", "so", "#F2C94C"], ["Gestroi", "Armadillidium gestroi", 99, "ges-poster.webp", "Rare", "in", "#F2D04A"], ["Murina Papaya", "Cubaris murina ‘Papaya’", 60, "mpp-poster.webp", "Easy", "in", "#F29A4A"], ["Glacier", "Cubaris murina ‘Glacier’", 60, "gla-poster.webp", "Easy", "lo", "#CFE3EA"], ["Murina Orange", "Cubaris murina ‘Orange’", 60, "mor-poster.webp", "Easy", "lo", "#E9873A"], ["Sevilla", "Porcellio sp. ‘Sevilla’", 180, "sev-poster.webp", "Easy", "lo", "#C9A06A"], ["Zebra", "Armadillidium maculatum", 280, "zeb-poster.webp", "Rare", "lo", "#EDEDED"], ["Aganara", "Aganara madagascariensis", 90, "aga-poster.webp", "Moderate", "lo", "#B88A5A"], ["Peraccae", "Armadillidium peraccae", 80, "per-poster.webp", "New", "in", "#D7B46A"]];
+const TANKS = [["Black Frame Glass Tank", "Premium glass cube tank", "20 × 13 × 21 cm", 1699, "btank.jpg"], ["Geometric Glass Tank", "Faceted glass, black metal frame", "16 × 16 × 24 cm", 1899, "geo.jpg"], ["Hut Glass Tank", "Glass and metal house terrarium", "18 × 13 × 15 cm", 1399, "hut.jpg"], ["NatureCraft Glass Jar", "Cylindrical clear glass with lid", "10 × 10 × 10 cm", 329, "ncjar.jpg"], ["Bowl Terrarium", "Clear glass bowl with lid", "10 × 10 × 7 cm", 299, "bowl.jpg"]];
+const PLANTS = [["Ficus Pumila Minima", "Mini terrarium creeper", 299, "fpm.jpg"], ["Creeping Fig", "Trailing creeper", 79, "cfig.jpg"], ["Bumble Plant", "Compact, textured", 59, "bumble.jpg"], ["Selaginella", "Mini fern-like ground cover", 110, "sela.jpg"], ["Fittonia", "10 miniature varieties", 89, "fit.jpg"]];
+const CREW = [["White Springtails", "Terrarium culture", 349, "tsp-poster.webp"], ["Temperate Springtails", "Folsomia candida", 299, "tw.jpg"], ["Powder Orange × 10", "Beginner cleanup crew", 400, "po-poster.webp"], ["Dwarf White × 10", "Tiny, fast breeders", 600, "dw-poster.webp"]];
+const DECOR = [["Natural Driftwood", "Sized to your tank", 199, "driftwood-for-terrarium.jpg"], ["Buddha Miniature", "Antique bronze resin", 120, "buddha.jpg"], ["Bat Feeding Bowl", "With stairs", 59, "bat-feeder.jpg"], ["Airflow Vent 2 in", "Threaded cover and ring", 89, "vent-v2.jpg"]];
+const CATS = [["Isopods", "14 species and morphs", "Captive-bred cleanup crews and colourful morphs, from beginner to rare.", "categories/isopods.jpg", "#isopods"], ["Springtails", "2 cultures", "Tiny helpers that keep mould down in any bioactive tank.", "categories/springtails-white.webp", "#build"], ["Terrariums", "9 items", "Glass tanks, jars and made-to-order sealed terrariums.", "categories/terrariums.jpg", "#tanks"], ["Plants", "5 items", "Small-leaf plants that stay tiny under glass.", "categories/plants.jpg", "#plants"], ["Accessories", "2 items", "Feeding bowls, airflow vents and hides.", "bat-feeder.jpg", "#build"], ["Starter packs", "1 pack", "10 Powder Orange, springtails and food. Everything to begin.", "bpack.jpg", "#build"]];
+
+// cart
+const cart = [];
+function add(n, p, img, q = 1) { const f = cart.find(c => c.n === n); if (f) f.q += q; else cart.push({ n, p, img, q }); renderCart(); toast(`${n} added to your cart`); }
+function renderCart() { const n = cart.reduce((s, c) => s + c.q, 0), e = $("#cartN"); e.textContent = n; e.classList.toggle("on", n > 0);
+ $("#cL").innerHTML = cart.length ? cart.map((c, i) => `<li><img src="${IM(c.img)}" alt=""><div><b>${c.n}</b><span>${c.q} × ${R(c.p)}</span></div><button type="button" data-i="${i}" aria-label="Remove ${c.n}">✕</button></li>`).join("") : '<li class="em">Your cart is empty. Tap + on anything you like.</li>';
+ const t = cart.reduce((s, c) => s + c.p * c.q, 0); $("#cT").textContent = R(t);
+ $("#cW").href = `https://wa.me/${WA}?text=` + encodeURIComponent("Hi ExoticTerras, I'd like to order:\n" + cart.map(c => `• ${c.n} × ${c.q} (${R(c.p * c.q)})`).join("\n") + `\nTotal: ${R(t)}`); }
+$("#cL").onclick = e => { const b = e.target.closest("button[data-i]"); if (b) { cart.splice(+b.dataset.i, 1); renderCart(); } };
+const cartEl = $("#cart"), scrim = $("#scrim");
+function cartOpen(on) { cartEl.classList.toggle("on", on); scrim.classList.toggle("on", on); cartEl.setAttribute("aria-hidden", !on); if (on) $("#cX").focus(); }
+$("#cartB").onclick = () => cartOpen(true); $("#cX").onclick = () => cartOpen(false); scrim.onclick = () => cartOpen(false); renderCart();
+
+// nav
+const nav = $("#nav"), sheet = $("#sheet"); let ly = 0;
+function menu(on) { sheet.classList.toggle("on", on); $("#mB").setAttribute("aria-expanded", on); if (on) $("#sX").focus(); }
+$("#mB").onclick = () => menu(true); $("#sX").onclick = () => menu(false); $$("#sheet a").forEach(a => a.onclick = () => menu(false));
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) $$("#nl a").forEach(a => a.classList.toggle("on", a.dataset.s === e.target.id)); }), { rootMargin: "-45% 0px -50% 0px" });
+$$("main>section").forEach(s => io.observe(s));
+addEventListener("scroll", () => { const y = scrollY; nav.classList.toggle("hide", y > ly && y > 400 && !sheet.classList.contains("on")); ly = y; }, { passive: true });
+$("#strip").innerHTML = [["1-day delivery", "across Kerala"], ["Live arrival", "guaranteed on isopods"], ["Captive bred", "never wild-caught"], ["Made to order", "custom sealed terrariums"], ["Fast shipping", "all over India"]].map(([a, b]) => `<span><b>${a}</b>${b}</span>`).join("").repeat(4);
+
+// pin
+$("#pinf").addEventListener("submit", () => { const v = $("#pin").value.trim(), r = $("#pinr");
+ if (!/^\d{6}$/.test(v)) { r.textContent = "Enter a 6-digit pin code."; return; }
+ r.textContent = /^6[789]/.test(v) ? "Kerala pin: 1-day delivery. Live arrival guaranteed." : "We deliver here in 2 to 5 days, packed for the journey."; });
+
+// walk-in
+const walk = $("#top"), p1 = $("#p1"), p2 = $("#p2"), h1w = $("#h1w"), h2w = $("#h2w"), shd = $("#shd"), cue = $("#cue");
+function walkF() { const p = prog(walk), a = clamp(p / .6, 0, 1), b = clamp((p - .45) / .3, 0, 1);
+ p1.style.transform = `scale(${1 + a * 1.6})`; p1.style.transformOrigin = "62% 55%"; p1.style.opacity = 1 - b;
+ p2.style.opacity = b; p2.firstElementChild.style.transform = `translate(-50%,-50%) scale(${.8 + b * .2}) rotateX(${(1 - b) * 20}deg)`;
+ h1w.style.opacity = 1 - clamp(p / .22, 0, 1); h1w.style.transform = `translateY(calc(-50% - ${p * 160}px))`;
+ shd.style.opacity = 1 - b * .7; cue.style.opacity = 1 - clamp(p / .1, 0, 1);
+ const c = clamp((p - .66) / .2, 0, 1); h2w.style.opacity = c; h2w.style.transform = `translateY(${(1 - c) * 40}px)`; }
+
+// doors
+$("#doors").innerHTML = CATS.map(([t, c, d, im, h], i) => `<button type="button" class="door${i === 0 ? " on" : ""}" aria-expanded="${i === 0}"><img src="${IM(im)}" alt="" loading="lazy"><span class="lab">${t}</span><div class="in"><small>${c}</small><h3>${t}</h3><p>${d}</p><a class="bt l" href="${h}">Shop ${t.toLowerCase()}<i>↗</i></a></div></button>`).join("");
+const doors = $$(".door"); function door(d) { doors.forEach(x => { x.classList.toggle("on", x === d); x.setAttribute("aria-expanded", x === d); }); }
+doors.forEach(d => { d.addEventListener("click", () => door(d)); d.addEventListener("mouseenter", () => { if (innerWidth > 820) door(d); }); });
+
+// isopod wheel
+const ST = { in: ["In stock", ""], lo: ["Only a few left", "lo"], so: ["Sold out", "so"] };
+const drum = $("#drum"), N = ISO.length, step = 360 / N;
+drum.innerHTML = ISO.map(([n, s, p, im, care, st], i) => `<button type="button" class="ic3" data-i="${i}" aria-label="${n}, ${R(p)}, ${ST[st][0]}"><span class="tg">${care}</span><img src="${IM(im)}" alt="" loading="lazy" draggable="false"><div class="tx"><b>${n}</b><i>${s}</i><div class="rw"><span>${R(p)}</span><span class="st ${ST[st][1]}">${ST[st][0]}</span></div></div></button>`).join("");
+const ics = $$(".ic3", drum); let ang = 0, spin = !RM, dragX = null, moved = 0;
+function rad() { return innerWidth < 700 ? 440 : 640; }
+function place() { ics.forEach((c, i) => c.style.transform = `rotateY(${i * step}deg) translateZ(${rad()}px)`); } place(); addEventListener("resize", place);
+function wheelF() { if (dragX === null && spin) ang -= .05; drum.style.transform = `translateZ(${-rad()}px) rotateY(${ang}deg)`; }
+const wh = $("#wheel"); wh.addEventListener("pointerdown", e => { dragX = e.clientX; moved = 0; });
+addEventListener("pointermove", e => { if (dragX === null) return; const d = e.clientX - dragX; dragX = e.clientX; moved += Math.abs(d); ang += d * .2; });
+addEventListener("pointerup", () => dragX = null);
+$("#wp").onclick = () => ang = Math.round(ang / step) * step + step; $("#wn").onclick = () => ang = Math.round(ang / step) * step - step;
+$("#wpa").onclick = () => { spin = !spin; $("#wpa").textContent = spin ? "❚❚" : "▶"; $("#wpa").setAttribute("aria-label", spin ? "Pause the wheel" : "Play the wheel"); };
+ics.forEach(c => c.addEventListener("click", () => { if (moved > 8) return; const [n, s, p, im, care, st] = ISO[+c.dataset.i];
+ openM({ n, s, p, im, dl: [["Care", care === "New" ? "Easy" : care], ["Stock", ST[st][0]], ["Sold as", "per piece"], ["Delivery", "Live arrival guaranteed"]], so: st === "so" }); }));
+
+// modal
+const mo = $("#mo"); let mq = 1, mcur = null, lastF;
+function openM(o) { lastF = document.activeElement; mcur = o; mq = 1; $("#qv").textContent = 1; $("#mimg").src = IM(o.im); $("#mimg").alt = o.n; $("#mn").textContent = o.n; $("#ms").textContent = o.s;
+ $("#mdl").innerHTML = [["Price", R(o.p)], ...o.dl].map(([a, b]) => `<dt>${a}</dt><dd>${b}</dd>`).join("");
+ $("#mact").innerHTML = o.so ? `<a class="bt g" href="https://wa.me/${WA}?text=${encodeURIComponent(`Hi ExoticTerras, please tell me when ${o.n} is back in stock.`)}" target="_blank" rel="noopener">Notify me on WhatsApp<i>↗</i></a>` : `<button class="bt l" type="button" id="madd">Add to cart<i>+</i></button>`;
+ $(".qty").style.display = o.so ? "none" : "flex"; const ma = $("#madd"); if (ma) ma.onclick = () => { add(o.n, o.p, o.im, mq); closeM(); };
+ mo.classList.add("on"); $("#mx").focus(); }
+function closeM() { mo.classList.remove("on"); if (lastF) lastF.focus(); }
+$("#mx").onclick = closeM; mo.addEventListener("click", e => { if (e.target === mo) closeM(); });
+$("#qm").onclick = () => { mq = Math.max(1, mq - 1); $("#qv").textContent = mq; }; $("#qp").onclick = () => { mq++; $("#qv").textContent = mq; };
+addEventListener("keydown", e => { if (e.key === "Escape") { closeM(); cartOpen(false); menu(false); } });
+
+// shelf
+$("#shelf").innerHTML = TANKS.map(([n, d, sz, p, im], i) => `<button type="button" class="tank" data-i="${i}" aria-label="${n}, ${R(p)}"><img src="${IM(im)}" alt="" loading="lazy"><span><b>${n}</b>${R(p)} · ${sz}</span></button>`).join("");
+$$(".tank").forEach(t => t.addEventListener("click", () => { const [n, d, sz, p, im] = TANKS[+t.dataset.i]; openM({ n, s: d, p, im, dl: [["Size", sz], ["Stock", "In stock"], ["Packing", "Bubble-wrapped, boxed"]] }); }));
+
+// builder
+const sel = { o1: 0, o2: new Set([0, 3]), o3: new Set([0]), o4: new Set() };
+function opt(id, list, multi) { $("#" + id).innerHTML = list.map(([n, d, p, im], i) => `<button type="button" class="op" data-i="${i}" aria-pressed="false"><img src="${IM(im)}" alt="" loading="lazy"><span><b>${n}</b><small>${R(p)}</small></span></button>`).join("");
+ $("#" + id).onclick = e => { const b = e.target.closest(".op"); if (!b) return; const i = +b.dataset.i; if (multi) { sel[id].has(i) ? sel[id].delete(i) : sel[id].add(i); } else sel[id] = i; buildR(); }; }
+const TK = TANKS.map(([n, d, sz, p, im]) => [n, sz, p, im]);
+opt("o1", TK, false); opt("o2", PLANTS, true); opt("o3", CREW, true); opt("o4", DECOR, true);
+function buildR() { const t = TK[sel.o1]; const img = $("#btk"); img.style.opacity = 0; setTimeout(() => { img.src = IM(t[3]); img.alt = t[0]; img.style.opacity = 1; }, 150);
+ $$("#o1 .op").forEach((b, i) => b.setAttribute("aria-pressed", i === sel.o1));
+ [["o2", PLANTS], ["o3", CREW], ["o4", DECOR]].forEach(([id]) => $$(`#${id} .op`).forEach((b, i) => b.setAttribute("aria-pressed", sel[id].has(i))));
+ const items = [t, ...[...sel.o2].map(i => PLANTS[i]), ...[...sel.o3].map(i => CREW[i]), ...[...sel.o4].map(i => DECOR[i])];
+ const tot = items.reduce((s, x) => s + x[2], 0); $("#bs").textContent = R(tot); $("#bp").textContent = R(tot * .9);
+ $("#bnum").textContent = String(items.length).padStart(2, "0");
+ $("#bch").innerHTML = items.slice(1).map(x => `<span>${x[0]}</span>`).join("");
+ $("#badd").onclick = () => add(`Terrarium kit: ${t[0]} + ${items.length - 1} items`, tot * .9, t[3]); }
+buildR();
+
+// plants
+$("#pl").innerHTML = [...PLANTS, ["Beginner isopod pack", "10 Powder Orange + springtails + food", 599, "bpack.jpg"], ["Custom closed terrarium", "Sealed glass, made to your design", 0, "customised-terrariums-showcase.jpg"]].map(([n, d, p, im], i) => `<article class="pc"><img src="${IM(im)}" alt="${n}" loading="lazy"><div><b>${n}</b><p>${d}</p><div class="rw"><span>${p ? R(p) : "Price on enquiry"}</span>${p ? `<button type="button" class="add" data-n="${n}" data-p="${p}" data-im="${im}">+ Add</button>` : `<a class="add ghost" href="https://wa.me/${WA}?text=${encodeURIComponent("Hi ExoticTerras, I'd like a price for a custom closed terrarium.")}" target="_blank" rel="noopener">Enquire</a>`}</div></div></article>`).join("");
+$("#pl").onclick = e => { const b = e.target.closest("button.add"); if (b) add(b.dataset.n, +b.dataset.p, b.dataset.im); };
+
+// quiz
+const Q = [["Have you kept isopods before?", ["Never, I’m new", "A few times", "Yes, I breed them"]], ["What is the setup for?", ["A cleanup crew for a terrarium", "A pet colony to watch", "A bioactive reptile tank"]], ["How humid is your room?", ["Normal Kerala room", "AC room, quite dry", "Not sure"]], ["Your budget per isopod?", ["Under ₹60", "₹60 to ₹150", "I want something rare"]]];
+let qi = 0, sc = [];
+function quiz() { const b = $("#qbox");
+ if (qi < Q.length) { b.innerHTML = `<div class="pg">Question ${qi + 1} of 4</div><h4>${Q[qi][0]}</h4><div class="qo">${Q[qi][1].map((o, k) => `<button type="button" data-k="${k}">${o}</button>`).join("")}</div>`; $$("button", b).forEach(x => x.onclick = () => { sc.push(+x.dataset.k); qi++; quiz(); }); return; }
+ let pick = 0; if (sc[3] === 2 && sc[0] > 0) pick = 6; else if (sc[3] === 1) pick = sc[2] === 1 ? 1 : 2; else if (sc[1] === 0) pick = sc[2] === 1 ? 4 : 0; else pick = 7;
+ const [n, s, p, im] = ISO[pick];
+ b.innerHTML = `<div class="pg">Your match</div><div class="qres"><img src="${IM(im)}" alt="${n}"><div><h4>${n}</h4><p style="color:var(--mut);font-size:14px;margin:0 0 10px"><i>${s}</i> · ${R(p)} each</p><button class="add" type="button" id="qadd">+ Add 10 to cart</button> <button class="add ghost" type="button" id="qre">Retake</button></div></div>`;
+ $("#qadd").onclick = () => add(n, p, im, 10); $("#qre").onclick = () => { qi = 0; sc = []; quiz(); }; }
+quiz();
+
+function frame() { walkF(); wheelF(); requestAnimationFrame(frame); } requestAnimationFrame(frame);
+</script>
+</body>
+</html>
