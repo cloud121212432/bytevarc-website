@@ -62,6 +62,8 @@ section{position:relative}
 @keyframes pop{to{transform:scale(1)}}
 @keyframes throw{from{opacity:0;transform:translateY(-30px) scaleY(1.7)}to{opacity:1;transform:none}}
 @keyframes stamp{to{transform:scale(1);opacity:1}}
+#introcloth{position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none}
+#open.covered{background:transparent}
 #open .cloth{position:absolute;inset:-4% -2%;z-index:2;transform:translateY(-110%) rotate(-2deg);transform-origin:50% 0}
 #open .cloth canvas{width:100%;height:100%;display:block}
 #open .cloth::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,rgba(0,0,0,.34) 0,rgba(255,255,255,.12) 3.2vw,rgba(0,0,0,.06) 5.4vw,rgba(0,0,0,.38) 7.6vw);mix-blend-mode:multiply}
@@ -337,13 +339,7 @@ footer .note{margin-top:30px;font-size:13px;color:#d7bfa8;max-width:70ch}
 <body>
 <div id="open" aria-hidden="true">
  <svg class="wave" viewBox="0 0 1000 240" preserveAspectRatio="none"><path d="M0 150 C120 150 170 80 260 110 S420 200 500 120 S700 40 780 120 S920 170 1000 110"/></svg>
- <div class="cloth"><canvas id="opencloth"></canvas></div>
- <svg class="band" viewBox="0 0 1200 300" preserveAspectRatio="none">
-  <defs><linearGradient id="bg1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7a4f12"/><stop offset=".25" stop-color="#f6d98a"/><stop offset=".5" stop-color="#c28a2c"/><stop offset=".55" stop-color="#5e0f1c"/><stop offset=".85" stop-color="#5e0f1c"/><stop offset=".9" stop-color="#f6d98a"/><stop offset="1" stop-color="#7a4f12"/></linearGradient>
-  <path id="bp" d="M-20 150 C200 40 420 250 640 160 S1000 40 1220 120"/></defs>
-  <path d="M-20 150 C200 40 420 250 640 160 S1000 40 1220 120" stroke="url(#bg1)" stroke-width="96" fill="none"/>
-  <text font-family="Cinzel,serif" font-weight="700" font-size="32" fill="#f3d58c" letter-spacing="4"><textPath href="#bp" startOffset="2%">PONNILA ✦ പൊന്നില ✦ PONNILA ✦ ESTD 1968 ✦ PONNILA ✦ പൊന്നില ✦ PONNILA</textPath></text>
- </svg>
+ <canvas id="introcloth" aria-hidden="true"></canvas>
  <svg class="crest" viewBox="0 0 400 200">
   <defs><linearGradient id="cg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a3203a"/><stop offset="1" stop-color="#6e1222"/></linearGradient></defs>
   <path class="fill" d="M62 12 H338 Q348 42 388 52 V108 Q348 118 338 148 H62 Q52 118 12 108 V52 Q52 42 62 12 Z"/>
@@ -502,22 +498,16 @@ var S=[{n:"Kumkum Kanjivaram",ml:"കുങ്കുമ കാഞ്ചീപു
 /* ----- opening ----- */
 var open=document.getElementById("open"),done=false;
 function paisley(g,x,y,s,r){g.save();g.translate(x,y);g.rotate(r);g.scale(s,s);g.beginPath();g.moveTo(0,12);g.bezierCurveTo(-12,10,-12,-8,0,-10);g.bezierCurveTo(10,-11,12,-2,6,4);g.bezierCurveTo(3,7,6,13,10,14);g.bezierCurveTo(6,16,3,14,0,12);g.fill();g.restore()}
-function drawCloth(){var c=document.getElementById("opencloth");if(!c)return;var W=c.width=Math.min(1600,innerWidth*1.2),H=c.height=Math.min(1100,innerHeight*1.2),g=c.getContext("2d");
- var rg=g.createRadialGradient(W/2,H*.35,40,W/2,H/2,W*.75);rg.addColorStop(0,"#d8253e");rg.addColorStop(.55,"#a3172e");rg.addColorStop(1,"#5e0c1a");g.fillStyle=rg;g.fillRect(0,0,W,H);
- g.fillStyle="#e2b65c";for(var y=60,r=0;y<H*.82;y+=70,r++)for(var x=30+(r%2)*40;x<W;x+=80)paisley(g,x,y,.9,.3);
- [[0,W*.17],[W*.83,W]].forEach(function(p){var gr=g.createLinearGradient(p[0],0,p[1],0);gr.addColorStop(0,"#8a5a14");gr.addColorStop(.5,"#e2b65c");gr.addColorStop(1,"#8a5a14");g.fillStyle=gr;g.fillRect(p[0],0,p[1]-p[0],H);g.fillStyle="rgba(120,20,30,.55)";for(var yy=10;yy<H;yy+=58)paisley(g,(p[0]+p[1])/2,yy,2.6,p[0]?Math.PI:0)});
- var by=H*.84,bg=g.createLinearGradient(0,by,0,H);bg.addColorStop(0,"#7a4f12");bg.addColorStop(.3,"#f6d98a");bg.addColorStop(.6,"#c28a2c");bg.addColorStop(1,"#7a4f12");g.fillStyle=bg;g.fillRect(0,by,W,H-by);
- g.fillStyle="#8e1b2c";for(var bx=0;bx<W;bx+=44){g.beginPath();g.moveTo(bx,by+14);g.lineTo(bx+22,by+40);g.lineTo(bx+44,by+14);g.fill()}}
-function finishOpen(){if(done)return;done=true;open.classList.add("drop");setTimeout(function(){open.classList.add("gone")},900);setTimeout(function(){open.remove()},1600)}
+function finishOpen(){if(done)return;done=true;open.classList.add("drop");window.__dropNow=1;if(window.__intro){window.__intro.drop(function(){window.__reveal&&window.__reveal()})}else{setTimeout(function(){window.__reveal&&window.__reveal()},400)}setTimeout(function(){open.classList.add("gone")},1300);setTimeout(function(){open.remove()},1900)}
 var seen=false;try{seen=sessionStorage.getItem("pn_seen")}catch(e){}
 if(RM||seen){open.remove();done=true}
 else{try{sessionStorage.setItem("pn_seen","1")}catch(e){}
- drawCloth();document.body.style.overflow="hidden";
+ document.body.style.overflow="hidden";
  var ready=false,minT=false;window.addEventListener("drape-ready",function(){ready=true;if(minT)go()});
  function go(){document.body.style.overflow="";finishOpen()}
  setTimeout(function(){var y=document.querySelector("#open .yr"),v=1900,iv=setInterval(function(){v+=4;if(v>=1968){v=1968;clearInterval(iv)}if(y)y.textContent=v},30)},2550);
- setTimeout(function(){open.classList.add("fall")},3150);
- setTimeout(function(){minT=true;if(ready)go()},4700);
+ setTimeout(function(){open.classList.add("fall");window.__fallNow=1;if(window.__intro)window.__intro.fall(function(){open.classList.add("covered")});else open.classList.add("covered")},3000);
+ setTimeout(function(){minT=true;if(ready)go()},4900);
  setTimeout(go,7500);
  document.getElementById("skip").onclick=go}
 
