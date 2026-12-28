@@ -400,7 +400,7 @@ footer{background:var(--ink);color:#fff;overflow:hidden;padding-top:70px}
 <div class="bar">
 <div><h1 id="h1">Websites that bring you customers on WhatsApp.</h1><p id="hDesc">Clean, fast websites for Kerala businesses, so people who find you on Google can message you in one tap.</p></div>
 <div class="picks" id="picks" role="group" aria-label="What we build"></div>
-<div class="r"><span class="pr" id="hPr">₹4,999<small> first year</small></span><div class="cta"><a class="btn m" href="https://wa.me/919496770894?text=Hi%20Module%20Orbit%2C%20I%20want%20a%20website%20for%20my%20business.">Chat on WhatsApp</a><a class="btn o" href="#samples">See websites</a></div></div>
+<div class="r"><span class="pr" id="hPr">₹4,999<small> first year</small></span><div class="cta"><a class="btn m" id="hWa" href="https://wa.me/919496770894?text=Hi%20Module%20Orbit%2C%20I%20want%20a%20website%20for%20my%20business.">Chat on WhatsApp</a><a class="btn o" id="hSee" href="#samples">See websites</a></div></div>
 </div>
 </section>
 
@@ -515,17 +515,19 @@ function toast(t) { const e = $("#toast"); e.textContent = t; e.classList.add("o
 // ---------- hero: one module at a time ----------
 const H = [
   ["Websites", "WEBSITES", "#5B3DF5", "#2A1696", "Clean, fast websites for Kerala businesses, so people who find you on Google can message you in one tap.", "₹4,999<small> first year</small>"],
-  ["Apps", "APPS", "#F26B21", "#8F3207", "QR ordering, slot booking, token queues, fee tracking. Ready-made apps that take work off your counter.", "Ask<small> for your price</small>"],
+  ["Apps", "APPS", "#F26B21", "#8F3207", "QR ordering, slot booking, token queues and fee tracking. Ready to use from day one, no app store needed.", "Ask<small> for your price</small>"],
   ["Cloud", "CLOUD", "#2A4BDB", "#0B1550", "Hosting, backups, monitoring and DevOps from an engineer who runs cloud for banks. Your site stays up.", "From ₹417<small> a month</small>"],
 ];
-// headline: words rise in, "WhatsApp" gets a hand-drawn underline
-(() => {
-  const words = "Websites that bring you customers on WhatsApp.".split(" ");
-  $("#h1").innerHTML = words.map((w, i) => w.startsWith("WhatsApp")
-    ? `<span class="w"><span class="hl" style="--i:${i}">WhatsApp<svg viewBox="0 0 100 12" preserveAspectRatio="none" aria-hidden="true"><path d="M2 9 C 25 2, 55 2, 98 7"/></svg></span></span>.`
+// headline per slide: words rise in, the key word gets a hand-drawn underline
+const HL = [["Websites that bring you customers on WhatsApp.", "WhatsApp"], ["Apps that take work off your counter.", "counter"], ["Cloud that keeps your business online, always.", "online,"]];
+function setHead(k) {
+  const [t, key] = HL[k], words = t.split(" ");
+  $("#h1").innerHTML = words.map((w, i) => w.replace(/[.,]$/, "") === key.replace(/[.,]$/, "")
+    ? `<span class="w"><span class="hl" style="--i:${i}">${key.replace(/[.,]$/, "")}<svg viewBox="0 0 100 12" preserveAspectRatio="none" aria-hidden="true"><path d="M2 9 C 25 2, 55 2, 98 7"/></svg></span></span>${w.slice(key.replace(/[.,]$/, "").length)} `
     : `<span class="w"><span style="--i:${i}">${w}</span></span> `).join("");
-  $("#h1").setAttribute("aria-label", "Websites that bring you customers on WhatsApp.");
-})();
+  $("#h1").setAttribute("aria-label", t);
+}
+setHead(0);
 $("#stars").innerHTML = Array.from({ length: 40 }, () => `<i style="left:${Math.random() * 100}%;top:${Math.random() * 100}%;animation-delay:${Math.random() * 3}s;transform:scale(${.4 + Math.random()})"></i>`).join("");
 let hi = 0, ht;
 const scr = [...document.querySelectorAll(".scr>div")];
@@ -543,6 +545,10 @@ function hero(i) {
   document.documentElement.style.setProperty("--bg", c1); document.documentElement.style.setProperty("--bg2", c2);
   document.querySelector('meta[name="theme-color"]').content = c1;
   bigWord(w);
+  if ($("#h1").getAttribute("aria-label") !== HL[hi][0]) setHead(hi);
+  const see = [["#samples", "See websites", "a website"], ["/apps", "See apps", "an app"], ["/cloud", "See cloud plans", "cloud hosting"]][hi];
+  $("#hSee").href = see[0]; $("#hSee").textContent = see[1];
+  $("#hWa").href = "https://wa.me/919496770894?text=" + encodeURIComponent("Hi Module Orbit, I want " + see[2] + " for my business.");
   const p = $("#hDesc"); p.style.opacity = 0; setTimeout(() => { p.textContent = d; p.style.opacity = 1; }, 250);
   $("#hPr").innerHTML = pr;
   scr.forEach((s, k) => s.classList.toggle("on", k === hi));
