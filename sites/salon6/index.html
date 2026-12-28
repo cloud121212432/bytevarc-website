@@ -51,7 +51,7 @@ nav a{text-decoration:none;opacity:.85}nav a:hover{opacity:1;color:var(--violet)
 .looks button[aria-pressed="true"]{background:var(--violet);border-color:var(--violet);color:#fff}
 .hero .cta{display:flex;gap:12px;flex-wrap:wrap}
 /* stage */
-.stage3{position:absolute;right:4%;top:50%;width:min(520px,40vw);height:min(720px,84vh);transform:translateY(-50%);perspective:1300px;z-index:2}
+.stage3{position:absolute;right:max(30px,calc((100vw - 1200px)/2 + 10px));top:calc(50% + 30px);width:min(560px,42vw);height:min(740px,82vh);transform:translateY(-50%);perspective:1300px;z-index:2}
 .vanity{position:absolute;inset:0;transform-style:preserve-3d;transform:rotateY(calc(-8deg + var(--mx)*10deg)) rotateX(calc(var(--my)*-6deg)) translateY(calc(var(--p)*-60px)) scale(calc(1 + var(--p)*.08));transition:transform .5s cubic-bezier(.2,.8,.2,1)}
 .mirror{position:absolute;left:8%;right:8%;top:0;bottom:15%;border-radius:999px 999px 26px 26px;padding:18px;background:linear-gradient(140deg,#f8e2b0,#c99a4e 30%,#f6dca4 52%,#a87632 78%,#efd08f);box-shadow:0 50px 80px -30px rgba(42,18,56,.55),inset 0 0 0 2px rgba(255,255,255,.4)}
 .glass{position:relative;width:100%;height:100%;border-radius:999px 999px 14px 14px;overflow:hidden;background:#e8dcef;box-shadow:inset 0 0 0 3px rgba(122,79,18,.35),inset 0 10px 40px rgba(0,0,0,.25)}
@@ -77,12 +77,12 @@ nav a{text-decoration:none;opacity:.85}nav a:hover{opacity:1;color:var(--violet)
 @media(max-width:900px){
  .hero{height:170vh}
  .hero .copy{top:76px;transform:translateY(calc(var(--p)*-120px))}
- .hero h1{font-size:clamp(40px,11vw,58px);max-width:none}
+ .hero h1{font-size:clamp(32px,9.2vw,56px);max-width:none;white-space:nowrap}
  .hero .mlline{margin:8px 0 12px;font-size:16px}
  .looks{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -24px 0;padding:0 24px 4px}.looks::-webkit-scrollbar{display:none}
  .looks button{flex:none;padding:7px 13px;font-size:13px}
  .hero .cta{display:none}
- .stage3{left:50%;right:auto;top:auto;bottom:2vh;width:min(330px,80vw);height:min(470px,55vh);transform:translateX(-50%)}
+ .stage3{left:50%;right:auto;top:290px;bottom:4vh;width:min(340px,84vw);height:auto;transform:translateX(-50%)}
  .mirror{padding:12px}
  .bulb{width:15px;height:15px;margin:-7.5px}
  .p1{width:78px;left:-16%}.p2{width:52px;right:-12%}.p3{width:84px;right:-18%;top:56%}.p4{width:44px}.p5{width:48px}.p6{width:40px}
