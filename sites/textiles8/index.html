@@ -537,8 +537,8 @@ footer .note{margin-top:30px;font-size:13px;color:#d7bfa8;max-width:70ch}
 <script>
 /* brand wordmark follows the page title, so a "Try with my details" preview shows the visitor's shop name */
 (function(){var BN=document.title.split(",")[0].trim(),SH=(BN.replace(/\s+silks?$/i,"")||BN).toUpperCase();window.__brand=SH;if(SH==="PONNILA")return;
-var c=document.querySelector(".menu .crest");if(c)c.textContent=SH;
-var w=document.querySelector("#open .crest .w");if(w){w.innerHTML=SH.split("").map(function(ch,i){return '<tspan style="animation-delay:'+(2.05+i*.07).toFixed(2)+'s">'+ch.replace(/[<&]/g,"")+'</tspan>'}).join("");if(SH.length>8)w.style.fontSize=Math.round(58*8/SH.length)+"px"}
+var c=document.querySelector(".menu .crest");if(c)c.textContent=SH;if(c&&SH.length>12){c.style.fontSize=Math.max(10,Math.round(15*12/SH.length))+"px";c.style.letterSpacing=".03em"}
+var w=document.querySelector("#open .crest .w");if(w){w.innerHTML=SH.split("").map(function(ch,i){return '<tspan style="animation-delay:'+(2.05+i*.07).toFixed(2)+'s">'+ch.replace(/[<&]/g,"")+'</tspan>'}).join("");if(SH.length>8){w.style.fontSize=Math.max(22,Math.round(58*8/SH.length))+"px";w.setAttribute("textLength","320");w.setAttribute("lengthAdjust","spacingAndGlyphs")}}
 var ml=document.querySelector("footer .ml");if(ml)ml.style.display="none";
 [].forEach.call(document.querySelectorAll("footer text.nm,footer text.st"),function(t){t.textContent=SH;if(SH.length>7)t.style.fontSize=Math.round(178*7/SH.length)+"px"})})();
 </script>
