@@ -256,9 +256,10 @@ footer{padding:20px 0 40px}
 
 /* ---------- phone layout, matched to the source video ---------- */
 @media(max-width:900px){
- .menu{top:44px!important;bottom:auto;left:10px;right:10px;transform:none;padding:5px;justify-content:flex-start}
- .menu.up{top:10px!important}
- .menu.hide{transform:translateY(-170%)}
+ .menu,.menu.up,.menu.hide{top:10px!important;bottom:auto;left:10px;right:10px;transform:none!important;opacity:1!important;padding:5px;justify-content:flex-start;transition:none}
+ .band{position:fixed;left:0;right:0;bottom:0;z-index:60;padding:6px 0;font-size:11px}
+ .scrollhint{bottom:40px}
+ footer{padding-bottom:56px}
  .menu>.pill{display:none}.menu .ic{margin-left:auto}
  .sec{padding:70px 0}
  h2{font-size:32px}
@@ -454,7 +455,7 @@ else{try{sessionStorage.setItem("my_seen","1")}catch(e){}
 /* ----- band + menu ----- */
 document.getElementById("bandt").innerHTML=("PURE ZARI &nbsp;✦&nbsp; HANDWOVEN &nbsp;✦&nbsp; TEMPLE BORDERS &nbsp;✦&nbsp; BRIDAL SILK &nbsp;✦&nbsp; KANCHIPURAM &nbsp;✦&nbsp; KASAVU &nbsp;✦&nbsp; ROUND WEST, THRISSUR &nbsp;✦&nbsp; ").repeat(6);
 var menu=document.getElementById("menu"),links=[].slice.call(document.querySelectorAll("#links a")),lastY=0;
-addEventListener("scroll",function(){var y=scrollY;menu.classList.toggle("up",y>40);if(y<80)menu.classList.remove("hide");else if(y>lastY+8)menu.classList.add("hide");else if(y<lastY-8)menu.classList.remove("hide");lastY=y;
+addEventListener("scroll",function(){var y=scrollY;if(!small()){menu.classList.toggle("up",y>40);if(y<80)menu.classList.remove("hide");else if(y>lastY+8)menu.classList.add("hide");else if(y<lastY-8)menu.classList.remove("hide");}lastY=y;
  var mid=innerHeight/2,best=links[0];links.forEach(function(a){var s=document.querySelector(a.getAttribute("href"));if(s&&s.getBoundingClientRect().top<mid)best=a});links.forEach(function(a){a.classList.toggle("on",a===best)})},{passive:true});
 links[0].classList.add("on");
 
@@ -463,7 +464,7 @@ var hero=document.getElementById("hero"),bg1=document.getElementById("bg1"),bg2=
 // each figure: x (−1..1 of half width), depth (1 near … 4 far), appears/leaves over progress
 var LAY=[["L1",-.62,1.6,0,.42],["L2",.58,2.2,0,.55],["L3",-.25,3.6,.1,.72],["L4",.3,3.2,.35,.86],["L5",0,2.4,.78,1.2]];
 var caps=[["cap1",0,.16],["cap2",.2,.38],["cap3",.4,.58],["cap4",.6,.76],["cap5",.8,1.01]];
-function heroF(){var r=hero.getBoundingClientRect(),p=RM?0:clamp(-r.top/Math.max(1,r.height-innerHeight),0,1);hero.style.setProperty("--p",p.toFixed(3));
+function heroF(){var r=hero.getBoundingClientRect(),ph=hero.firstElementChild.offsetHeight,p=RM?0:clamp(-r.top/Math.max(1,r.height-ph),0,1);hero.style.setProperty("--p",p.toFixed(3));
  var W=innerWidth,z=1+p*1.15;bg1.style.transform="scale("+z+") translateY("+(p*2)+"%)";bg1.style.filter="brightness("+(1-p*.25)+")";
  var t2=clamp((p-.74)/.14,0,1);bg2.style.opacity=t2;bg2.style.transform="scale("+(1.25-t2*.2)+")";
  LAY.forEach(function(L){var el=document.getElementById(L[0]),k=clamp((p-L[3])/(L[4]-L[3]),0,1);
