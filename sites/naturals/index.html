@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Naturals Salon &amp; Spa, Thriprayar — Hair, skin and bridal salon</title>
+<meta name="description" content="Concept website for Naturals Salon &amp; Spa, Thriprayar: haircuts, hair colour, smoothening and keratin, hair spa, facials and bridal makeup. Designed by Module Orbit.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#f3ecf7">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Manjari:wght@400;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--lav:#f3ecf7;--mist:#e6d9ef;--plum:#2a1238;--violet:#6b2d8f;--orchid:#a463c9;--champ:#d9a95a;--white:#fffdfb;--muted:#6d5a78}
+*{box-sizing:border-box}html{scroll-behavior:smooth;overflow-x:clip}
+body{margin:0;background:var(--lav);color:var(--plum);font:400 17px/1.6 "Plus Jakarta Sans",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit}img{display:block;max-width:100%}
+.wrap{width:min(1200px,calc(100% - 40px));margin:0 auto}
+.ml{font-family:Manjari,"Noto Sans Malayalam",sans-serif}
+h1,h2,h3{font-family:"DM Serif Display",Georgia,serif;font-weight:400;line-height:1.02;margin:0}
+h2{font-size:clamp(40px,5.6vw,74px)}
+.kick{display:block;font-size:clamp(19px,2.2vw,24px);color:var(--violet);font-weight:700;margin-bottom:8px}
+.lead{color:var(--muted);max-width:44ch;margin:18px 0 0}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:14px 24px;border-radius:999px;font-weight:700;text-decoration:none;font-size:16px;border:2px solid transparent;transition:transform .2s,background .2s,color .2s;cursor:pointer;font-family:inherit}
+.btn:hover{transform:translateY(-2px)}
+.btn.v{background:var(--violet);color:#fff}
+.btn.o{border-color:rgba(42,18,56,.35);color:var(--plum);background:transparent}
+.btn.o:hover{background:var(--plum);color:#fff}
+:focus-visible{outline:3px solid var(--orchid);outline-offset:3px}
+
+.concept{position:relative;z-index:60;background:var(--plum);color:#fff;font-size:13.5px;font-weight:600;text-align:center;padding:8px 16px}
+.concept a{font-weight:800;color:var(--champ)}
+header{position:sticky;top:0;z-index:50;background:rgba(243,236,247,.82);backdrop-filter:blur(12px);border-bottom:1px solid rgba(107,45,143,.12)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:66px}
+.brand{display:flex;flex-direction:column;text-decoration:none;line-height:1.05}
+.brand b{font-family:"DM Serif Display",serif;font-weight:400;font-size:24px;color:var(--violet)}
+.brand span{font-size:12.5px;font-weight:700;color:var(--muted)}
+nav{display:flex;gap:28px;font-weight:600;font-size:15px}
+nav a{text-decoration:none;opacity:.85}nav a:hover{opacity:1;color:var(--violet)}
+@media(max-width:860px){nav{display:none}header .btn{padding:9px 15px;font-size:14px}}
+
+/* ---------- HERO: WebGL hair ---------- */
+.hero{position:relative;height:230vh;--p:0}
+.hero .pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:radial-gradient(55% 65% at 70% 45%,#fdfaff,#e9dcf2 70%,#dccbe8)}
+#hair{position:absolute;inset:0}
+#hair canvas{display:block;width:100%;height:100%;touch-action:pan-y}
+.hero .copy{position:absolute;left:0;right:0;top:50%;transform:translateY(calc(-50% - var(--p)*120px));opacity:calc(1 - var(--p)*2.4)}
+.chip{display:inline-block;background:#fff;border:1px solid rgba(107,45,143,.2);border-radius:999px;padding:5px 13px;font-size:13.5px;font-weight:700;color:var(--violet);margin-bottom:16px}
+.hero h1{font-size:clamp(52px,7vw,104px);max-width:9ch}
+.hero h1 i{color:var(--violet)}
+.hero .mlline{display:block;font-size:clamp(18px,1.8vw,22px);color:var(--muted);margin:14px 0 22px}
+.ctrl{display:grid;gap:14px;margin-bottom:26px;max-width:440px;background:rgba(255,255,255,.6);backdrop-filter:blur(6px);border:1px solid rgba(107,45,143,.14);border-radius:20px;padding:16px 18px}
+.ctrl .row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.ctrl .lbl{font-size:13px;font-weight:800;color:var(--muted);width:66px}
+.ctrl button{width:30px;height:30px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px rgba(42,18,56,.2);cursor:pointer;padding:0;transition:transform .2s,box-shadow .2s}
+.ctrl button[aria-pressed="true"]{box-shadow:0 0 0 3px var(--violet);transform:scale(1.08)}
+.ctrl .nm{font-size:14px;font-weight:700;margin-left:4px}
+.ctrl input[type=range]{flex:1;min-width:140px;accent-color:var(--violet)}
+.ctrl .ends{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);font-weight:600;margin:-8px 0 0 76px}
+.hero .cta{display:flex;gap:12px;flex-wrap:wrap}
+.hero .end{position:absolute;left:50%;transform:translateX(-50%);width:min(640px,calc(100% - 32px));bottom:9vh;text-align:center;background:rgba(255,253,251,.82);backdrop-filter:blur(8px);border-radius:24px;padding:22px 24px;opacity:calc((var(--p) - .68)*4);pointer-events:none}
+.hero .end h2{font-size:clamp(32px,4.6vw,60px)}
+.hero .end p{margin:10px auto 0;color:var(--muted);max-width:40ch}
+.hero .hint{position:absolute;left:50%;transform:translateX(-50%);white-space:nowrap;bottom:22px;font-size:13px;color:var(--muted);background:rgba(255,255,255,.75);padding:7px 13px;border-radius:999px;border:1px solid rgba(107,45,143,.15);opacity:calc(1 - var(--p)*3)}
+.hero:not(.gl) .hint{display:none}
+@media(max-width:900px){
+ .hero .pin{background:radial-gradient(80% 50% at 50% 75%,#fdfaff,#e9dcf2 70%,#dccbe8)}
+ .hero .copy{top:76px;transform:translateY(calc(var(--p)*-120px))}
+ .hero h1{font-size:clamp(40px,11vw,58px);max-width:none}
+ .hero .mlline{margin:8px 0 12px;font-size:16px}
+ .ctrl{padding:10px 12px;gap:8px;margin-bottom:14px}.ctrl .lbl{width:auto}.ctrl button{width:26px;height:26px}.ctrl .ends{margin-left:0}
+ .hero .cta{display:none}
+ .hero .hint{left:50%;right:auto;transform:translateX(-50%);white-space:nowrap;bottom:56px}
+}
+
+/* ---------- crossed tapes ---------- */
+.tapes{position:relative;height:180px;perspective:900px;overflow:hidden;background:var(--lav)}
+.tape{position:absolute;left:-5%;width:110%;top:58px;padding:15px 0;white-space:nowrap;font-family:"DM Serif Display",serif;font-size:clamp(22px,3vw,32px)}
+.tape.a{background:var(--violet);color:#fff;transform:rotateX(16deg) rotateZ(-3deg);z-index:2;box-shadow:0 18px 40px rgba(42,18,56,.25)}
+.tape.b{background:var(--plum);color:var(--champ);transform:rotateX(-22deg) rotateZ(4deg) translateZ(-60px);top:66px}
+.tape .t{display:inline-flex;gap:36px;animation:tk 36s linear infinite;padding-left:36px}
+.tape.b .t{animation-direction:reverse;animation-duration:46s}
+.tape.b .t span{font-family:Manjari,sans-serif;font-weight:700}
+.tape .t span::after{content:"✦";margin-left:36px;opacity:.8}
+@keyframes tk{to{transform:translateX(-50%)}}
+
+.s{padding:110px 0}
+.head{display:flex;justify-content:space-between;align-items:end;gap:30px;flex-wrap:wrap}
+.head p{color:var(--muted);max-width:38ch;margin:0}
+
+/* ---------- mirror wall ---------- */
+.mw{position:relative;height:520px;margin-top:40px;perspective:1400px;perspective-origin:50% 40%;touch-action:pan-y;cursor:grab;user-select:none}
+.mw:active{cursor:grabbing}
+.mr{position:absolute;left:50%;top:10px;width:250px;height:380px;margin-left:-125px;transform-style:preserve-3d;will-change:transform;cursor:pointer}
+.mr .fr{position:absolute;inset:0;border-radius:125px 125px 18px 18px;padding:10px;background:linear-gradient(145deg,#f1d79c,#b9853a 45%,#f5e0ae 60%,#a8742c);box-shadow:0 30px 60px rgba(42,18,56,.3)}
+.mr .gl{position:relative;width:100%;height:100%;border-radius:115px 115px 10px 10px;overflow:hidden;background:#ddd}
+.mr .gl img{width:100%;height:100%;object-fit:cover}
+.mr .gl::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,rgba(255,255,255,.35) 0%,rgba(255,255,255,0) 28%,rgba(255,255,255,0) 62%,rgba(255,255,255,.18) 70%,rgba(255,255,255,0) 78%)}
+.mr .bulbs{position:absolute;left:50%;top:-14px;transform:translateX(-50%);display:flex;gap:16px}
+.mr .bulbs i{width:10px;height:10px;border-radius:50%;background:#fff6d8;box-shadow:0 0 14px 4px rgba(255,230,160,.8)}
+.mr .lb{transition:opacity .3s;position:absolute;left:50%;bottom:-48px;transform:translateX(-50%);white-space:nowrap;text-align:center;font-weight:700;font-size:15px}
+.mr .lb .ml{display:block;color:var(--violet);font-size:14px}
+.mwfloor{position:absolute;left:50%;bottom:20px;width:min(900px,92%);height:70px;transform:translateX(-50%);background:radial-gradient(closest-side,rgba(42,18,56,.25),transparent)}
+.svc{display:grid;grid-template-columns:1fr auto;gap:20px;align-items:center;background:#fff;border-radius:24px;padding:26px 30px;margin-top:30px;border:1px solid rgba(107,45,143,.12);box-shadow:0 20px 50px rgba(42,18,56,.08)}
+.svc .ml{color:var(--violet);font-weight:700;font-size:19px}
+.svc h3{font-size:32px;margin:2px 0 6px}
+.svc p{margin:0;color:var(--muted);max-width:60ch}
+.svc .bt{display:flex;gap:10px;align-items:center}
+.rb{width:48px;height:48px;border-radius:50%;border:2px solid rgba(42,18,56,.25);background:transparent;color:var(--plum);font-size:20px;cursor:pointer}
+.rb:hover{background:var(--plum);color:#fff}
+@media(max-width:800px){.mw{height:420px}.mr{width:180px;height:280px;margin-left:-90px}.mr .fr{border-radius:90px 90px 14px 14px;padding:7px}.mr .gl{border-radius:84px 84px 8px 8px}.svc{grid-template-columns:1fr;padding:22px}.svc h3{font-size:26px}}
+
+/* ---------- bridal: layered 3D card ---------- */
+.bridal{background:var(--plum);color:#fff;border-radius:36px;padding:70px 60px;display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center;position:relative;overflow:hidden}
+.bridal::before{content:"";position:absolute;right:-120px;top:-120px;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle,rgba(164,99,201,.45),transparent 70%)}
+.bridal .kick{color:var(--champ)}
+.bridal p{color:#d8c8e2;max-width:42ch}
+.bridal ul{list-style:none;padding:0;margin:22px 0 28px;display:grid;gap:10px}
+.bridal li{display:flex;gap:12px;align-items:baseline}.bridal li b{color:var(--champ);font-family:"DM Serif Display",serif;font-weight:400;font-size:22px;min-width:26px}
+.bridal .btn.v{background:var(--champ);color:var(--plum)}
+.tilt{perspective:1000px}
+.tilt .card{position:relative;transform-style:preserve-3d;transform:rotateY(var(--ty,-12deg)) rotateX(var(--tx,5deg));transition:transform .25s ease-out}
+.tilt .card img{border-radius:26px;width:100%;aspect-ratio:4/5;object-fit:cover;box-shadow:0 40px 80px rgba(0,0,0,.45)}
+.tilt .card .tag{position:absolute;background:#fff;color:var(--plum);font-weight:700;padding:10px 16px;border-radius:14px;box-shadow:0 18px 40px rgba(0,0,0,.3);font-size:15px}
+.tilt .card .tag .ml{display:block;color:var(--violet);font-size:15px}
+.tilt .card .t1{left:-24px;top:40px;transform:translateZ(70px)}
+.tilt .card .t2{right:-20px;top:46%;transform:translateZ(110px);background:var(--champ)}
+.tilt .card .t3{left:20px;bottom:30px;transform:translateZ(90px)}
+@media(max-width:860px){.bridal{grid-template-columns:1fr;padding:44px 24px;border-radius:26px}.tilt .card .t1{left:-6px}.tilt .card .t2{right:-6px}}
+
+/* ---------- booking: flip calendar ---------- */
+.book{display:grid;grid-template-columns:1fr 1.1fr;gap:60px;align-items:start}
+.cal{perspective:1000px;width:min(330px,100%);margin:34px 0 0}
+.cal .top{height:26px;background:var(--plum);border-radius:16px 16px 0 0;position:relative}
+.cal .top::before,.cal .top::after{content:"";position:absolute;top:-10px;width:12px;height:26px;border-radius:6px;background:#bfb3c7;left:70px}
+.cal .top::after{left:auto;right:70px}
+.cal .pages{position:relative;height:250px;transform-style:preserve-3d}
+.page{position:absolute;inset:0;background:#fff;border-radius:0 0 16px 16px;display:grid;place-items:center;text-align:center;box-shadow:0 26px 50px rgba(42,18,56,.18);transform-origin:50% 0;backface-visibility:hidden;border:1px solid rgba(107,45,143,.12)}
+.page .mo{font-weight:800;color:var(--violet);font-size:15px}
+.page .dd{font-family:"DM Serif Display",serif;font-size:120px;line-height:1}
+.page .dw{font-weight:700;color:var(--muted)}
+.page.flip{animation:flip .6s cubic-bezier(.5,0,.6,1) forwards}
+.page.flipb{animation:flipb .6s cubic-bezier(.4,0,.5,1) forwards}
+@keyframes flip{to{transform:rotateX(110deg);opacity:0}}
+@keyframes flipb{from{transform:rotateX(110deg);opacity:0}to{transform:none;opacity:1}}
+.calnav{display:flex;gap:10px;margin-top:16px}
+form.bk{background:#fff;border-radius:26px;padding:32px;border:1px solid rgba(107,45,143,.12);box-shadow:0 30px 60px rgba(42,18,56,.1)}
+form.bk h3{font-size:30px}
+form.bk label.l{display:block;font-size:13.5px;font-weight:800;margin:18px 0 7px;color:var(--muted)}
+form.bk input[type=text]{width:100%;padding:12px 14px;border:1px solid #d9cbe2;border-radius:12px;font:500 16px "Plus Jakarta Sans",sans-serif;background:#fcfaff;color:var(--plum)}
+.pills{display:flex;flex-wrap:wrap;gap:8px}
+.pills label{display:inline-flex;align-items:center;gap:7px;border:1px solid #d9cbe2;border-radius:999px;padding:8px 14px;font-weight:600;cursor:pointer;font-size:14.5px;background:#fcfaff}
+.pills input{accent-color:var(--violet)}
+.pills label:has(input:checked){background:var(--violet);color:#fff;border-color:var(--violet)}
+form.bk .btn{margin-top:24px;width:100%;justify-content:center}
+.picked{margin-top:14px;font-weight:700;color:var(--violet)}
+@media(max-width:860px){.book{grid-template-columns:1fr;gap:34px}form.bk{padding:24px}}
+
+.find{display:flex;justify-content:space-between;align-items:center;gap:30px;flex-wrap:wrap;background:linear-gradient(120deg,var(--violet),#4a1d63);color:#fff;border-radius:30px;padding:44px 50px}
+.find h2{font-size:clamp(34px,4.4vw,56px)}
+.find p{margin:8px 0 0;color:#e7d9f0}
+.find .btn{background:#fff;color:var(--plum)}
+footer{padding:60px 0 100px;color:var(--muted);font-size:14.5px}
+footer .big{font-family:"DM Serif Display",serif;font-size:clamp(50px,9vw,110px);color:var(--violet);line-height:1}
+footer p{max-width:66ch}
+.mob{position:fixed;right:14px;bottom:14px;z-index:70;background:var(--plum);color:#fff;border-radius:999px;padding:8px 14px;font-size:12.5px;font-weight:600;text-decoration:none}
+.mob b{color:var(--champ)}
+@media(max-width:900px){.mob{right:10px;bottom:10px;font-size:11.5px;padding:6px 11px}.find{padding:34px 26px}}
+@media(prefers-reduced-motion:reduce){.hero{height:auto}.hero .pin{position:relative}.tape .t{animation:none}.page.flip,.page.flipb{animation-duration:.01s}}
+</style>
+</head>
+<body>
+<div class="concept">Concept design by Module Orbit. This is not the official website of Naturals or its Thriprayar salon. <a href="https://wa.me/919496770894?text=Hi%20Module%20Orbit%2C%20I%20saw%20the%20salon%20concept%20website.">Want one like this?</a></div>
+<header id="top"><div class="wrap">
+ <a class="brand" href="#top"><b>Naturals</b><span>Salon &amp; Spa, Thriprayar</span></a>
+ <nav aria-label="Main"><a href="#services">Services</a><a href="#bridal">Bridal</a><a href="#book">Book</a><a href="#find">Find us</a></nav>
+ <a class="btn v" href="#book" style="padding:10px 18px;font-size:15px">Book a visit</a>
+</div></header>
+
+<main>
+<section class="hero" id="hero" aria-label="Naturals Salon and Spa, Thriprayar">
+ <div class="pin">
+  <div id="hair" aria-hidden="true"></div>
+  <div class="copy"><div class="wrap">
+   <span class="chip">Unisex salon in Thriprayar</span>
+   <h1>Your hair, <i>your way.</i></h1>
+   <span class="ml mlline">മുടി, നിങ്ങൾ ആഗ്രഹിക്കുന്ന പോലെ</span>
+   <div class="ctrl">
+    <div class="row" role="group" aria-label="Try a hair colour">
+     <span class="lbl">Colour</span>
+     <button type="button" data-hc="black" data-label="Natural black" aria-pressed="true" style="background:#1d1612" aria-label="Natural black"></button>
+     <button type="button" data-hc="burgundy" data-label="Burgundy" aria-pressed="false" style="background:#6e1a2c" aria-label="Burgundy"></button>
+     <button type="button" data-hc="copper" data-label="Copper" aria-pressed="false" style="background:#a24a1e" aria-label="Copper"></button>
+     <button type="button" data-hc="caramel" data-label="Caramel balayage" aria-pressed="false" style="background:linear-gradient(180deg,#3a2416 40%,#d9a466)" aria-label="Caramel balayage"></button>
+     <button type="button" data-hc="ash" data-label="Ash brown" aria-pressed="false" style="background:#7a716a" aria-label="Ash brown"></button>
+     <button type="button" data-hc="violet" data-label="Violet streaks" aria-pressed="false" style="background:linear-gradient(180deg,#2a1838 40%,#9a63c4)" aria-label="Violet streaks"></button>
+     <span class="nm" id="hcname" aria-live="polite">Natural black</span>
+    </div>
+    <div class="row"><label class="lbl" for="texture">Texture</label><input id="texture" type="range" min="0" max="100" value="0"><span class="nm" id="texname" aria-live="polite">Natural frizz</span></div>
+    <div class="ends"><span>Frizzy</span><span>Smoothened</span></div>
+   </div>
+   <div class="cta"><a class="btn v" href="#book">Book an appointment</a><a class="btn o" href="#services">See services</a></div>
+  </div></div>
+  <div class="end"><h2>Frizz in, smooth out.</h2><p>Smoothening, straightening, keratin and botox. Ask the stylist which one suits your hair.</p></div>
+  <div class="hint">Move through the hair to comb it</div>
+ </div>
+</section>
+
+<div class="tapes" aria-hidden="true">
+ <div class="tape b"><div class="t"><span>മുടി വെട്ട്</span><span>ഹെയർ കളർ</span><span>സ്മൂത്തനിങ്</span><span>ഫേഷ്യൽ</span><span>ബ്രൈഡൽ മേക്കപ്പ്</span><span>മുടി വെട്ട്</span><span>ഹെയർ കളർ</span><span>സ്മൂത്തനിങ്</span><span>ഫേഷ്യൽ</span><span>ബ്രൈഡൽ മേക്കപ്പ്</span></div></div>
+ <div class="tape a"><div class="t"><span>Haircuts</span><span>Hair colour</span><span>Smoothening and keratin</span><span>Hair spa</span><span>Facials</span><span>Bridal makeup</span><span>Grooming for men</span><span>Haircuts</span><span>Hair colour</span><span>Smoothening and keratin</span><span>Hair spa</span><span>Facials</span><span>Bridal makeup</span><span>Grooming for men</span></div></div>
+</div>
+
+<section class="s" id="services" aria-labelledby="sh">
+ <div class="wrap">
+  <div class="head"><div><span class="kick ml">സേവനങ്ങൾ</span><h2 id="sh">Take a seat at the mirror.</h2></div><p>Drag the mirrors or use the arrows. Tap the one in front to book it.</p></div>
+  <div class="mw" id="mw" tabindex="0" aria-label="Services. Use left and right arrow keys to browse."><div class="mwfloor"></div></div>
+  <div class="svc" aria-live="polite">
+   <div><span class="ml" id="s-ml"></span><h3 id="s-name"></h3><p id="s-text"></p></div>
+   <div class="bt"><button class="rb" type="button" id="sp" aria-label="Previous service">←</button><button class="rb" type="button" id="sn" aria-label="Next service">→</button><a class="btn v" id="s-book" href="#book">Book this</a></div>
+  </div>
+ </div>
+</section>
+
+<section class="s" id="bridal" aria-labelledby="bh" style="padding-top:20px">
+ <div class="wrap">
+  <div class="bridal">
+   <div>
+    <span class="kick ml">കല്യാണ ഒരുക്കം</span>
+    <h2 id="bh">Bridal, from trial to the big day.</h2>
+    <p>Hair, makeup and draping for the bride, and for the family too. Book a trial first, so the look is settled well before the wedding.</p>
+    <ul>
+     <li><b>1</b><span>Trial session to settle the look</span></li>
+     <li><b>2</b><span>Pre-wedding skin and hair care</span></li>
+     <li><b>3</b><span>Engagement, wedding and reception looks</span></li>
+    </ul>
+    <a class="btn v" href="#book" data-svc="Bridal makeup">Book a bridal trial</a>
+   </div>
+   <div class="tilt" id="tilt"><div class="card">
+    <img src="https://images.unsplash.com/photo-1610173827043-9db50e0d8ef9?w=800&amp;q=70&amp;auto=format&amp;fit=crop" alt="Bride in a red outfit with gold jewellery and henna" loading="lazy">
+    <div class="tag t1"><span class="ml">നിശ്ചയം</span>Engagement look</div>
+    <div class="tag t2"><span class="ml">കല്യാണം</span>Wedding day</div>
+    <div class="tag t3"><span class="ml">റിസപ്ഷൻ</span>Reception</div>
+   </div></div>
+  </div>
+ </div>
+</section>
+
+<section class="s" id="book" aria-labelledby="kh" style="padding-top:40px">
+ <div class="wrap book">
+  <div>
+   <span class="kick ml">ബുക്ക് ചെയ്യാം</span>
+   <h2 id="kh">Pick a day. We’ll keep a chair.</h2>
+   <p class="lead">Flip to the day that suits you, choose what you’d like done, and send it to the salon on WhatsApp.</p>
+   <div class="cal" aria-live="polite">
+    <div class="top"></div>
+    <div class="pages" id="pages"></div>
+   </div>
+   <div class="calnav"><button class="rb" type="button" id="cp" aria-label="Previous day">←</button><button class="rb" type="button" id="cn" aria-label="Next day">→</button></div>
+  </div>
+  <form class="bk" id="bk">
+   <h3>Your appointment</h3>
+   <div class="picked" id="picked"></div>
+   <label class="l" for="b-name">Your name</label><input type="text" id="b-name" required autocomplete="name">
+   <label class="l">What would you like done?</label>
+   <div class="pills" id="svcpills"></div>
+   <label class="l">Time of day</label>
+   <div class="pills">
+    <label><input type="radio" name="tm" value="Morning" checked>Morning</label>
+    <label><input type="radio" name="tm" value="Afternoon">Afternoon</label>
+    <label><input type="radio" name="tm" value="Evening">Evening</label>
+   </div>
+   <button class="btn v" type="submit">Send on WhatsApp</button>
+  </form>
+ </div>
+</section>
+
+<section class="s" id="find" aria-labelledby="fh" style="padding-top:20px">
+ <div class="wrap find">
+  <div><span class="ml" style="color:#e7d9f0;font-weight:700">തൃപ്രയാർ</span><h2 id="fh">Find us in Thriprayar.</h2><p>Open the map for directions and today’s timings.</p></div>
+  <a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Naturals+Salon+Thriprayar" target="_blank" rel="noopener">Open in Google Maps</a>
+ </div>
+</section>
+</main>
+
+<footer><div class="wrap">
+ <div class="big">Naturals</div>
+ <p>Salon &amp; Spa, Thriprayar, Thrissur.</p>
+ <p>This page is a concept website made by <a href="https://moduleorbit.in">Module Orbit</a> to show what the Thriprayar salon’s own website could look like. It is not the official website of Naturals or of the salon. Service photos are free stock photos from Unsplash, not photos of the salon.</p>
+</div></footer>
+<a class="mob" href="https://moduleorbit.in" target="_blank" rel="noopener">Concept by <b>Module Orbit</b></a>
+
+<script>
+(function(){
+var RM=matchMedia("(prefers-reduced-motion: reduce)").matches,WA="919496770894";
+function clamp(v,a,b){return Math.max(a,Math.min(b,v))}
+function wa(t){return "https://wa.me/"+WA+"?text="+encodeURIComponent(t)}
+var U=function(id,w){return "https://images.unsplash.com/"+id+"?w="+w+"&q=70&auto=format&fit=crop"};
+var small=function(){return innerWidth<=800};
+
+/* ----- services ----- */
+var V=[["Haircut and styling","മുടി വെട്ട്","Cuts, layers, fringes and blow-dry styling, with a chat first about what you want.","photo-1722935408489-2bf93349c8cb"],
+["Hair colour","ഹെയർ കളർ","Global colour, highlights and balayage. Try a shade on the hair at the top of the page first.","photo-1470259078422-826894b933aa"],
+["Smoothening and keratin","സ്മൂത്തനിങ്","Smoothening, straightening, keratin and botox for frizz-free hair. The stylist will check which suits your hair.","photo-1785456390070-9960e3997066"],
+["Hair spa","ഹെയർ സ്പാ","A wash, massage and mask to bring dry, tired hair back.","photo-1717160675643-53a7a2ebaa9f"],
+["Facials and clean-ups","ഫേഷ്യൽ","Facials and clean-ups matched to your skin type.","photo-1570172619644-dfd03ed5d881"],
+["Men’s cut and beard","പുരുഷന്മാർക്ക്","Haircuts, beard trims and grooming for men.","photo-1599011176306-4a96f1516d4d"],
+["Manicure and pedicure","മാനിക്യൂർ","Hand and foot care, with polish if you want it.","photo-1632345031435-8727f6897d53"],
+["Bridal makeup","ബ്രൈഡൽ","Bridal hair, makeup and draping, with a trial before the day.","photo-1610173827043-9db50e0d8ef9"]];
+var mw=document.getElementById("mw"),mirrors=[],NV=V.length,cur=0,pos=0;
+V.forEach(function(v,i){var m=document.createElement("div");m.className="mr";
+ m.innerHTML='<div class="bulbs"><i></i><i></i><i></i></div><div class="fr"><div class="gl"><img src="'+U(v[3],500)+'" alt="'+v[0]+'" loading="lazy" draggable="false"></div></div><div class="lb"><span class="ml">'+v[1]+'</span>'+v[0]+'</div>';
+ m.addEventListener("click",function(){if(moved)return;if(i===cur){pick(v[0]);document.getElementById("book").scrollIntoView({behavior:RM?"auto":"smooth"})}else go(i)});
+ mw.appendChild(m);mirrors.push(m)});
+function layout(){var w=small()?120:190;mirrors.forEach(function(m,i){var d=i-pos;if(d>NV/2)d-=NV;if(d<-NV/2)d+=NV;var a=Math.abs(d);
+ m.style.transform="translateX("+(d*w)+"px) translateZ("+(-a*a*40-a*60)+"px) rotateY("+(clamp(-d,-2,2)*28)+"deg)";m.style.zIndex=100-Math.round(a*10);m.style.opacity=a>3.3?0:1;m.querySelector(".lb").style.opacity=a<0.5?1:0;m.style.pointerEvents=a>3.3?"none":"auto"});
+ var v=V[cur];document.getElementById("s-ml").textContent=v[1];document.getElementById("s-name").textContent=v[0];document.getElementById("s-text").textContent=v[2];document.getElementById("s-book").dataset.svc=v[0]}
+var anim;function go(i){cur=((i%NV)+NV)%NV;var st=pos,d=cur-st;if(d>NV/2)d-=NV;if(d<-NV/2)d+=NV;var t0=performance.now();cancelAnimationFrame(anim);
+ (function f(now){var k=RM?1:clamp((now-t0)/550,0,1);k=1-Math.pow(1-k,3);pos=st+d*k;if(k>=1)pos=cur;layout();if(k<1)anim=requestAnimationFrame(f)})(t0)}
+document.getElementById("sp").onclick=function(){go(cur-1)};document.getElementById("sn").onclick=function(){go(cur+1)};
+mw.addEventListener("keydown",function(e){if(e.key==="ArrowLeft"){go(cur-1);e.preventDefault()}if(e.key==="ArrowRight"){go(cur+1);e.preventDefault()}});
+var dn=false,x0=0,p0=0,moved=false;
+mw.addEventListener("pointerdown",function(e){dn=true;moved=false;x0=e.clientX;p0=pos;cancelAnimationFrame(anim)});
+addEventListener("pointermove",function(e){if(!dn)return;var dx=e.clientX-x0;if(Math.abs(dx)>6)moved=true;if(moved){pos=((p0-dx/(small()?120:190))%NV+NV)%NV;cur=Math.round(pos)%NV;layout()}});
+addEventListener("pointerup",function(){if(!dn)return;dn=false;if(moved){go(Math.round(pos));setTimeout(function(){moved=false},50)}});
+layout();
+
+/* ----- bridal tilt ----- */
+var tilt=document.getElementById("tilt"),card=tilt.querySelector(".card");
+tilt.addEventListener("pointermove",function(e){var r=tilt.getBoundingClientRect();card.style.setProperty("--ty",(((e.clientX-r.left)/r.width-.5)*24)+"deg");card.style.setProperty("--tx",(-((e.clientY-r.top)/r.height-.5)*16)+"deg")});
+tilt.addEventListener("pointerleave",function(){card.style.removeProperty("--ty");card.style.removeProperty("--tx")});
+
+/* ----- booking ----- */
+var pills=document.getElementById("svcpills");
+V.forEach(function(v){var l=document.createElement("label");l.innerHTML='<input type="checkbox" value="'+v[0]+'">'+v[0];pills.appendChild(l)});
+function pick(name){[].forEach.call(pills.querySelectorAll("input"),function(x){if(x.value===name)x.checked=true})}
+document.querySelectorAll("[data-svc]").forEach(function(a){a.addEventListener("click",function(){pick(a.dataset.svc)})});
+var pages=document.getElementById("pages"),day=new Date();day.setHours(12,0,0,0);var off=0;
+var MO=["January","February","March","April","May","June","July","August","September","October","November","December"],DW=["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
+function dateOf(o){var d=new Date(day);d.setDate(d.getDate()+o);return d}
+function label(o){var d=dateOf(o);return (o===0?"Today, ":o===1?"Tomorrow, ":"")+DW[d.getDay()]+" "+d.getDate()+" "+MO[d.getMonth()]}
+function pageEl(o){var d=dateOf(o),p=document.createElement("div");p.className="page";p.innerHTML='<div><div class="mo">'+MO[d.getMonth()]+'</div><div class="dd">'+d.getDate()+'</div><div class="dw">'+(o===0?"Today":o===1?"Tomorrow":DW[d.getDay()])+'</div></div>';return p}
+pages.appendChild(pageEl(0));
+function setPicked(){document.getElementById("picked").textContent=label(off)}
+setPicked();
+function turn(dir){var n=off+dir;if(n<0||n>30)return;var old=pages.lastElementChild;off=n;
+ if(dir>0){var np=pageEl(off);pages.insertBefore(np,old);old.classList.add("flip");setTimeout(function(){old.remove()},620)}
+ else{var np2=pageEl(off);np2.classList.add("flipb");pages.appendChild(np2);setTimeout(function(){old.remove();np2.classList.remove("flipb")},620)}
+ setPicked()}
+document.getElementById("cn").onclick=function(){turn(1)};document.getElementById("cp").onclick=function(){turn(-1)};
+document.getElementById("bk").addEventListener("submit",function(e){e.preventDefault();var s=[].map.call(pills.querySelectorAll("input:checked"),function(x){return x.value});var tm=this.querySelector("input[name=tm]:checked").value;
+ window.open(wa("Hi, I'd like to book at Naturals Salon & Spa, Thriprayar.\nName: "+document.getElementById("b-name").value+"\nDay: "+label(off)+", "+tm.toLowerCase()+"\nFor: "+(s.join(", ")||"Not sure yet")),"_blank","noopener")});
+})();
+</script>
+<script type="module" src="hair.min.js"></script>
+</body>
+</html>
