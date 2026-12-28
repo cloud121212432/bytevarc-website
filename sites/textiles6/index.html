@@ -250,8 +250,66 @@ footer{padding:20px 0 40px}
 .fcard .cols b{display:block;color:#f3d58c;font-size:11px;letter-spacing:.14em;text-transform:uppercase;margin-bottom:8px}
 .fcard .cols a{display:block;text-decoration:none;opacity:.85;margin:4px 0}
 .fcard .note{grid-column:1/-1;font-size:12px;opacity:.7;border-top:1px solid rgba(255,255,255,.12);padding-top:16px}
-.fcard form{display:flex;gap:6px;margin-top:8px}.fcard input{flex:1;border:0;border-radius:999px;padding:9px 14px;font:inherit;font-size:13px}.fcard form button{border:0;border-radius:999px;padding:0 14px;background:#fff;color:var(--maroon2);font-weight:700;cursor:pointer}
+[hidden]{display:none!important}
+.fcard form{display:flex;gap:6px;margin-top:8px}.fcard input{flex:1;min-width:0;border:0;border-radius:999px;padding:9px 14px;font:inherit;font-size:13px}.fcard form button{border:0;border-radius:999px;padding:0 14px;background:#fff;color:var(--maroon2);font-weight:700;cursor:pointer}
 @media(max-width:900px){.fcard{grid-template-columns:1fr;padding:30px 24px}.fcard .nm{text-align:left;grid-column:1}.fcard .cols{grid-template-columns:1fr 1fr}}
+
+/* ---------- phone layout, matched to the source video ---------- */
+@media(max-width:900px){
+ .menu{top:44px!important;bottom:auto;left:10px;right:10px;transform:none;padding:5px;justify-content:flex-start}
+ .menu.up{top:10px!important}
+ .menu.hide{transform:translateY(-170%)}
+ .menu>.pill{display:none}.menu .ic{margin-left:auto}
+ .sec{padding:70px 0}
+ h2{font-size:32px}
+ .cap h1,.cap h2{font-size:30px}.cap p{font-size:13px}
+ .cap .cta .pill{font-size:12.5px}
+ /* six moods: two tall arches side by side, swipe for more */
+ .moods{flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin:26px -24px 0;padding:0 24px 8px;scrollbar-width:none}
+ .moods::-webkit-scrollbar{display:none}
+ .mood{flex:0 0 44vw;scroll-snap-align:start}
+ .mood .og{height:64vw}
+ .mood:hover{transform:none}
+ /* try the look: pieces in one swipeable row */
+ .look{gap:14px;grid-template-columns:minmax(0,1fr)}
+ .look>*{min-width:0}
+ .stage{height:64vh}
+ .lw{bottom:58px;height:88%}
+ .lnav{background:#fff;padding-top:6px}
+ .pcs{display:flex;overflow-x:auto;gap:8px;scrollbar-width:none;padding-bottom:4px}
+ .pcs::-webkit-scrollbar{display:none}
+ .pc{flex:0 0 210px}
+ .lookbuy{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+ .lookbuy>div{margin-top:0!important}
+ /* pick a silk: big cards, the next one peeking */
+ .deckwrap{height:calc(96vw + 90px)}
+ .sk{width:56vw;height:84vw;margin-left:-28vw;top:30px}
+ .sk h3{font-size:30px}
+ /* rail: filters in one row */
+ .chips{flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;margin:16px -24px 0;padding:0 24px;scrollbar-width:none}
+ .chips::-webkit-scrollbar{display:none}
+ .chips button{flex:none}
+ .rail{height:62vh;max-height:420px}
+ .hg{width:104px;margin-left:-52px}
+ /* draped in devotion */
+ .ribbon{height:380px}
+ /* reels */
+ .strip{height:calc(107vw + 60px)}
+ .fc{width:60vw;height:107vw;margin:-53vw 0 0 -30vw}
+ /* bridal */
+ .ba{width:52vw;height:76vw;margin-left:-26vw;border-radius:26vw 26vw 12px 12px}
+ .ba::before{border-radius:24vw 24vw 8px 8px}
+ .barc{height:calc(76vw + 110px)}
+ /* weave */
+ .wsw .row{display:grid;grid-template-columns:repeat(5,40px);justify-content:center;gap:10px}
+ .wsw button{width:40px;height:40px}
+ .wv{min-height:300px}
+ /* footer */
+ .fcard .nm{font-size:44px}
+ .fcard .cols{grid-template-columns:1fr 1fr;gap:18px}
+ .fcard .cols>div:last-child{grid-column:1/-1}
+ .fcard .cols>div:nth-child(3){grid-column:1/-1}
+}
 @media(prefers-reduced-motion:reduce){.band .t{animation:none}#open{display:none}#hero{height:auto}#hero .pin{position:relative}}
 </style>
 </head>
@@ -446,10 +504,10 @@ DK.forEach(function(c,i){var d=document.createElement("div");d.className="sk";d.
  d.addEventListener("pointermove",function(e){var r=d.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;d.dataset.tx=((y-.5)*-18).toFixed(1);d.dataset.ty=((x-.5)*22).toFixed(1);d.style.setProperty("--gx",x*100+"%");d.style.setProperty("--gy",y*100+"%");layDeck()});
  d.addEventListener("pointerleave",function(){d.dataset.tx=0;d.dataset.ty=0;layDeck()});
  deck.appendChild(d);cards.push(d)});
-function layDeck(){var cw=small()?150:200;cards.forEach(function(d,i){var k=((i-dpos)%ND+ND+ND/2)%ND-ND/2,a=Math.abs(k);
+function layDeck(){var cw=small()?innerWidth*.6:200;cards.forEach(function(d,i){var k=((i-dpos)%ND+ND+ND/2)%ND-ND/2,a=Math.abs(k);
  d.style.transform="translateX("+(k*cw)+"px) translateY("+(a*a*6+a*8)+"px) rotate("+(k*5)+"deg) rotateX("+(d.dataset.tx||0)+"deg) rotateY("+(d.dataset.ty||0)+"deg)";d.style.zIndex=100-Math.round(a*10);d.style.opacity=a>4?0:1})}
 var dd=false,dx0=0,dp0=0,dauto=true;deck.addEventListener("pointerdown",function(e){if(e.target.closest(".ad"))return;dd=true;dx0=e.clientX;dp0=dpos;dauto=false});
-addEventListener("pointermove",function(e){if(!dd)return;dpos=dp0-(e.clientX-dx0)/(small()?150:200);layDeck()});addEventListener("pointerup",function(){if(!dd)return;dd=false;var tg=Math.round(dpos),st=dpos,t0=performance.now();(function f(now){var k=clamp((now-t0)/400,0,1);k=1-Math.pow(1-k,3);dpos=st+(tg-st)*k;layDeck();if(k<1)requestAnimationFrame(f)})(t0);setTimeout(function(){dauto=true},4000)});
+addEventListener("pointermove",function(e){if(!dd)return;dpos=dp0-(e.clientX-dx0)/(small()?innerWidth*.6:200);layDeck()});addEventListener("pointerup",function(){if(!dd)return;dd=false;var tg=Math.round(dpos),st=dpos,t0=performance.now();(function f(now){var k=clamp((now-t0)/400,0,1);k=1-Math.pow(1-k,3);dpos=st+(tg-st)*k;layDeck();if(k<1)requestAnimationFrame(f)})(t0);setTimeout(function(){dauto=true},4000)});
 deck.addEventListener("pointerenter",function(){dauto=false});deck.addEventListener("pointerleave",function(){dauto=true});
 (function dloop(){if(dauto&&!RM){dpos+=.0035;layDeck()}requestAnimationFrame(dloop)})();
 
@@ -495,7 +553,7 @@ var F=[["m-violet","Kaali Banarasi","Midnight black, with a broad gold kadhua bo
 var strip=document.getElementById("strip"),fcs=[],fpos=0;function rel(i){var n=F.length;return ((i-fpos)%n+n+n/2)%n-n/2}
 F.forEach(function(f,i){var d=document.createElement("div");d.className="fc";d.innerHTML='<div class="bg" style="background:radial-gradient(80% 70% at 50% 35%,'+f[4]+'aa,'+f[4]+')"></div><img src="img/'+f[0]+'.webp" alt="" loading="lazy"><span class="play">▶</span><div class="t">'+f[1]+'<small>'+inr(f[3])+'</small></div>';d.onclick=function(){var k=rel(i);if(Math.abs(k)<.5)openStory(i);else fpos+=k};strip.appendChild(d);fcs.push(d)});
 var fdrift=true;strip.addEventListener("pointerenter",function(){fdrift=false});strip.addEventListener("pointerleave",function(){fdrift=true});
-(function fl(){var cw=small()?110:210;if(fdrift&&!RM&&!document.getElementById("story").classList.contains("on"))fpos+=.0016;fcs.forEach(function(d,i){var k=rel(i),a=Math.abs(k);d.style.transform="translateX("+(k*cw)+"px) scale("+(1.2-Math.min(a,2.5)*.18)+") rotateY("+(-k*12)+"deg)";d.style.zIndex=100-Math.round(a*10);d.style.filter="brightness("+(1-Math.min(a,2.5)*.15)+")";d.classList.toggle("mid",a<.5)});requestAnimationFrame(fl)})();
+(function fl(){var cw=small()?innerWidth*.6:210;if(fdrift&&!RM&&!document.getElementById("story").classList.contains("on"))fpos+=.0016;fcs.forEach(function(d,i){var k=rel(i),a=Math.abs(k);d.style.transform="translateX("+(k*cw)+"px) scale("+((small()?1:1.2)-Math.min(a,2.5)*.18)+") rotateY("+(-k*12)+"deg)";d.style.zIndex=100-Math.round(a*10);d.style.filter="brightness("+(1-Math.min(a,2.5)*.15)+")";d.classList.toggle("mid",a<.5)});requestAnimationFrame(fl)})();
 var story=document.getElementById("story"),sframe=document.getElementById("sframe"),scur=0,stim;
 function showStory(i){scur=(i+F.length)%F.length;var f=F[scur];[].forEach.call(sframe.querySelectorAll("img"),function(x){x.remove()});var im=document.createElement("img");im.src="img/"+f[0]+".webp";im.alt=f[1];sframe.insertBefore(im,sframe.firstChild);sframe.style.background="radial-gradient(80% 70% at 50% 35%,"+f[4]+"aa,"+f[4]+")";
  var pv=F[(scur-1+F.length)%F.length],nx=F[(scur+1)%F.length];document.getElementById("ssl").innerHTML='<img src="img/'+pv[0]+'.webp" alt="">';document.getElementById("ssl").style.background=pv[4];document.getElementById("ssr").innerHTML='<img src="img/'+nx[0]+'.webp" alt="">';document.getElementById("ssr").style.background=nx[4];
