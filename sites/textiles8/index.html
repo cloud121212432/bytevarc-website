@@ -531,9 +531,17 @@ footer .note{margin-top:30px;font-size:13px;color:#d7bfa8;max-width:70ch}
   <div><b>Visit</b><a href="https://wa.me/919496770894?text=Hi%20Ponnila%20Silks%2C%20where%20is%20your%20showroom%3F" target="_blank" rel="noopener">Ask for directions</a><a href="#bridal">Bridal collection</a><a href="#loom">Weave your own</a></div>
   <div><b>Explore</b><a href="#moods">Six moods</a><a href="#look">Try the look</a><a href="#rack">The rack</a></div>
  </div>
- <p class="note">© 2026 Ponnila Silks, Thrissur. Ponnila is a demo brand: its name, history, saree names and prices are made up. Website by <a href="https://moduleorbit.in">Module Orbit</a>.</p>
+ <p class="note">© 2026 Ponnila Silks, Thrissur. This is a sample website: the shop’s history, saree names and prices are made up. Website by <a href="https://moduleorbit.in">Module Orbit</a>.</p>
 </div></footer>
 
+<script>
+/* brand wordmark follows the page title, so a "Try with my details" preview shows the visitor's shop name */
+(function(){var BN=document.title.split(",")[0].trim(),SH=(BN.replace(/\s+silks?$/i,"")||BN).toUpperCase();window.__brand=SH;if(SH==="PONNILA")return;
+var c=document.querySelector(".menu .crest");if(c)c.textContent=SH;
+var w=document.querySelector("#open .crest .w");if(w){w.innerHTML=SH.split("").map(function(ch,i){return '<tspan style="animation-delay:'+(2.05+i*.07).toFixed(2)+'s">'+ch.replace(/[<&]/g,"")+'</tspan>'}).join("");if(SH.length>8)w.style.fontSize=Math.round(58*8/SH.length)+"px"}
+var ml=document.querySelector("footer .ml");if(ml)ml.style.display="none";
+[].forEach.call(document.querySelectorAll("footer text.nm,footer text.st"),function(t){t.textContent=SH;if(SH.length>7)t.style.fontSize=Math.round(178*7/SH.length)+"px"})})();
+</script>
 <script>
 (function(){
 var RM=matchMedia("(prefers-reduced-motion: reduce)").matches,WA="919496770894";
