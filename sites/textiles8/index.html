@@ -333,6 +333,67 @@ footer .note{margin-top:30px;font-size:13px;color:#d7bfa8;max-width:70ch}
 .mo b{color:var(--gold2)}
 .mo{transition:opacity .3s}.mo.away{opacity:0;pointer-events:none}
 @media(max-width:860px){.mo{bottom:76px;right:12px;font-size:11px}}
+
+/* ---------- phone layout, matched to the source video ---------- */
+@media(max-width:860px){
+ .menu{top:10px!important;bottom:auto;left:10px;right:10px;padding:5px;background:linear-gradient(180deg,#7a1530,#5a0f22);border:0}
+ .menu.hide{transform:translateY(-150%)}
+ .menu .pill{display:none}.menu .crest{font-size:13px;padding:4px 12px}
+ .menu .bagbtn{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.25);margin-left:auto}.menu .bagbtn svg{stroke:#f3dca8}
+ .mo{bottom:12px}
+ .screen{padding:84px 0 30px}
+ .head{gap:8px}.head .sub{margin-top:4px;font-size:13.5px}
+ h2{font-size:34px}
+ /* hero: silk fills the screen, she stands tall, swatches down the right edge */
+ #hero{min-height:620px}
+ .woman{height:72%;bottom:118px}
+ .hbar{top:0;padding:0 0 22px;display:flex;flex-direction:column;justify-content:flex-end;background:linear-gradient(0deg,rgba(21,17,13,.7),rgba(21,17,13,0) 34%)}
+ .hbar .wrap{gap:12px}
+ .hbar .wrap>div:first-child{order:2}
+ .hbar .cta{flex-wrap:nowrap}.hbar .cta .pill{flex:1;justify-content:space-between;font-size:12.5px;white-space:nowrap;padding-left:14px}
+ .chooser{position:static}
+ .chooser .row{position:absolute;right:10px;top:31%;flex-direction:column}
+ .chooser .ar{display:none}
+ .chooser .dots{flex-direction:column;gap:9px}
+ .chooser .dots button{width:26px;height:26px}
+ .chooser b{margin-top:0;font-size:22px}
+ .chooser small{display:none}
+ .hbuy{margin-top:4px}.hbuy span{font-size:17px}.hbuy .pill{padding:5px 5px 5px 12px;font-size:12.5px}
+ /* moods: one tall window at a time */
+ .arches{min-height:66vh;gap:14px;margin-top:20px;scrollbar-width:none}
+ .arches::-webkit-scrollbar{display:none}
+ .arch{flex:0 0 84%}
+ /* try the look: she fills the frame, pieces in one row */
+ .look{gap:10px;margin-top:10px}
+ .stage{height:58vh}
+ .lw{bottom:46px;height:92%}
+ .pieces{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:2px}
+ .pieces::-webkit-scrollbar{display:none}
+ .pc{flex:0 0 58px;padding:6px;border-radius:12px}.pc img{height:44px}.pc b{display:none}.pc .pr{font-size:10.5px;text-align:center}
+ .lookcta{margin-top:12px;flex-wrap:nowrap}.lookcta small{font-size:11.5px}
+ /* muse */
+ #muse .ov{padding:84px 0 28px}
+ #musecap{max-width:none;text-align:left;margin-left:0;flex:1}
+ #muse .ov .wrap:last-child{flex-direction:column-reverse;align-items:stretch!important}
+ /* forever saree: one big card with the next one peeking */
+ .filters{margin-top:12px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.filters button{flex:none;padding:7px 13px;font-size:12.5px}
+ .arc{min-height:68vh}
+ .ac{width:74vw;height:60vh;margin-left:-37vw;top:10px}
+ .ac .card{height:84%}.ac img{height:102%}
+ .ac .tx{bottom:auto;top:calc(100% + 8px)}
+ /* rack */
+ .rack{min-height:62vh}
+ .hg{width:118px;margin-left:-59px}
+ /* films */
+ .strip{min-height:72vh}
+ .fc{width:60vw;height:106vw;margin:-53vw 0 0 -30vw}
+ /* bridal */
+ .bride{height:64%}
+ .corr{min-height:66vh}
+ /* loom */
+ .loom{height:46vh}
+ footer{padding:50px 0 100px}
+}
 @media(prefers-reduced-motion:reduce){.ticker .t{animation:none}#open{display:none}}
 </style>
 </head>
@@ -564,12 +625,12 @@ AC.forEach(function(c){var d=document.createElement("div");d.className="ac";d.st
  d.onclick=function(){if(amoved)return;bagAdd(c[1],c[4])};arc.appendChild(d);acEls.push(d)});
 var fl=document.getElementById("filters");kinds.forEach(function(k){var b=document.createElement("button");b.type="button";b.textContent=k;b.setAttribute("aria-pressed",k==="All");b.onclick=function(){kind=k;[].forEach.call(fl.children,function(x){x.setAttribute("aria-pressed",x===b)});refilter()};fl.appendChild(b)});
 function refilter(){shownIdx=[];AC.forEach(function(c,i){var ok=kind==="All"||c[2]===kind;acEls[i].classList.toggle("out",!ok);if(ok)shownIdx.push(i)});apos=0;layArc(true)}
-function layArc(rise){var n=shownIdx.length,cw=small()?150:210;shownIdx.forEach(function(ix,j){var d=j-apos;if(n>4){if(d>n/2)d-=n;if(d<-n/2)d+=n}var a=Math.abs(d);
+function layArc(rise){var n=shownIdx.length,cw=small()?innerWidth*.8:210;shownIdx.forEach(function(ix,j){var d=j-apos;if(n>4){if(d>n/2)d-=n;if(d<-n/2)d+=n}var a=Math.abs(d);
  acEls[ix].style.transform="translateX("+(d*cw)+"px) translateY("+(d*d*14+(rise?0:0))+"px) rotate("+(d*4)+"deg) scale("+(1-Math.min(a,3)*.05)+")";acEls[ix].style.zIndex=100-Math.round(a*10);acEls[ix].style.opacity=a>3.4?0:1})}
 refilter();
 var adown=false,ax=0,ap0=0,amoved=false,av=0;
 arc.addEventListener("pointerdown",function(e){adown=true;amoved=false;ax=e.clientX;ap0=apos});
-addEventListener("pointermove",function(e){if(!adown)return;var dx=e.clientX-ax;if(Math.abs(dx)>6)amoved=true;var n=shownIdx.length;apos=ap0-dx/(small()?150:210);if(n>4)apos=((apos%n)+n)%n;else apos=clamp(apos,0,n-1);layArc()});
+addEventListener("pointermove",function(e){if(!adown)return;var dx=e.clientX-ax;if(Math.abs(dx)>6)amoved=true;var n=shownIdx.length;apos=ap0-dx/(small()?innerWidth*.8:210);if(n>4)apos=((apos%n)+n)%n;else apos=clamp(apos,0,n-1);layArc()});
 addEventListener("pointerup",function(){if(!adown)return;adown=false;var tgt=Math.round(apos),st=apos,t0=performance.now();(function f(now){var k=clamp((now-t0)/450,0,1);k=1-Math.pow(1-k,3);apos=st+(tgt-st)*k;layArc();if(k<1)requestAnimationFrame(f)})(t0);setTimeout(function(){amoved=false},50)});
 addEventListener("resize",function(){layArc()});
 
@@ -579,7 +640,7 @@ var strip=document.getElementById("strip"),fcs=[],fpos=0;
 function rel(i){var n=F.length;return ((i-fpos)%n+n+n/2)%n-n/2}
 F.forEach(function(f,i){var d=document.createElement("div");d.className="fc";d.innerHTML='<div class="bg" style="background:radial-gradient(80% 70% at 50% 35%,'+f[3]+'aa,'+f[3]+')"></div><img src="'+f[0]+'" alt="" loading="lazy"><span class="play">▶</span><div class="t">'+f[1]+'<small>'+f[2]+'</small></div>';
  d.onclick=function(){var k=rel(i);if(Math.abs(k)<.5)openStory(i);else fpos+=k};strip.appendChild(d);fcs.push(d)});
-function layFilms(){var cw=small()?120:230;fcs.forEach(function(d,i){var k=rel(i),a=Math.abs(k);d.style.transform="translateX("+(k*cw)+"px) scale("+(1.22-Math.min(a,2.5)*.2)+") rotateY("+(-k*10)+"deg)";d.style.zIndex=100-Math.round(a*10);d.style.filter="brightness("+(1-Math.min(a,2.5)*.18)+")";d.classList.toggle("mid",a<.5)})}
+function layFilms(){var cw=small()?innerWidth*.62:230;fcs.forEach(function(d,i){var k=rel(i),a=Math.abs(k);d.style.transform="translateX("+(k*cw)+"px) scale("+((small()?1:1.22)-Math.min(a,2.5)*.2)+") rotateY("+(-k*10)+"deg)";d.style.zIndex=100-Math.round(a*10);d.style.filter="brightness("+(1-Math.min(a,2.5)*.18)+")";d.classList.toggle("mid",a<.5)})}
 var fdrift=true;strip.addEventListener("pointerenter",function(){fdrift=false});strip.addEventListener("pointerleave",function(){fdrift=true});
 (function fl(){if(fdrift&&!RM&&!document.getElementById("story").classList.contains("on"))fpos+=.0016;layFilms();requestAnimationFrame(fl)})();
 var story=document.getElementById("story"),sframe=document.getElementById("sframe"),scur=0,stimer;
