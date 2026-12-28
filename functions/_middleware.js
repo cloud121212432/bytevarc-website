@@ -136,12 +136,15 @@ export async function onRequest(ctx) {
 
   // personalisation: query wins, then cookie; ?name= (empty) clears it
   const hasQ = url.searchParams.has("name");
-  let name = hasQ ? clean(url.searchParams.get("name"), 40) : clean(cookie(ctx.request, "bvn"), 40);
-  let town = hasQ ? clean(url.searchParams.get("town"), 30) : clean(cookie(ctx.request, "bvt"), 30);
+  // the remembered name only carries across pages of the same preview, not to a fresh visit of the plain link
+  let inner = false;
+  try { inner = new URL(ctx.request.headers.get("Referer") || "").host === host; } catch (e) {}
+  let name = hasQ ? clean(url.searchParams.get("name"), 40) : (inner ? clean(cookie(ctx.request, "bvn"), 40) : "");
+  let town = hasQ ? clean(url.searchParams.get("town"), 30) : (inner ? clean(cookie(ctx.request, "bvt"), 30) : "");
   if (!name) town = "";
   // colour: ?c=RRGGBB repaints the accent colour (remembered in a cookie); ?c= (empty) clears it
   const hasC = url.searchParams.has("c");
-  let col = (hasC ? url.searchParams.get("c") : cookie(ctx.request, "bvc")) || "";
+  let col = (hasC ? url.searchParams.get("c") : (inner ? cookie(ctx.request, "bvc") : "")) || "";
   col = col.replace(/[^0-9a-fA-F]/g, "").slice(0, 6);
   if (col.length !== 6) col = "";
 
