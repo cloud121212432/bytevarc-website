@@ -469,10 +469,10 @@ function sm(x){return x*x*(3-2*x)}
 [v2,v3].forEach(function(v){fetch(v.dataset.src).then(function(r){return r.blob()}).then(function(b){v.src=URL.createObjectURL(b);v.addEventListener("loadeddata",heroF,{once:true})}).catch(function(){v.src=v.dataset.src})});
 function heroF(){var r=hero.getBoundingClientRect(),ph=hero.firstElementChild.offsetHeight,p=RM?0:clamp(-r.top/Math.max(1,r.height-ph),0,1);hero.style.setProperty("--p",p.toFixed(3));
  var a=clamp(p/.42,0,1);bg1.style.transform="scale("+(1+sm(a)*.95)+")";bg1.style.filter="blur("+(sm(clamp((p-.3)/.12,0,1))*6)+"px)";
- var b=clamp((p-.32)/.1,0,1);bg2.style.opacity=sm(b);bg2.style.transform="scale("+(1.18-clamp((p-.32)/.4,0,1)*.08+clamp((p-.42)/.3,0,1)*.2)+")";
+ var b=clamp((p-.32)/.1,0,1);bg2.style.opacity=sm(b);bg2.style.transform="scale("+(1+clamp((p-.32)/.4,0,1)*.04)+")";
  var c=clamp((p-.64)/.1,0,1),k3=clamp((p-.64)/.36,0,1);bg3.style.opacity=sm(c);
- if(innerWidth<innerHeight){bg3.style.transform="scale(1.02)";var o3=(18+64*sm(k3)).toFixed(1)+"% 60%",o2=(36+26*sm(clamp((p-.32)/.36,0,1))).toFixed(1)+"% 50%";bg3.style.backgroundPosition=o3;v3.style.objectPosition=o3;bg2.style.backgroundPosition=o2;v2.style.objectPosition=o2}
- else{bg3.style.transform="scale("+(1.12+k3*.14)+")";bg3.style.backgroundPosition="";bg2.style.backgroundPosition="";v3.style.objectPosition="50% 60%";v2.style.objectPosition=""}
+ if(innerWidth<innerHeight){bg3.style.transform="none";var o3=(18+64*sm(k3)).toFixed(1)+"% 60%",o2=(36+26*sm(clamp((p-.32)/.36,0,1))).toFixed(1)+"% 50%";bg3.style.backgroundPosition=o3;v3.style.objectPosition=o3;bg2.style.backgroundPosition=o2;v2.style.objectPosition=o2}
+ else{bg3.style.transform="scale("+(1+k3*.04)+")";bg3.style.backgroundPosition="";bg2.style.backgroundPosition="";v3.style.objectPosition="50% 60%";v2.style.objectPosition=""}
  if(v2.readyState>0&&v2.duration){var tw=clamp((p-.3)/.42,0,1)*(v2.duration-.05);if(Math.abs(v2.currentTime-tw)>.03)v2.currentTime=tw}
  if(p>=.62){if(v3.paused&&!RM)v3.play().catch(function(){})}else if(!v3.paused)v3.pause();
  caps.forEach(function(k){document.getElementById(k[0]).classList.toggle("on",p>=k[1]&&p<k[2])})}
