@@ -69,6 +69,7 @@ section{position:relative}
 .scene{position:absolute;inset:0;perspective:1000px}
 .lay{position:absolute;left:50%;bottom:0;transform-origin:50% 100%;will-change:transform,opacity}
 .bgph{position:absolute;inset:0;background:center 50%/cover no-repeat;transform-origin:50% 55%;will-change:transform,opacity,filter}
+.bgph video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%;display:block}
 .bgph.w1{background-image:url(img/walk1.webp)}.bgph.w2{background-image:url(img/walk2.webp);opacity:0}.bgph.w3{background-image:url(img/walk3.webp);opacity:0;background-position:50% 60%}
 .fig{height:62vh;filter:drop-shadow(0 20px 30px rgba(0,0,0,.45)) saturate(1.02)}
 .vig{position:absolute;inset:0;pointer-events:none;background:radial-gradient(120% 90% at 50% 40%,rgba(0,0,0,0) 45%,rgba(20,8,6,.55)),linear-gradient(0deg,rgba(20,8,6,.55),rgba(20,8,6,0) 35%)}
@@ -335,7 +336,7 @@ footer{padding:20px 0 40px}
 <section id="hero" aria-label="Walk into the Mayil showroom">
  <div class="pin">
   <div class="scene" id="scene">
-   <div class="bgph w1" id="bg1"></div><div class="bgph w2" id="bg2"></div><div class="bgph w3" id="bg3"></div>
+   <div class="bgph w1" id="bg1"></div><div class="bgph w2" id="bg2"><video id="v2" muted playsinline preload="auto" poster="img/walk2.webp" src="img/walk2.mp4"></video></div><div class="bgph w3" id="bg3"><video id="v3" muted playsinline loop preload="auto" poster="img/walk3.webp" src="img/walk3.mp4"></video></div>
   </div>
   <div class="vig"></div>
   <div class="cap c1" id="cap1"><div class="eb">Kanchipuram · Pure zari · Handwoven silk</div><h1>Woven for the Divine.</h1><p>Mayil Silks brings the temple looms of Kanchipuram to Round West, Thrissur. Heritage colours, bordered in real zari and finished by hand.</p><div class="cta"><a class="pill" href="#look">Try the Look <i>→</i></a><a class="pill w" href="#rail">Browse the Rack <i>→</i></a></div></div>
@@ -460,7 +461,7 @@ addEventListener("scroll",function(){var y=scrollY;if(!small()){menu.classList.t
 links[0].classList.add("on");
 
 /* ----- hero: walk into the showroom ----- */
-var hero=document.getElementById("hero"),bg1=document.getElementById("bg1"),bg2=document.getElementById("bg2"),bg3=document.getElementById("bg3");
+var v2=document.getElementById("v2"),v3=document.getElementById("v3"),hero=document.getElementById("hero"),bg1=document.getElementById("bg1"),bg2=document.getElementById("bg2"),bg3=document.getElementById("bg3");
 // one continuous walk: through the drapes -> into the showroom -> at the table
 var caps=[["cap1",0,.2],["cap2",.24,.44],["cap3",.48,.7],["cap5",.74,1.01]];
 function sm(x){return x*x*(3-2*x)}
@@ -468,8 +469,10 @@ function heroF(){var r=hero.getBoundingClientRect(),ph=hero.firstElementChild.of
  var a=clamp(p/.42,0,1);bg1.style.transform="scale("+(1+sm(a)*.95)+")";bg1.style.filter="blur("+(sm(clamp((p-.3)/.12,0,1))*6)+"px)";
  var b=clamp((p-.32)/.1,0,1);bg2.style.opacity=sm(b);bg2.style.transform="scale("+(1.18-clamp((p-.32)/.4,0,1)*.08+clamp((p-.42)/.3,0,1)*.2)+")";
  var c=clamp((p-.64)/.1,0,1),k3=clamp((p-.64)/.36,0,1);bg3.style.opacity=sm(c);
- if(innerWidth<innerHeight){bg3.style.transform="scale(1.02)";bg3.style.backgroundPosition=(18+64*sm(k3)).toFixed(1)+"% 60%";bg2.style.backgroundPosition=(36+26*sm(clamp((p-.32)/.36,0,1))).toFixed(1)+"% 50%"}
- else{bg3.style.transform="scale("+(1.12+k3*.14)+")";bg3.style.backgroundPosition="";bg2.style.backgroundPosition=""}
+ if(innerWidth<innerHeight){bg3.style.transform="scale(1.02)";var o3=(18+64*sm(k3)).toFixed(1)+"% 60%",o2=(36+26*sm(clamp((p-.32)/.36,0,1))).toFixed(1)+"% 50%";bg3.style.backgroundPosition=o3;v3.style.objectPosition=o3;bg2.style.backgroundPosition=o2;v2.style.objectPosition=o2}
+ else{bg3.style.transform="scale("+(1.12+k3*.14)+")";bg3.style.backgroundPosition="";bg2.style.backgroundPosition="";v3.style.objectPosition="50% 60%";v2.style.objectPosition=""}
+ if(v2.readyState>0&&v2.duration){var tw=clamp((p-.3)/.42,0,1)*(v2.duration-.05);if(Math.abs(v2.currentTime-tw)>.03)v2.currentTime=tw}
+ if(p>=.62){if(v3.paused&&!RM)v3.play().catch(function(){})}else if(!v3.paused)v3.pause();
  caps.forEach(function(k){document.getElementById(k[0]).classList.toggle("on",p>=k[1]&&p<k[2])})}
 addEventListener("scroll",function(){requestAnimationFrame(heroF)},{passive:true});addEventListener("resize",heroF);heroF();
 
