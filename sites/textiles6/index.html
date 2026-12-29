@@ -336,7 +336,7 @@ footer{padding:20px 0 40px}
 <section id="hero" aria-label="Walk into the Mayil showroom">
  <div class="pin">
   <div class="scene" id="scene">
-   <div class="bgph w1" id="bg1"></div><div class="bgph w2" id="bg2"><video id="v2" muted playsinline preload="auto" poster="img/walk2.webp" src="img/walk2.mp4"></video></div><div class="bgph w3" id="bg3"><video id="v3" muted playsinline loop preload="auto" poster="img/walk3.webp" src="img/walk3.mp4"></video></div>
+   <div class="bgph w1" id="bg1"></div><div class="bgph w2" id="bg2"><video id="v2" muted playsinline preload="auto" poster="img/walk2.webp" data-src="img/walk2.mp4"></video></div><div class="bgph w3" id="bg3"><video id="v3" muted playsinline loop preload="auto" poster="img/walk3.webp" data-src="img/walk3.mp4"></video></div>
   </div>
   <div class="vig"></div>
   <div class="cap c1" id="cap1"><div class="eb">Kanchipuram · Pure zari · Handwoven silk</div><h1>Woven for the Divine.</h1><p>Mayil Silks brings the temple looms of Kanchipuram to Round West, Thrissur. Heritage colours, bordered in real zari and finished by hand.</p><div class="cta"><a class="pill" href="#look">Try the Look <i>→</i></a><a class="pill w" href="#rail">Browse the Rack <i>→</i></a></div></div>
@@ -465,6 +465,8 @@ var v2=document.getElementById("v2"),v3=document.getElementById("v3"),hero=docum
 // one continuous walk: through the drapes -> into the showroom -> at the table
 var caps=[["cap1",0,.2],["cap2",.24,.44],["cap3",.48,.7],["cap5",.74,1.01]];
 function sm(x){return x*x*(3-2*x)}
+// load the clips whole (as blobs) so they can be scrubbed even where the server ignores byte ranges
+[v2,v3].forEach(function(v){fetch(v.dataset.src).then(function(r){return r.blob()}).then(function(b){v.src=URL.createObjectURL(b);v.addEventListener("loadeddata",heroF,{once:true})}).catch(function(){v.src=v.dataset.src})});
 function heroF(){var r=hero.getBoundingClientRect(),ph=hero.firstElementChild.offsetHeight,p=RM?0:clamp(-r.top/Math.max(1,r.height-ph),0,1);hero.style.setProperty("--p",p.toFixed(3));
  var a=clamp(p/.42,0,1);bg1.style.transform="scale("+(1+sm(a)*.95)+")";bg1.style.filter="blur("+(sm(clamp((p-.3)/.12,0,1))*6)+"px)";
  var b=clamp((p-.32)/.1,0,1);bg2.style.opacity=sm(b);bg2.style.transform="scale("+(1.18-clamp((p-.32)/.4,0,1)*.08+clamp((p-.42)/.3,0,1)*.2)+")";
