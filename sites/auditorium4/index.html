@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nila Convention Centre, Thrissur — Wedding hall for 1,000 guests</title>
+<meta name="description" content="Walk through a Kerala wedding hall in 3D: 1,000-seat main hall, mini hall, dining hall, mandap stage and parking. Check a free date and ask on WhatsApp.">
+<meta name="theme-color" content="#0E2219">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--leaf:#0E2219;--leaf2:#14301F;--ivory:#F7F1E3;--muted:#C8BFA9;--gold:#C9A24B;--mari:#F2A007;--kum:#B3261E;--line:rgba(201,162,75,.28)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--leaf);color:var(--ivory);font:17px/1.6 Figtree,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+button{font:inherit;cursor:pointer;color:inherit}
+:focus-visible{outline:3px solid var(--mari);outline-offset:3px}
+h1,h2,h3{font-family:"Instrument Serif",Georgia,serif;font-weight:400;line-height:1.02;margin:0}
+.wrap{max-width:1160px;margin:auto;padding:0 28px}
+/* top bar */
+.menu{position:fixed;inset:14px 14px auto;z-index:20;display:flex;align-items:center;gap:18px;padding:10px 12px 10px 20px;border-radius:16px;background:rgba(14,34,25,.62);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid var(--line)}
+.brand{text-decoration:none;display:flex;align-items:baseline;gap:8px;margin-right:auto}
+.brand .bn{font-family:"Instrument Serif",serif;font-style:italic;font-size:30px;line-height:1;color:var(--mari)}
+.brand small{font-size:12px;letter-spacing:.04em;color:var(--muted)}
+.menu nav{display:flex;gap:18px;font-size:15px}
+.menu nav a{text-decoration:none;color:var(--muted)}.menu nav a:hover{color:var(--ivory)}
+.pill{display:inline-flex;align-items:center;gap:8px;background:var(--mari);color:#231400;font-weight:700;text-decoration:none;border-radius:12px;padding:11px 16px;border:0;white-space:nowrap}
+.pill.ghost{background:transparent;color:var(--ivory);border:1.5px solid var(--line)}
+/* hero */
+#hero{height:520vh;position:relative}
+#hero .pin{position:sticky;top:0;height:100vh;height:100lvh;overflow:hidden}
+#scene{position:absolute;inset:0;width:100%;height:100%;display:block}
+.shade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(14,34,25,.78) 0%,rgba(14,34,25,.25) 45%,rgba(14,34,25,0) 65%),linear-gradient(0deg,rgba(14,34,25,.55),rgba(14,34,25,0) 40%)}
+.cap{position:absolute;left:max(28px,calc((100vw - 1160px)/2 + 28px));bottom:12vh;max-width:560px;opacity:0;transform:translateY(24px);transition:opacity .6s,transform .6s;pointer-events:none}
+.cap.on{opacity:1;transform:none;pointer-events:auto}
+.cap .kick{font-size:14px;letter-spacing:.08em;color:var(--mari);margin-bottom:12px;display:flex;gap:10px;align-items:center}
+.cap .kick:before{content:"";width:28px;height:1.5px;background:var(--gold)}
+.cap h1{font-size:clamp(52px,8.4vw,112px)}
+.cap h1 em{color:var(--mari)}
+.cap h2{font-size:clamp(40px,5.6vw,76px)}
+.cap p{color:var(--muted);font-size:clamp(16px,1.4vw,19px);margin:16px 0 0;max-width:460px}
+.cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}
+.decor{display:flex;gap:8px;margin-top:20px;flex-wrap:wrap}
+.decor button{display:flex;align-items:center;gap:8px;border:1.5px solid var(--line);background:rgba(14,34,25,.6);border-radius:999px;padding:8px 14px 8px 8px;font-weight:600;font-size:15px}
+.decor button i{width:22px;height:22px;border-radius:50%;display:block}
+.decor button[aria-pressed=true]{border-color:var(--mari);background:rgba(242,160,7,.16)}
+.hint{position:absolute;right:28px;bottom:30px;color:var(--muted);font-size:13px;letter-spacing:.06em;opacity:calc(1 - var(--p,0)*12)}
+.prog{position:absolute;left:0;bottom:0;height:3px;background:var(--mari);width:calc(var(--p,0)*100%)}
+/* sections */
+section{padding:110px 0}
+.sh{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:end;margin-bottom:46px}
+.sh h2{font-size:clamp(44px,6vw,80px)}
+.sh p{color:var(--muted);margin:0;max-width:460px}
+.halls{display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:18px}
+.hall{border:1px solid var(--line);border-radius:22px;padding:28px;background:var(--leaf2);display:flex;flex-direction:column;min-height:340px}
+.hall .n{font-family:"Instrument Serif",serif;font-size:clamp(64px,7vw,104px);line-height:.9;color:var(--mari)}
+.hall .u{color:var(--muted);font-size:14px;margin-bottom:auto}
+.hall h3{font-size:36px;margin-top:26px}
+.hall ul{margin:10px 0 0;padding:0;list-style:none;color:var(--muted);font-size:15px}
+.hall li{padding:5px 0;border-top:1px solid var(--line)}
+.big{background:linear-gradient(160deg,#1c3a28,#0f2519)}
+.incl{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line)}
+.incl div{padding:26px 26px 26px 0;border-bottom:1px solid var(--line)}
+.incl b{display:block;font-family:"Instrument Serif",serif;font-weight:400;font-size:30px;line-height:1.1;margin-bottom:6px}
+.incl span{color:var(--muted);font-size:15px}
+.rates{width:100%;border-collapse:collapse;font-size:17px}
+.rates th{text-align:left;font-weight:500;color:var(--muted);font-size:14px;padding:12px 10px;border-bottom:1px solid var(--line)}
+.rates td{padding:18px 10px;border-bottom:1px solid var(--line)}
+.rates td:first-child{font-family:"Instrument Serif",serif;font-size:28px}
+.rates .n{text-align:right;font-variant-numeric:tabular-nums}
+.addons{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.addons span{border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-size:15px;color:var(--muted)}
+.addons b{color:var(--ivory);font-weight:600}
+/* date check */
+.datebox{display:grid;grid-template-columns:1.3fr 1fr;gap:28px;align-items:start}
+.cal{background:var(--ivory);color:#1d1a12;border-radius:22px;padding:20px}
+.calhead{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.calhead h3{font-size:32px;margin-right:auto}
+.calhead button{width:42px;height:42px;border-radius:12px;border:1.5px solid #d8ccb2;background:#fff;font-size:20px}
+.tabs{display:flex;gap:6px;margin-bottom:12px}
+.tabs button{border:1.5px solid #d8ccb2;background:#fff;border-radius:10px;padding:7px 12px;font-weight:600;font-size:14px}
+.tabs button[aria-pressed=true]{background:#1d1a12;color:#fff;border-color:#1d1a12}
+.grid{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}
+.dw{font-size:12px;text-align:center;color:#7a705c}
+.d{border:1.5px solid #e6dcc6;background:#fff;border-radius:10px;min-height:58px;padding:6px;text-align:left;display:flex;flex-direction:column;gap:3px;font-size:14px}
+.d i{font-style:normal;font-size:10.5px;border-radius:4px;padding:0 4px;font-weight:600}
+.d i.f{background:#DCFCE7;color:#166534}.d i.x{background:#FFE4E6;color:#9F1239}
+.d.out{visibility:hidden}.d.past{opacity:.35;pointer-events:none}
+.d[aria-pressed=true]{border-color:var(--mari);box-shadow:0 0 0 1.5px var(--mari)}
+.pickd{border:1px solid var(--line);border-radius:22px;padding:24px;background:var(--leaf2)}
+.pickd h3{font-size:34px;margin-bottom:6px}
+.pickd p{color:var(--muted);margin:0 0 14px}
+.opt{display:flex;justify-content:space-between;align-items:center;gap:12px;border-top:1px solid var(--line);padding:14px 0}
+.opt small{display:block;color:var(--muted)}
+.opt .no{color:#fca5a5;font-weight:600}
+/* visit */
+.visit{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.form{border:1px solid var(--line);border-radius:22px;padding:24px;background:var(--leaf2);display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.form label{font-size:13px;color:var(--muted);display:block;margin-bottom:4px}
+.form input,.form select{width:100%;font:inherit;color:var(--ivory);background:#0c1d15;border:1.5px solid var(--line);border-radius:12px;padding:11px 12px}
+.form .full{grid-column:1/-1}
+.facts p{margin:0 0 18px;color:var(--muted)}.facts b{display:block;color:var(--ivory);font-family:"Instrument Serif",serif;font-weight:400;font-size:28px}
+footer{border-top:1px solid var(--line);padding:46px 0 80px;color:var(--muted);font-size:15px}
+footer .big{font-family:"Instrument Serif",serif;font-style:italic;font-size:clamp(60px,10vw,150px);color:var(--mari);line-height:1;background:none}
+.mob{position:fixed;right:14px;bottom:14px;z-index:15;background:rgba(14,34,25,.8);border:1px solid var(--line);border-radius:999px;padding:7px 13px;font-size:13px;color:var(--muted);text-decoration:none}
+.mob b{color:var(--ivory)}
+@media(max-width:900px){.menu nav{display:none}.sh,.datebox,.visit{grid-template-columns:1fr}.halls{grid-template-columns:1fr}.hall{min-height:0}.incl{grid-template-columns:1fr 1fr}section{padding:80px 0}}
+@media(max-width:560px){.wrap{padding:0 18px}.cap{left:18px;right:18px;bottom:9vh}.shade{background:linear-gradient(0deg,rgba(14,34,25,.88) 0%,rgba(14,34,25,.35) 55%,rgba(14,34,25,0) 75%)}.incl{grid-template-columns:1fr}.brand small{display:none}.menu{inset:10px 10px auto}.pill{padding:10px 13px}.form{grid-template-columns:1fr}.d{min-height:50px;padding:4px}.d i{font-size:9px;padding:0 2px}.rates td:first-child{font-size:22px}.hint{display:none}}
+@media(prefers-reduced-motion:reduce){.cap{transition:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="menu"><a class="brand" href="#hero"><span class="bn">Nila</span><small>Convention Centre</small></a>
+<nav aria-label="Sections"><a href="#halls">Halls</a><a href="#included">What's included</a><a href="#rent">Rent</a><a href="#dates">Free dates</a><a href="#visit">Visit</a></nav>
+<a class="pill" href="#dates">Check a date</a></header>
+
+<main>
+<section id="hero" aria-label="Walk through the hall" style="padding:0">
+ <div class="pin">
+  <canvas id="scene" aria-hidden="true"></canvas>
+  <div class="shade"></div>
+  <div class="cap on" data-a="0" data-b="0.13"><div class="kick">Kuttanellur, Thrissur</div><h1><span class="bn2">Nila</span> <em>Convention</em> Centre</h1><p>A wedding hall for up to 1,000 guests. Scroll to walk in.</p><div class="cta"><a class="pill" href="#dates">Check a free date</a><a class="pill ghost" id="waTop" href="#" target="_blank" rel="noopener">Ask on WhatsApp</a></div></div>
+  <div class="cap" data-a="0.18" data-b="0.42"><div class="kick">Main hall</div><h2>One long aisle,<br>a thousand seats.</h2><p>Covered chairs, a red-carpet aisle and a clear view of the stage from every row.</p></div>
+  <div class="cap" data-a="0.46" data-b="0.68"><div class="kick">Fully air-conditioned</div><h2>Under the<br>chandeliers.</h2><p>Three crystal chandeliers, warm wall lights and fairy lights across the ceiling. Cool even on a May afternoon.</p></div>
+  <div class="cap" data-a="0.72" data-b="1.01"><div class="kick">The stage</div><h2>A mandap dressed<br>your way.</h2><p>Pick a decor and see it on the stage.</p><div class="decor" role="group" aria-label="Stage decor"><button data-decor="marigold" aria-pressed="true"><i style="background:#F29B0E"></i>Marigold</button><button data-decor="jasmine" aria-pressed="false"><i style="background:#FFFBEF"></i>Jasmine</button><button data-decor="rose" aria-pressed="false"><i style="background:#C81E4A"></i>Rose</button></div><div class="cta"><a class="pill" href="#dates">Check a free date</a></div></div>
+  <div class="hint">SCROLL TO WALK IN</div>
+  <div class="prog"></div>
+ </div>
+</section>
+
+<section id="halls"><div class="wrap">
+ <div class="sh"><h2>Three halls under one roof.</h2><p>Hold the wedding in the main hall, the engagement or birthday in the mini hall, and the sadya in the dining hall next door.</p></div>
+ <div class="halls">
+  <div class="hall big"><div class="n">1,000</div><div class="u">guests seated</div><h3>Main hall</h3><ul><li>9,000 sq ft, fully air-conditioned</li><li>Mandap stage with steps and lighting</li><li>Bride and groom rooms behind the stage</li></ul></div>
+  <div class="hall"><div class="n">250</div><div class="u">guests seated</div><h3>Mini hall</h3><ul><li>Engagements, birthdays, baptisms</li><li>Its own entrance and stage</li></ul></div>
+  <div class="hall"><div class="n">600</div><div class="u">seated per sitting</div><h3>Dining hall</h3><ul><li>Banana-leaf sadya or buffet</li><li>Wash area and kitchen access</li></ul></div>
+ </div>
+</div></section>
+
+<section id="included" style="padding-top:0"><div class="wrap">
+ <div class="sh"><h2>What comes with the hall.</h2><p>The things families ask about first, sorted before you arrive.</p></div>
+ <div class="incl">
+  <div><b>Parking for 200 cars</b><span>With attendants on the day, and space for the bridal car at the door.</span></div>
+  <div><b>Generator backup</b><span>Full backup for AC, lights and sound, so a power cut doesn't stop the muhurtham.</span></div>
+  <div><b>Sound and stage lights</b><span>Mics, speakers and warm stage lighting are part of the rent.</span></div>
+  <div><b>Your caterer or ours</b><span>Use our kitchen team for sadya and biriyani, or bring your own caterer.</span></div>
+  <div><b>Lift and ramp</b><span>Easy for grandparents and wheelchairs, from the car park to the hall.</span></div>
+  <div><b>Decor team</b><span>Marigold, jasmine or rose mandaps, entrance arches and photo corners.</span></div>
+ </div>
+</div></section>
+
+<section id="rent" style="padding-top:0"><div class="wrap">
+ <div class="sh"><h2>Hall rent.</h2><p>Rent covers the hall, chairs, sound and stage lights. GST is extra. Prices on this sample site are made up.</p></div>
+ <table class="rates"><thead><tr><th>Hall</th><th class="n">Morning<br>8 am – 2 pm</th><th class="n">Evening<br>4 pm – 11 pm</th><th class="n">Full day</th></tr></thead>
+ <tbody><tr><td>Main hall</td><td class="n">₹45,000</td><td class="n">₹40,000</td><td class="n">₹75,000</td></tr><tr><td>Mini hall</td><td class="n">₹15,000</td><td class="n">₹12,000</td><td class="n">₹25,000</td></tr></tbody></table>
+ <div class="addons"><span>Air conditioning <b>₹12,000</b></span><span>Dining hall <b>₹10,000</b></span><span>Stage decoration <b>from ₹25,000</b></span><span>Catering <b>from ₹380 a plate</b></span><span>Bride / groom room <b>₹3,000</b></span></div>
+</div></section>
+
+<section id="dates" style="padding-top:0"><div class="wrap">
+ <div class="sh"><h2>See which dates are free.</h2><p>Tap a date to see the morning and evening, then ask us on WhatsApp. We'll hold the date for you for three days.</p></div>
+ <div class="datebox">
+  <div class="cal"><div class="calhead"><h3 id="mt"></h3><button id="pv" aria-label="Previous month">‹</button><button id="nx" aria-label="Next month">›</button></div>
+   <div class="tabs" role="group" aria-label="Hall"><button data-h="main" aria-pressed="true">Main hall</button><button data-h="mini" aria-pressed="false">Mini hall</button></div>
+   <div class="grid" id="dw"></div><div class="grid" id="g" style="margin-top:5px"></div></div>
+  <div class="pickd" id="pick"><h3>Pick a date</h3><p>Green means the slot is free. Sundays and auspicious days go first, so ask early.</p></div>
+ </div>
+</div></section>
+
+<section id="visit" style="padding-top:0"><div class="wrap">
+ <div class="sh"><h2>Come and see the hall.</h2><p>Visit any day between 9 am and 7 pm. Tell us your date and we'll have the hall lit and ready to show you.</p></div>
+ <div class="visit">
+  <div class="facts"><p><b>Kuttanellur, Thrissur</b>On the Thrissur–Kodungallur road, 15 minutes from Thrissur town.</p><p><b>Open daily, 9 am to 7 pm</b>Site visits and bookings at the office near the main entrance.</p><p><a class="pill ghost" href="https://www.google.com/maps/search/Kuttanellur+Thrissur" target="_blank" rel="noopener">Open in Google Maps</a></p></div>
+  <form class="form" id="enq"><div><label for="eName">Your name</label><input id="eName" required autocomplete="name"></div><div><label for="eEvent">Event</label><select id="eEvent"><option>Wedding</option><option>Engagement</option><option>Reception</option><option>Birthday</option><option>Baptism</option><option>Other</option></select></div>
+   <div><label for="eDate">Date</label><input id="eDate" type="date"></div><div><label for="eGuests">Guests</label><input id="eGuests" type="number" min="1" placeholder="About how many"></div>
+   <div class="full"><button class="pill" type="submit" style="width:100%;justify-content:center">Send enquiry on WhatsApp</button></div></form>
+ </div>
+</div></section>
+</main>
+<footer><div class="wrap">
+ <div class="big bn">Nila</div>
+ <p>Nila Convention Centre, Thrissur.</p>
+ <p>This is a sample website by <a href="https://moduleorbit.in">Module Orbit</a>. The hall, prices and bookings are made up, and the 3D hall is built in code.</p>
+</div></footer>
+<a class="mob" href="https://moduleorbit.in" target="_blank" rel="noopener">Website by <b>Module Orbit</b></a>
+
+<script>
+(function(){var BN=document.title.split(",")[0].trim(),SH=BN.replace(/\s+(convention\s+cent(re|er)|auditorium|kalyana\s+mandapam|hall)\b.*$/i,"").trim()||BN;window.__brand=SH;if(SH==="Nila")return;
+[].forEach.call(document.querySelectorAll(".bn,.bn2"),function(e){e.textContent=SH});
+var b=document.querySelector(".brand .bn");if(SH.length>12)b.style.fontSize=Math.max(18,30-(SH.length-12)*0.9)+"px";})();
+</script>
+<script>
+(function(){
+var WA="919496770894",HN=document.title.split(",")[0].trim();
+function wa(t){return "https://wa.me/"+WA+"?text="+encodeURIComponent(t)}
+document.getElementById("waTop").href=wa("Hi "+HN+", I'd like to know about booking the hall.");
+document.getElementById("enq").addEventListener("submit",function(e){e.preventDefault();var n=document.getElementById("eName").value.trim(),d=document.getElementById("eDate").value,g=document.getElementById("eGuests").value,ev=document.getElementById("eEvent").value;
+ window.open(wa("Hi "+HN+", I'm "+n+". I'm planning a "+ev.toLowerCase()+(d?" on "+new Date(d+"T00:00:00").toLocaleDateString("en-IN",{day:"numeric",month:"long",year:"numeric"}):"")+(g?" for about "+g+" guests":"")+". Is the hall free?"),"_blank","noopener")});
+// free-date calendar (sample data: Sundays and a few other days are taken)
+var hall="main",view=new Date(),sel=null;view.setDate(1);
+var iso=function(d){var x=new Date(d);x.setMinutes(x.getMinutes()-x.getTimezoneOffset());return x.toISOString().slice(0,10)};
+function taken(ds,slot){var d=new Date(ds+"T00:00:00"),n=d.getDate()*7+d.getMonth()*13+(hall==="mini"?5:0)+(slot==="pm"?3:0);if(hall==="main"&&d.getDay()===0)return slot==="am"||n%3!==0;return n%5===0||n%7===0}
+var g=document.getElementById("g");document.getElementById("dw").innerHTML=["Mon","Tue","Wed","Thu","Fri","Sat","Sun"].map(function(d){return '<div class="dw">'+d+"</div>"}).join("");
+function draw(){document.getElementById("mt").textContent=view.toLocaleDateString("en-IN",{month:"long",year:"numeric"});var s=new Date(view);s.setDate(1-((view.getDay()+6)%7));var t=iso(new Date()),h="";
+ for(var i=0;i<42;i++){var d=new Date(s);d.setDate(s.getDate()+i);var ds=iso(d),out=d.getMonth()!==view.getMonth();if(i>=35&&out)break;var am=!taken(ds,"am"),pm=!taken(ds,"pm");
+  h+='<button class="d'+(out?" out":"")+(ds<t?" past":"")+'" data-d="'+ds+'" aria-pressed="'+(ds===sel)+'" aria-label="'+d.toDateString()+": morning "+(am?"free":"booked")+", evening "+(pm?"free":"booked")+'">'+d.getDate()+'<i class="'+(am?"f":"x")+'">AM</i><i class="'+(pm?"f":"x")+'">PM</i></button>'}
+ g.innerHTML=h;if(sel)pick()}
+function pick(){var dd=new Date(sel+"T00:00:00").toLocaleDateString("en-IN",{weekday:"long",day:"numeric",month:"long",year:"numeric"}),hn=hall==="main"?"Main hall":"Mini hall",o="";
+ [["am","Morning","8 am – 2 pm"],["pm","Evening","4 pm – 11 pm"]].forEach(function(x){var free=!taken(sel,x[0]);o+='<div class="opt"><div><b>'+x[1]+"</b><small>"+x[2]+"</small></div>"+(free?'<a class="pill" target="_blank" rel="noopener" href="'+wa("Hi "+HN+", is the "+hn+" free on "+dd+" ("+x[1].toLowerCase()+")? It's for a wedding of about ___ guests.")+'">Ask on WhatsApp</a>':'<span class="no">Booked</span>')+"</div>"});
+ document.getElementById("pick").innerHTML="<h3>"+dd+"</h3><p>"+hn+"</p>"+o}
+g.addEventListener("click",function(e){var b=e.target.closest(".d");if(!b)return;sel=b.dataset.d;[].forEach.call(g.querySelectorAll(".d"),function(x){x.setAttribute("aria-pressed",x.dataset.d===sel)});pick()});
+document.getElementById("pv").onclick=function(){view.setMonth(view.getMonth()-1);draw()};document.getElementById("nx").onclick=function(){view.setMonth(view.getMonth()+1);draw()};
+document.querySelector(".tabs").addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;hall=b.dataset.h;[].forEach.call(this.querySelectorAll("button"),function(x){x.setAttribute("aria-pressed",x===b)});draw()});
+draw();
+})();
+</script>
+<script type="module" src="app.min.js"></script>
+</body>
+</html>
