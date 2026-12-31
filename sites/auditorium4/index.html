@@ -120,7 +120,7 @@ footer .big{font-family:"Instrument Serif",serif;font-style:italic;font-size:cla
  <div class="pin">
   <canvas id="scene" aria-hidden="true"></canvas>
   <div class="shade"></div>
-  <div class="cap on" data-a="0" data-b="0.13"><div class="kick">Kuttanellur, Thrissur</div><h1><span class="bn2">Nila</span> <em>Convention</em> Centre</h1><p>A wedding hall for up to 1,000 guests. Scroll to walk in.</p><div class="cta"><a class="pill" href="#dates">Check a free date</a><a class="pill ghost" id="waTop" href="#" target="_blank" rel="noopener">Ask on WhatsApp</a></div></div>
+  <div class="cap on" data-a="0" data-b="0.13"><div class="kick">Kuttanellur, Thrissur</div><h1>Nila <em>Convention Centre</em></h1><p>A wedding hall for up to 1,000 guests. Scroll to walk in.</p><div class="cta"><a class="pill" href="#dates">Check a free date</a><a class="pill ghost" id="waTop" href="#" target="_blank" rel="noopener">Ask on WhatsApp</a></div></div>
   <div class="cap" data-a="0.18" data-b="0.42"><div class="kick">Main hall</div><h2>One long aisle,<br>a thousand seats.</h2><p>Covered chairs, a red-carpet aisle and a clear view of the stage from every row.</p></div>
   <div class="cap" data-a="0.46" data-b="0.68"><div class="kick">Fully air-conditioned</div><h2>Under the<br>chandeliers.</h2><p>Three crystal chandeliers, warm wall lights and fairy lights across the ceiling. Cool even on a May afternoon.</p></div>
   <div class="cap" data-a="0.72" data-b="1.01"><div class="kick">The stage</div><h2>A mandap dressed<br>your way.</h2><p>Pick a decor and see it on the stage.</p><div class="decor" role="group" aria-label="Stage decor"><button data-decor="marigold" aria-pressed="true"><i style="background:#F29B0E"></i>Marigold</button><button data-decor="jasmine" aria-pressed="false"><i style="background:#FFFBEF"></i>Jasmine</button><button data-decor="rose" aria-pressed="false"><i style="background:#C81E4A"></i>Rose</button></div><div class="cta"><a class="pill" href="#dates">Check a free date</a></div></div>
@@ -186,7 +186,7 @@ footer .big{font-family:"Instrument Serif",serif;font-style:italic;font-size:cla
 
 <script>
 (function(){var BN=document.title.split(",")[0].trim(),SH=BN.replace(/\s+(convention\s+cent(re|er)|auditorium|kalyana\s+mandapam|hall)\b.*$/i,"").trim()||BN;window.__brand=SH;if(SH==="Nila")return;
-[].forEach.call(document.querySelectorAll(".bn,.bn2"),function(e){e.textContent=SH});
+[].forEach.call(document.querySelectorAll(".bn,.bn2"),function(e){e.textContent=SH});var R=BN.slice(SH.length).trim(),E=function(t){return t.replace(/&/g,"&amp;").replace(/</g,"&lt;")};document.querySelector(".brand small").textContent=R;var H=document.querySelector("#hero h1");H.innerHTML=R?E(SH)+" <em>"+E(R)+"</em>":"<em>"+E(SH)+"</em>";
 var b=document.querySelector(".brand .bn");if(SH.length>12)b.style.fontSize=Math.max(18,30-(SH.length-12)*0.9)+"px";})();
 </script>
 <script>
