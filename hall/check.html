@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Check a date · Nila Convention Centre (demo)</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#FBF7EF">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#FBF7EF;--ink:#2A1A10;--mu:#7A6A5C;--line:#E7DCCB;--gold:#B7791F;--free:#166534;--freebg:#DCFCE7;--bk:#9F1239;--bkbg:#FFE4E6}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Inter Tight",system-ui,sans-serif}
+button{font:inherit;cursor:pointer;color:inherit}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.wrap{max-width:860px;margin:auto;padding:22px 18px 40px}
+h1{font-family:Fraunces,serif;font-weight:600;font-size:clamp(30px,5vw,44px);line-height:1.1;margin:0 0 6px}
+.sub{color:var(--mu);margin:0 0 20px}
+.halls{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.halls button{border:1.5px solid var(--line);background:#fff;border-radius:12px;padding:10px 14px;font-weight:600;text-align:left}
+.halls button small{display:block;color:var(--mu);font-weight:500}
+.halls button[aria-pressed=true]{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold)}
+.cal{background:#fff;border:1.5px solid var(--line);border-radius:18px;padding:14px}
+.mb{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.mb h2{margin:0 auto;font-size:19px}
+.mb button{border:1.5px solid var(--line);background:#fff;border-radius:10px;width:40px;height:40px;font-size:20px}
+.grid{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}
+.dow{text-align:center;color:var(--mu);font-size:12px}
+.d{border:1.5px solid var(--line);background:#fff;border-radius:10px;padding:6px;min-height:68px;text-align:left;display:flex;flex-direction:column;gap:3px}
+.d.out{visibility:hidden}.d.past{opacity:.4;pointer-events:none}
+.d b{font-size:14px}
+.d i{font-style:normal;font-size:11px;border-radius:5px;padding:1px 5px;font-weight:600}
+.d i.f{background:var(--freebg);color:var(--free)}.d i.x{background:var(--bkbg);color:var(--bk)}
+.d[aria-pressed=true]{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold)}
+.pick{background:#fff;border:1.5px solid var(--line);border-radius:18px;padding:16px;margin-top:14px}
+.pick h3{margin:0 0 10px;font-size:18px}
+.opt{display:flex;justify-content:space-between;align-items:center;gap:10px;border-top:1px solid var(--line);padding:10px 0}
+.opt small{color:var(--mu);display:block}
+.ask{background:#16A34A;color:#fff;border:0;border-radius:12px;padding:10px 14px;font-weight:700;text-decoration:none}
+.na{color:var(--bk);font-weight:600}
+.foot{color:var(--mu);font-size:13px;text-align:center;margin-top:24px}
+.foot a{color:var(--ink);font-weight:700}
+@media(max-width:520px){.d{min-height:58px;padding:4px}.d i{font-size:9.5px;padding:1px 3px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1 id="hn">Check a date</h1><p class="sub" id="ha">See which dates are free and ask us on WhatsApp.</p>
+<div class="halls" id="halls"></div>
+<div class="cal"><div class="mb"><button id="pv" aria-label="Previous month">‹</button><h2 id="mt"></h2><button id="nx" aria-label="Next month">›</button></div><div class="grid" id="dw"></div><div class="grid" id="g" style="margin-top:5px"></div></div>
+<div class="pick" id="pick" hidden></div>
+<p class="foot">Demo page of a made-up hall, showing the bookings from the owner's demo on this device. Made with <a href="/hall/">Module Orbit hall booking</a>.</p>
+</div>
+<script src="hall.js"></script>
+<script>
+(function(){
+const H=window.HL,$=id=>document.getElementById(id);let st=H.load()||H.fresh();H.save(st);
+let hall=st.hall.halls[0].id,view=new Date(),sel=null;if(view.getDate()>24)view.setMonth(view.getMonth()+1);view.setDate(1);
+$("hn").textContent=st.hall.name;$("ha").textContent=st.hall.addr+". See which dates are free and ask us on WhatsApp.";
+$("halls").innerHTML=st.hall.halls.map(h=>`<button data-h="${h.id}" aria-pressed="${h.id===hall}">${H.esc(h.name)}<small>Up to ${h.seats} guests</small></button>`).join("");
+$("halls").onclick=e=>{const b=e.target.closest("button");if(!b)return;hall=b.dataset.h;$("halls").querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x.dataset.h===hall));draw()};
+$("dw").innerHTML=["Mon","Tue","Wed","Thu","Fri","Sat","Sun"].map(d=>`<div class="dow">${d}</div>`).join("");
+$("pv").onclick=()=>{view.setMonth(view.getMonth()-1);draw()};$("nx").onclick=()=>{view.setMonth(view.getMonth()+1);draw()};
+const free=(d,s)=>H.slotState(st,hall,d,s)[0]==="free";
+function draw(){$("mt").textContent=view.toLocaleDateString("en-IN",{month:"long",year:"numeric"});const s=new Date(view);s.setDate(1-((view.getDay()+6)%7));const t=H.today();let h="";
+ for(let i=0;i<42;i++){const d=new Date(s);d.setDate(s.getDate()+i);const ds=H.iso(d),out=d.getMonth()!==view.getMonth();if(i>=35&&out)break;
+  const am=free(ds,"am"),pm=free(ds,"pm");h+=`<button class="d${out?" out":""}${ds<t?" past":""}" data-d="${ds}" aria-pressed="${ds===sel}" aria-label="${H.fdate(ds)}: morning ${am?"free":"booked"}, evening ${pm?"free":"booked"}"><b>${d.getDate()}</b><i class="${am?"f":"x"}">AM ${am?"free":"booked"}</i><i class="${pm?"f":"x"}">PM ${pm?"free":"booked"}</i></button>`}
+ $("g").innerHTML=h;if(sel)pick()}
+$("g").onclick=e=>{const b=e.target.closest(".d");if(!b)return;sel=b.dataset.d;$("g").querySelectorAll(".d").forEach(x=>x.setAttribute("aria-pressed",x.dataset.d===sel));pick();$("pick").scrollIntoView({behavior:"smooth",block:"nearest"})};
+function pick(){const hh=st.hall.halls.find(x=>x.id===hall);const opts=[["am"],["pm"],["day"]].map(([s])=>{const ok=s==="day"?free(sel,"am")&&free(sel,"pm"):free(sel,s);
+  const msg=`Hi ${st.hall.name}, is the ${hh.name} free on ${H.fdate(sel)} (${H.SLOT_SHORT[s].toLowerCase()})? It's for a wedding of about ___ guests.`;
+  return`<div class="opt"><div><b>${H.SLOTS[s]}</b><small>${ok?"Hall rent from "+H.rs(hh.rent[s]):"Already booked"}</small></div>${ok?`<a class="ask" href="https://wa.me/91${st.hall.phone}?text=${encodeURIComponent(msg)}" target="_blank" rel="noopener">Ask on WhatsApp</a>`:`<span class="na">Booked</span>`}</div>`}).join("");
+ $("pick").innerHTML=`<h3>${H.esc(hh.name)} · ${H.fdate(sel)}</h3>${opts}`;$("pick").hidden=false}
+draw();
+})();
+</script>
+</body>
+</html>

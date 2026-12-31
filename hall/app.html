@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hall Booking Demo | Module Orbit</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0F0F10">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0F0F10;--s1:#18181B;--s2:#232327;--ac:#F59E0B;--txt:#F4F4F5;--mu:#A1A1AA;--line:#2E2E33;--ok:#4ADE80;--bk:#F87171;--hold:#FACC15}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--txt);font:15px/1.4 "Inter Tight",system-ui,sans-serif}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+[hidden]{display:none!important}
+:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+.top{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;padding:14px 18px;border-bottom:1px solid var(--line)}
+.top h1{margin:0;font-family:Anton;font-weight:400;font-size:28px;letter-spacing:.02em;text-transform:uppercase;line-height:1}
+.top h1 small{display:block;font-family:"Inter Tight";text-transform:none;letter-spacing:0;font-size:13px;color:var(--mu);margin-top:4px}
+nav{display:flex;gap:6px;flex-wrap:wrap;margin-left:auto}
+nav button,nav a{color:var(--txt);border:1.5px solid var(--line);background:var(--s1);border-radius:10px;padding:8px 13px;font-weight:600;text-decoration:none;font-size:15px}
+nav button[aria-current=page]{background:var(--ac);border-color:var(--ac);color:#1a1205}
+.note{background:#2A1E0A;border-bottom:1px solid #6B4A12;color:#FDE68A;font-size:13px;padding:8px 18px;display:flex;gap:10px;flex-wrap:wrap;justify-content:space-between}
+.note a{color:#fff;font-weight:700}
+main{max-width:1240px;margin:auto;padding:16px 18px 40px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:14px}
+.stats div{background:var(--s1);border:1.5px solid var(--line);border-radius:14px;padding:10px 14px;color:var(--mu);font-size:13px}
+.stats b{display:block;font-family:Anton;font-weight:400;font-size:28px;color:var(--txt);line-height:1.15}
+.stats .w b{color:var(--hold)}
+.card{background:var(--s1);border:1.5px solid var(--line);border-radius:16px;padding:16px}
+.card h2{margin:0 0 12px;font-size:16px;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.card h2 small{color:var(--mu);font-weight:500;font-size:13px}
+.calwrap{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:16px;align-items:start}
+.calbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:12px}
+.calbar h3{margin:0 auto 0 4px;font-size:20px;min-width:160px}
+.btn{border:1.5px solid var(--line);background:var(--s2);border-radius:10px;padding:8px 13px;font-weight:700;white-space:nowrap}
+.btn.p{background:var(--ac);border-color:var(--ac);color:#1a1205}
+.btn.ok{background:#14532D;border-color:#166534}
+.btn.red{background:#450A0A;border-color:#7F1D1D;color:#FECACA}
+.seg{display:flex;gap:6px;flex-wrap:wrap}
+.seg button{border:1.5px solid var(--line);background:var(--s2);border-radius:10px;padding:7px 11px;font-weight:600}
+.seg button[aria-pressed=true]{border-color:var(--ac);background:#2A1E0A}
+.grid{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}
+.dow{color:var(--mu);font-size:12px;text-align:center;padding:2px 0}
+.day{background:var(--s2);border:1.5px solid transparent;border-radius:10px;min-height:76px;padding:6px;text-align:left;display:flex;flex-direction:column;gap:4px}
+.day:hover{border-color:var(--line)}
+.day[aria-pressed=true]{border-color:var(--ac)}
+.day.out{opacity:.35}.day.past{opacity:.55}
+.day .dn{font-weight:700;font-size:13px}.day.today .dn{color:var(--ac)}
+.day.sun .dn{color:#FCA5A5}
+.bars{display:flex;flex-direction:column;gap:3px;margin-top:auto}
+.bar{display:grid;grid-template-columns:1fr 1fr;gap:3px}
+.bar i{height:7px;border-radius:3px;background:#3F3F46}
+.bar i.booked{background:var(--bk)}.bar i.hold{background:var(--hold)}.bar i.free{background:#2F5D3A}
+.legend{display:flex;gap:14px;flex-wrap:wrap;color:var(--mu);font-size:12px;margin-top:10px}
+.legend i{display:inline-block;width:12px;height:8px;border-radius:2px;margin-right:5px;vertical-align:middle}
+.slot{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center;border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:8px}
+.slot small{color:var(--mu);display:block}
+.slot b{display:block}
+.slot.booked{border-color:#7F1D1D;background:#1F1313}.slot.hold{border-color:#713F12;background:#1F1A0E}
+.chip{font-size:11px;font-weight:700;border-radius:999px;padding:2px 8px;display:inline-block}
+.chip.booked{background:#7F1D1D;color:#FECACA}.chip.hold{background:#713F12;color:#FEF08A}.chip.free{background:#14532D;color:#BBF7D0}.chip.cancelled{background:#3F3F46;color:#D4D4D8}
+.hname{font-size:12px;color:var(--mu);text-transform:uppercase;letter-spacing:.05em;margin:12px 0 6px}
+.list .row{display:grid;grid-template-columns:auto 1fr auto auto;gap:12px;align-items:center;padding:11px 4px;border:0;border-bottom:1px solid var(--line);background:none;width:100%;text-align:left}
+.list .row:hover{background:var(--s2)}
+.row .d{font-variant-numeric:tabular-nums;color:var(--mu);font-size:13px;min-width:92px}
+.row small{color:var(--mu)}.row b{display:block}
+.amt{font-weight:700;font-variant-numeric:tabular-nums}
+.tools{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;align-items:center}
+.tools input{max-width:260px}
+label{display:block;font-size:12px;color:var(--mu);font-weight:600;margin-bottom:4px}
+input,select,textarea{width:100%;background:var(--s2);border:1.5px solid var(--line);border-radius:10px;padding:9px 11px}
+input:focus,select:focus{border-color:var(--ac);outline:0}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}.f{margin-bottom:10px}
+.adds{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.adds label{display:flex;gap:8px;align-items:center;background:var(--s2);border:1.5px solid var(--line);border-radius:10px;padding:8px 10px;color:var(--txt);font-size:14px;font-weight:500;margin:0;cursor:pointer}
+.adds input{width:auto}.adds span{margin-left:auto;color:var(--mu);font-size:12px}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.72);display:flex;align-items:flex-start;justify-content:center;padding:20px;overflow:auto;z-index:20}
+.mbox{width:min(760px,100%);background:var(--s1);border:1.5px solid var(--line);border-radius:18px;padding:18px}
+.mbox.wide{background:transparent;border:0;padding:0}
+.mbox h2{margin:0 0 12px;font-size:20px}
+.warn{background:#450A0A;border:1.5px solid #7F1D1D;color:#FECACA;border-radius:10px;padding:9px 12px;margin:8px 0;font-size:14px}
+.sum{display:flex;justify-content:space-between;align-items:center;gap:10px;border-top:1px solid var(--line);margin-top:12px;padding-top:12px;flex-wrap:wrap}
+.sum b{font-family:Anton;font-weight:400;font-size:30px}
+.sum small{color:var(--mu);display:block}
+.mbar{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end;margin-bottom:10px}
+.paybox{background:var(--s1);border:1.5px solid var(--line);border-radius:14px;padding:12px;margin-bottom:10px;display:grid;grid-template-columns:1fr 1fr auto;gap:8px;align-items:end}
+.empty{color:var(--mu);padding:16px 4px}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--ac);color:#1a1205;font-weight:700;border-radius:12px;padding:10px 16px;z-index:40}
+.printzone{display:none}
+.n{text-align:right}
+table.rep{width:100%;border-collapse:collapse}table.rep th{text-align:left;color:var(--mu);font-size:12px;font-weight:600;border-bottom:1px solid var(--line);padding:8px 6px}table.rep td{padding:8px 6px;border-bottom:1px solid var(--line)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}
+@media(max-width:920px){.calwrap,.two{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.day{min-height:56px;padding:4px}.day .dn{font-size:12px}.g3{grid-template-columns:1fr 1fr}.adds{grid-template-columns:1fr}.list .row{grid-template-columns:1fr auto}.row .d{grid-column:1/-1}.top h1{font-size:23px}nav{margin-left:0}.paybox{grid-template-columns:1fr 1fr}.paybox .btn{grid-column:1/-1}}
+</style>
+<style id="rcss"></style>
+</head>
+<body>
+<header class="top"><h1 id="hName">Hall<small>Bookings</small></h1>
+<nav aria-label="Sections"><button data-t="cal" aria-current="page">Calendar</button><button data-t="list">Bookings</button><button data-t="money">Payments</button><a href="check" target="_blank" rel="noopener">Customer date check ↗</a><button class="p" id="newBtn" style="background:var(--ac);border-color:var(--ac);color:#1a1205">+ New booking</button></nav></header>
+<div class="note"><span>Demo with a made-up hall. Bookings are saved only on this device.</span><a href="https://wa.me/919496770894?text=Hi%20Module%20Orbit%2C%20I%20tried%20the%20hall%20booking%20demo.%20I%20want%20this%20for%20our%20auditorium." target="_blank" rel="noopener">Want this for your hall? WhatsApp us</a></div>
+<main>
+<div class="stats"><div>Bookings this month<b id="sMon">0</b></div><div>Events in next 30 days<b id="sNext">0</b></div><div>Collected this month<b id="sCol">₹0</b></div><div class="w">Balance due (upcoming)<b id="sDue">₹0</b></div></div>
+<section id="t-cal" class="calwrap">
+ <div class="card">
+  <div class="calbar"><button class="btn" id="prev" aria-label="Previous month">‹</button><h3 id="mTitle"></h3><button class="btn" id="next" aria-label="Next month">›</button><div class="seg" id="hallF"><button data-h="all" aria-pressed="true">Both halls</button><button data-h="main" aria-pressed="false">Main</button><button data-h="mini" aria-pressed="false">Mini</button></div></div>
+  <div class="grid" id="dows"></div>
+  <div class="grid" id="grid" style="margin-top:5px"></div>
+  <div class="legend"><span><i style="background:var(--bk)"></i>Booked</span><span><i style="background:var(--hold)"></i>On hold</span><span><i style="background:#2F5D3A"></i>Free</span><span>Each bar: morning | evening<span id="lgH"></span></span></div>
+ </div>
+ <div class="card" id="dayPanel"></div>
+</section>
+<section id="t-list" hidden>
+ <div class="card"><div class="tools"><input id="q" placeholder="Search name or booking no." aria-label="Search bookings"><div class="seg" id="lf"><button data-f="up" aria-pressed="true">Upcoming</button><button data-f="hold" aria-pressed="false">On hold</button><button data-f="past" aria-pressed="false">Past</button><button data-f="cancelled" aria-pressed="false">Cancelled</button></div></div><div class="list" id="bList"></div></div>
+</section>
+<section id="t-money" hidden>
+ <div class="two">
+  <div class="card"><h2>Balance to collect <small>upcoming events</small></h2><div id="dueList"></div></div>
+  <div class="card"><h2>Holds expiring <small>confirm or release the date</small></h2><div id="holdList"></div><h2 style="margin-top:18px">Collected by month</h2><table class="rep"><thead><tr><th>Month</th><th class="n">Bookings</th><th class="n">Collected</th></tr></thead><tbody id="mRows"></tbody></table></div>
+ </div>
+</section>
+</main>
+<!-- booking form -->
+<div class="modal" id="fm" hidden role="dialog" aria-modal="true" aria-labelledby="fmT"><div class="mbox">
+ <h2 id="fmT">New booking</h2>
+ <div class="g2"><div class="f"><label for="fEvent">Event</label><select id="fEvent"></select></div><div class="f"><label for="fName">Booking name</label><input id="fName" placeholder="e.g. Arun &amp; Nimisha"></div></div>
+ <div class="g3"><div class="f"><label for="fDate">Date</label><input id="fDate" type="date"></div><div class="f"><label for="fHall">Hall</label><select id="fHall"></select></div><div class="f"><label for="fSlot">Slot</label><select id="fSlot"><option value="am">Morning</option><option value="pm">Evening</option><option value="day">Full day</option></select></div></div>
+ <div id="clash" class="warn" hidden></div>
+ <div class="g3"><div class="f"><label for="fPhone">WhatsApp number</label><input id="fPhone" inputmode="tel" placeholder="10-digit mobile"></div><div class="f"><label for="fGuests">Guests</label><input id="fGuests" type="number" min="0"></div><div class="f"><label for="fRent">Hall rent (₹)</label><input id="fRent" type="number" min="0"></div></div>
+ <div class="f"><label>Add-ons</label><div class="adds" id="fAdds"></div></div>
+ <div class="g3"><div class="f"><label for="fPlates">Catering plates</label><input id="fPlates" type="number" min="0" value="0"></div><div class="f"><label for="fPlate">Per plate (₹)</label><input id="fPlate" type="number" min="0"></div><div class="f"><label for="fDisc">Discount (₹)</label><input id="fDisc" type="number" min="0" value="0"></div></div>
+ <div class="g3"><div class="f"><label for="fStatus">Status</label><select id="fStatus"><option value="confirmed">Confirmed</option><option value="tentative">Hold the date</option></select></div><div class="f" id="holdWrap"><label for="fHold">Hold till</label><input id="fHold" type="date"></div><div class="f"><label for="fGst" style="margin-bottom:10px">GST</label><label style="display:flex;gap:8px;align-items:center;color:var(--txt);font-size:14px"><input type="checkbox" id="fGst" checked style="width:auto"> Add GST</label></div></div>
+ <div class="g2" id="advWrap"><div class="f"><label for="fAdv">Advance received now (₹)</label><input id="fAdv" type="number" min="0" value="0"></div><div class="f"><label for="fMode">Paid by</label><select id="fMode"><option>UPI</option><option>Cash</option><option>Bank transfer</option><option>Cheque</option></select></div></div>
+ <div class="sum"><div><small>Total</small><b id="fTot">₹0</b><small id="fSub"></small></div><div style="display:flex;gap:8px"><button class="btn" id="fCancel">Cancel</button><button class="btn p" id="fSave">Save booking</button></div></div>
+</div></div>
+<!-- booking detail -->
+<div class="modal" id="dm" hidden role="dialog" aria-modal="true" aria-label="Booking"><div class="mbox wide">
+ <div class="mbar"><button class="btn ok" id="dConfirm">Confirm booking</button><button class="btn" id="dWa">Send on WhatsApp</button><button class="btn" id="dRemind">Balance reminder</button><button class="btn" id="dPrint">Print</button><button class="btn" id="dEdit">Edit</button><button class="btn red" id="dCancelB">Cancel booking</button><button class="btn p" id="dClose">Close</button></div>
+ <div class="paybox" id="payBox"><div><label for="pAmt">Record a payment (₹)</label><input id="pAmt" type="number" min="0"></div><div><label for="pMode">Paid by</label><select id="pMode"><option>UPI</option><option>Cash</option><option>Bank transfer</option><option>Cheque</option></select></div><button class="btn p" id="pAdd">Add payment</button></div>
+ <div id="dBody"></div>
+</div></div>
+<div class="printzone" id="printzone"></div>
+<script src="/bill/qrcode.js"></script>
+<script src="hall.js"></script>
+<script>
+(function(){
+const H=window.HL,$=id=>document.getElementById(id);$("rcss").textContent=H.RECEIPT_CSS;
+let st=H.load()||H.fresh();H.save(st);
+let view=new Date();if(view.getDate()>24)view.setMonth(view.getMonth()+1);view.setDate(1);let sel=H.today(),hf="all",lf="up",cur=null,editing=null;
+const toast=t=>{const d=document.createElement("div");d.className="toast";d.textContent=t;document.body.appendChild(d);setTimeout(()=>d.remove(),2200)};
+const hallById=id=>st.hall.halls.find(h=>h.id===id);
+$("hName").innerHTML=H.esc(st.hall.name)+"<small>Hall bookings · "+H.esc(st.hall.addr)+"</small>";
+$("fEvent").innerHTML=H.EVENTS.map(e=>`<option>${e}</option>`).join("");
+$("fHall").innerHTML=st.hall.halls.map(h=>`<option value="${h.id}">${H.esc(h.name)} · ${h.seats} seats</option>`).join("");
+$("fAdds").innerHTML=st.hall.addons.map(a=>`<label><input type="checkbox" value="${a.id}"> ${H.esc(a.name)}<span>${H.rs(a.price)}</span></label>`).join("");
+$("dows").innerHTML=["Mon","Tue","Wed","Thu","Fri","Sat","Sun"].map(d=>`<div class="dow">${d}</div>`).join("");
+// tabs
+document.querySelectorAll("nav button[data-t]").forEach(b=>b.onclick=()=>show(b.dataset.t));
+function show(t){document.querySelectorAll("nav button[data-t]").forEach(b=>b.setAttribute("aria-current",b.dataset.t===t?"page":"false"));["cal","list","money"].forEach(k=>$("t-"+k).hidden=k!==t);render()}
+function live(b){return b.status!=="cancelled"}
+function stats(){const t=H.today(),m=t.slice(0,7),n30=H.addDays(t,30);let mon=0,nx=0,col=0,due=0;
+ st.bookings.forEach(b=>{if(live(b)&&b.date.slice(0,7)===m)mon++;if(live(b)&&b.date>=t&&b.date<=n30)nx++;(b.payments||[]).forEach(p=>{if(p.date.slice(0,7)===m)col+=Number(p.amt)});if(live(b)&&b.date>=t){const c=H.calc(b,st.hall);if(c.due>0)due+=c.due}});
+ $("sMon").textContent=mon;$("sNext").textContent=nx;$("sCol").textContent=H.rs(col);$("sDue").textContent=H.rs(due)}
+// calendar
+$("prev").onclick=()=>{view.setMonth(view.getMonth()-1);renderCal()};$("next").onclick=()=>{view.setMonth(view.getMonth()+1);renderCal()};
+$("hallF").onclick=e=>{const h=e.target.dataset.h;if(!h)return;hf=h;$("hallF").querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.h===h));renderCal()};
+function cls(hall,date,slot){return H.slotState(st,hall,date,slot)[0]}
+function renderCal(){$("mTitle").textContent=view.toLocaleDateString("en-IN",{month:"long",year:"numeric"});$("lgH").textContent=hf==="all"?" · top Main, bottom Mini":"";
+ const first=new Date(view),start=new Date(first);start.setDate(1-((first.getDay()+6)%7));const t=H.today();let h="";
+ const halls=hf==="all"?st.hall.halls.map(x=>x.id):[hf];
+ for(let i=0;i<42;i++){const d=new Date(start);d.setDate(start.getDate()+i);const ds=H.iso(d);const out=d.getMonth()!==view.getMonth();if(i>=35&&out&&d.getDate()<8)break;
+  const bars=halls.map(hid=>`<span class="bar"><i class="${cls(hid,ds,"am")}"></i><i class="${cls(hid,ds,"pm")}"></i></span>`).join("");
+  const nb=st.bookings.filter(b=>live(b)&&b.date===ds&&halls.includes(b.hall)).length;
+  h+=`<button class="day${out?" out":""}${ds<t?" past":""}${ds===t?" today":""}${d.getDay()===0?" sun":""}" data-d="${ds}" aria-pressed="${ds===sel}" aria-label="${H.fdate(ds)}, ${nb} booking${nb===1?"":"s"}"><span class="dn">${d.getDate()}</span><span class="bars">${bars}</span></button>`}
+ $("grid").innerHTML=h;renderDay()}
+$("grid").onclick=e=>{const d=e.target.closest(".day");if(!d)return;sel=d.dataset.d;$("grid").querySelectorAll(".day").forEach(x=>x.setAttribute("aria-pressed",x.dataset.d===sel));renderDay();if(innerWidth<920)$("dayPanel").scrollIntoView({behavior:"smooth",block:"start"})};
+function renderDay(){let h=`<h2>${H.fdate(sel)}<small>${sel<H.today()?"past date":""}</small></h2>`;
+ st.hall.halls.forEach(hall=>{h+=`<div class="hname">${H.esc(hall.name)} · ${hall.seats} seats</div>`;
+  const full=H.slotState(st,hall.id,sel,"day");const fb=full[1]&&full[1].slot==="day"?full[1]:null;
+  const slots=fb?["day"]:["am","pm"];
+  slots.forEach(s=>{const [state,b]=H.slotState(st,hall.id,sel,s);
+   if(b){const c=H.calc(b,st.hall);h+=`<div class="slot ${state}"><div><small>${H.SLOT_SHORT[b.slot]} · ${H.esc(b.event)}</small><b>${H.esc(b.name)}</b><small><span class="chip ${state}">${state==="hold"?"On hold till "+H.fshort(b.holdTill):"Booked"}</span> ${c.due>0?"Balance "+H.rs(c.due):"Fully paid"}</small></div><button class="btn" data-open="${b.id}">Open</button></div>`}
+   else h+=`<div class="slot"><div><small>${H.SLOTS[s]}</small><b>Free</b><small>${H.rs(hall.rent[s])} rent</small></div><button class="btn p" data-book="${hall.id}|${s}">Book</button></div>`});
+  if(!fb){const [st2]=[H.slotState(st,hall.id,sel,"am")[0]==="free"&&H.slotState(st,hall.id,sel,"pm")[0]==="free"];if(st2)h+=`<button class="btn" style="width:100%;margin-bottom:6px" data-book="${hall.id}|day">Book full day · ${H.rs(hall.rent.day)}</button>`}});
+ $("dayPanel").innerHTML=h}
+$("dayPanel").onclick=e=>{const o=e.target.dataset.open,b=e.target.dataset.book;if(o)openB(o);if(b){const [hall,slot]=b.split("|");openForm(null,{date:sel,hall,slot})}};
+// list
+$("q").addEventListener("input",renderList);
+$("lf").onclick=e=>{const f=e.target.dataset.f;if(!f)return;lf=f;$("lf").querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.f===f));renderList()};
+function row(b){const c=H.calc(b,st.hall);const state=b.status==="cancelled"?"cancelled":b.status==="tentative"?"hold":"booked";return`<button class="row" data-open="${b.id}"><span class="d">${H.fshort(b.date)} · ${H.SLOT_SHORT[b.slot]}</span><span><b>${H.esc(b.name)}</b><small>${H.esc(b.event)} · ${H.esc(hallById(b.hall).name)} · ${H.esc(b.no)}</small></span><span class="amt">${c.due>0&&b.status!=="cancelled"?"Due "+H.rs(c.due):H.rs(c.total)}</span><span class="chip ${state}">${state==="hold"?"On hold":state==="booked"?"Booked":"Cancelled"}</span></button>`}
+function renderList(){const t=H.today(),q=$("q").value.trim().toLowerCase();let L=st.bookings.filter(b=>lf==="cancelled"?b.status==="cancelled":b.status!=="cancelled"&&(lf==="hold"?b.status==="tentative":lf==="past"?b.date<t:b.date>=t)).filter(b=>!q||(b.name+" "+b.no+" "+b.event).toLowerCase().includes(q));
+ L.sort((a,b)=>lf==="past"?b.date.localeCompare(a.date):a.date.localeCompare(b.date));$("bList").innerHTML=L.length?L.map(row).join(""):`<p class="empty">No bookings here.</p>`}
+$("bList").onclick=e=>{const r=e.target.closest("[data-open]");if(r)openB(r.dataset.open)};
+// money
+function renderMoney(){const t=H.today();const up=st.bookings.filter(b=>live(b)&&b.date>=t).map(b=>[b,H.calc(b,st.hall)]).filter(x=>x[1].due>0).sort((a,b)=>a[0].date.localeCompare(b[0].date));
+ $("dueList").innerHTML=up.length?`<div class="list">${up.map(([b,c])=>`<div class="row" style="grid-template-columns:auto 1fr auto auto"><span class="d">${H.fshort(b.date)}</span><span><b>${H.esc(b.name)}</b><small>Paid ${H.rs(c.paid)} of ${H.rs(c.total)}</small></span><span class="amt">${H.rs(c.due)}</span><button class="btn" data-open="${b.id}">Open</button></div>`).join("")}</div>`:`<p class="empty">Every upcoming event is fully paid.</p>`;
+ const holds=st.bookings.filter(b=>b.status==="tentative").sort((a,b)=>(a.holdTill||"").localeCompare(b.holdTill||""));
+ $("holdList").innerHTML=holds.length?`<div class="list">${holds.map(b=>`<div class="row" style="grid-template-columns:1fr auto auto"><span><b>${H.esc(b.name)}</b><small>${H.fshort(b.date)} · hold till ${H.fshort(b.holdTill)}${b.holdTill<t?" (expired)":""}</small></span><span class="chip hold">On hold</span><button class="btn" data-open="${b.id}">Open</button></div>`).join("")}</div>`:`<p class="empty">No dates on hold.</p>`;
+ const m={};st.bookings.forEach(b=>(b.payments||[]).forEach(p=>{const k=p.date.slice(0,7);(m[k]=m[k]||{n:new Set(),a:0});m[k].n.add(b.id);m[k].a+=Number(p.amt)}));
+ $("mRows").innerHTML=Object.keys(m).sort().reverse().slice(0,6).map(k=>`<tr><td>${new Date(k+"-01T00:00:00").toLocaleDateString("en-IN",{month:"short",year:"numeric"})}</td><td class="n">${m[k].n.size}</td><td class="n">${H.rs(m[k].a)}</td></tr>`).join("")}
+$("t-money").onclick=e=>{const o=e.target.dataset.open;if(o)openB(o)};
+function render(){stats();if(!$("t-cal").hidden)renderCal();if(!$("t-list").hidden)renderList();if(!$("t-money").hidden)renderMoney()}
+// form
+$("newBtn").onclick=()=>openForm(null,{date:sel<H.today()?H.today():sel,hall:"main",slot:"am"});
+function formB(){const adds=[...$("fAdds").querySelectorAll("input:checked")].map(i=>i.value);
+ return{id:editing?editing.id:"new",date:$("fDate").value,hall:$("fHall").value,slot:$("fSlot").value,event:$("fEvent").value,name:$("fName").value.trim(),phone:$("fPhone").value.replace(/\D/g,"").slice(-10),guests:Number($("fGuests").value)||0,rent:Number($("fRent").value)||0,addons:adds,plates:Number($("fPlates").value)||0,plate:Number($("fPlate").value)||st.hall.plate,discount:Number($("fDisc").value)||0,gst:$("fGst").checked,status:$("fStatus").value,holdTill:$("fStatus").value==="tentative"?$("fHold").value:"",payments:editing?editing.payments:[]}}
+let rentTouched=false;$("fRent").addEventListener("input",()=>rentTouched=true);
+function openForm(b,pre){editing=b;rentTouched=!!b;$("fmT").textContent=b?"Edit booking "+b.no:"New booking";const s=b||{event:"Wedding",name:"",phone:"",guests:"",addons:[],plates:0,plate:st.hall.plate,discount:0,gst:true,status:"confirmed",...pre};
+ $("fEvent").value=s.event;$("fName").value=s.name;$("fPhone").value=s.phone||"";$("fDate").value=s.date;$("fHall").value=s.hall;$("fSlot").value=s.slot;$("fGuests").value=s.guests||"";$("fRent").value=s.rent!=null?s.rent:hallById(s.hall).rent[s.slot];
+ $("fAdds").querySelectorAll("input").forEach(i=>i.checked=(s.addons||[]).includes(i.value));$("fPlates").value=s.plates||0;$("fPlate").value=s.plate||st.hall.plate;$("fDisc").value=s.discount||0;$("fGst").checked=s.gst!==false;$("fStatus").value=s.status;$("fHold").value=s.holdTill||H.addDays(H.today(),3);
+ $("advWrap").hidden=!!b;$("fAdv").value=0;$("fm").hidden=false;formUpd();$("fName").focus()}
+function formUpd(){if(!rentTouched)$("fRent").value=hallById($("fHall").value).rent[$("fSlot").value];$("holdWrap").style.visibility=$("fStatus").value==="tentative"?"visible":"hidden";
+ const b=formB(),c=H.calc(b,st.hall);$("fTot").textContent=H.rs(c.total);$("fSub").textContent=c.tax?"includes GST "+H.rs(c.tax):"";
+ const x=b.date&&H.clash(st,b);$("clash").hidden=!x;if(x)$("clash").textContent=`${hallById(b.hall).name} is already ${x.status==="tentative"?"on hold":"booked"} for ${H.SLOT_SHORT[x.slot].toLowerCase()} on this date: ${x.name} (${x.no}). Pick another slot, hall or date.`;$("fSave").disabled=!!x;$("fSave").style.opacity=x?.5:1}
+$("fm").addEventListener("input",formUpd);$("fm").addEventListener("change",e=>{if(e.target.id==="fHall"||e.target.id==="fSlot")rentTouched=false;formUpd()});
+$("fCancel").onclick=()=>{$("fm").hidden=true;editing=null};
+$("fSave").onclick=()=>{const b=formB();if(!b.name){toast("Add a name for the booking");$("fName").focus();return}if(!b.date){toast("Pick a date");return}if(H.clash(st,b))return;
+ if(editing){Object.assign(editing,b);H.save(st);$("fm").hidden=true;const id=editing.id;editing=null;sel=b.date;render();openB(id);toast("Booking updated");return}
+ st.seq++;b.id="k"+Date.now();b.no="NCC-"+st.seq;b.created=H.today();const adv=Number($("fAdv").value)||0;if(adv>0)b.payments=[{date:H.today(),amt:adv,mode:$("fMode").value,note:"Advance"}];
+ st.bookings.push(b);H.save(st);$("fm").hidden=true;sel=b.date;view=new Date(b.date+"T00:00:00");view.setDate(1);render();openB(b.id);toast("Booking "+b.no+" saved")};
+// detail
+function openB(id){cur=st.bookings.find(b=>b.id===id);if(!cur)return;const c=H.calc(cur,st.hall);
+ $("dBody").innerHTML=H.receipt(H.unpack(H.pack(cur,st.hall)),true);$("dConfirm").hidden=cur.status!=="tentative";$("dCancelB").hidden=cur.status==="cancelled";$("dRemind").hidden=!(c.due>0&&cur.status!=="cancelled");$("payBox").hidden=cur.status==="cancelled"||c.due<=0;$("pAmt").value=c.due>0?c.due:"";$("dm").hidden=false;$("dClose").focus()}
+const closeD=()=>{$("dm").hidden=true;cur=null;render()};$("dClose").onclick=closeD;
+[$("dm"),$("fm")].forEach(m=>m.addEventListener("click",e=>{if(e.target===m){m.hidden=true;if(m.id==="dm")closeD()}}));
+addEventListener("keydown",e=>{if(e.key!=="Escape")return;if(!$("fm").hidden){$("fm").hidden=true;editing=null}else if(!$("dm").hidden)closeD()});
+const link=b=>location.origin+location.pathname.replace(/app(\.html)?$/,"view")+"#"+H.pack(b,st.hall);
+const wa=(b,t)=>window.open("https://wa.me/"+(b.phone?"91"+b.phone:"")+"?text="+encodeURIComponent(t),"_blank","noopener");
+$("dWa").onclick=()=>{const c=H.calc(cur,st.hall);wa(cur,`Hi ${cur.name}, ${cur.status==="tentative"?"we are holding":"your booking is confirmed for"} ${H.fdate(cur.date)} (${H.SLOT_SHORT[cur.slot]}) at ${st.hall.name}, ${hallById(cur.hall).name} 🙏${cur.status==="tentative"?"\nThe date is held for you till "+H.fdate(cur.holdTill)+". Pay the advance to confirm.":""}\n\nTotal ${H.rs(c.total)} · Paid ${H.rs(c.paid)} · Balance ${H.rs(c.due)}\n\nYour receipt:\n${link(cur)}`)};
+$("dRemind").onclick=()=>{const c=H.calc(cur,st.hall);wa(cur,`Hi ${cur.name}, a gentle reminder from ${st.hall.name}: the balance of ${H.rs(c.due)} for your ${cur.event.toLowerCase()} on ${H.fdate(cur.date)} is due 7 days before the event. You can pay by UPI from your receipt:\n${link(cur)}\n\nThank you 🙏`)};
+$("dPrint").onclick=()=>{$("printzone").innerHTML=H.receipt(H.unpack(H.pack(cur,st.hall)),true);window.print()};
+$("dEdit").onclick=()=>{const b=cur;$("dm").hidden=true;openForm(b)};
+$("dConfirm").onclick=()=>{cur.status="confirmed";cur.holdTill="";H.save(st);openB(cur.id);toast("Booking confirmed")};
+$("dCancelB").onclick=()=>{if(!confirm("Cancel "+cur.no+" and free the date?"))return;cur.status="cancelled";H.save(st);openB(cur.id);toast("Booking cancelled, date is free")};
+$("pAdd").onclick=()=>{const a=Number($("pAmt").value);if(!(a>0)){toast("Enter the amount received");return}cur.payments.push({date:H.today(),amt:a,mode:$("pMode").value});H.save(st);openB(cur.id);toast(H.rs(a)+" recorded")};
+render();
+})();
+</script>
+</body>
+</html>

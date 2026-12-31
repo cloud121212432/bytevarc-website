@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Your booking receipt</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#F4EFE6">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#F4EFE6;font:15px/1.4 "Inter Tight",system-ui,sans-serif;color:#1a1a1a}
+.bar{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;padding:14px}
+.bar a,.bar button{border:0;border-radius:12px;padding:12px 18px;font:inherit;font-weight:700;text-decoration:none;cursor:pointer;background:#1a1a1a;color:#fff}
+.bar .pay{background:#16A34A}.wrap{padding:0 12px 24px}.err{max-width:520px;margin:60px auto;text-align:center;color:#444}
+.made{text-align:center;color:#777;font-size:13px;padding:0 0 30px}.made a{color:#1a1a1a;font-weight:700}.printzone{display:none}
+:focus-visible{outline:3px solid #2563EB;outline-offset:2px}
+@media print{.bar,.made{display:none!important}}
+</style>
+<style id="rcss"></style>
+</head>
+<body>
+<div class="bar" id="bar"></div><div class="wrap" id="rc"></div>
+<p class="made">Receipt made with <a href="/hall/">Module Orbit hall booking</a></p>
+<div class="printzone" id="printzone"></div>
+<script src="/bill/qrcode.js"></script>
+<script src="hall.js"></script>
+<script>
+(function(){
+const H=window.HL,$=id=>document.getElementById(id);$("rcss").textContent=H.RECEIPT_CSS;
+let d;try{d=H.unpack(location.hash.slice(1))}catch(e){}
+if(!d){$("rc").innerHTML='<p class="err">This receipt link is incomplete. Ask the hall to send it again.</p>';return}
+const demo=d.h.gstin==="32ABCDE1234F1Z5";document.title="Booking "+d.b.no+" · "+d.h.name;
+$("rc").innerHTML=H.receipt(d,demo);
+const total=Math.round(d.lines.reduce((a,l)=>a+l.amt+l.tax,0)),due=total-d.pays.reduce((a,p)=>a+p.amt,0);
+let h='<button id="pdf">Download PDF</button>';
+if(due>0&&d.h.upi&&/Android|iPhone|iPad/i.test(navigator.userAgent))h='<a class="pay" href="'+H.esc(H.upiLink(d.h,d.b.no,due))+'">Pay balance '+H.rs(due)+' by UPI</a>'+h;
+if(d.h.phone)h+='<a href="https://wa.me/91'+String(d.h.phone).replace(/\D/g,"").slice(-10)+'" target="_blank" rel="noopener">WhatsApp the hall</a>';
+$("bar").innerHTML=h;$("pdf").onclick=()=>{$("printzone").innerHTML=H.receipt(d,demo);window.print()};
+})();
+</script>
+</body>
+</html>
