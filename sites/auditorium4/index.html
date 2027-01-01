@@ -29,9 +29,9 @@ h1,h2,h3{font-family:"Instrument Serif",Georgia,serif;font-weight:400;line-heigh
 .pill.ghost{background:transparent;color:var(--ivory);border:1.5px solid var(--line)}
 /* hero */
 #hero{height:520vh;position:relative}
-#hero .pin{position:sticky;top:0;height:100vh;height:100lvh;overflow:hidden}
+#hero .pin{position:sticky;top:0;height:100vh;height:100lvh;overflow:hidden;cursor:grab}#hero .pin:active{cursor:grabbing}
 #scene{position:absolute;inset:0;width:100%;height:100%;display:block}
-.shade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(14,34,25,.78) 0%,rgba(14,34,25,.25) 45%,rgba(14,34,25,0) 65%),linear-gradient(0deg,rgba(14,34,25,.55),rgba(14,34,25,0) 40%)}
+.shade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(10,7,4,.72) 0%,rgba(10,7,4,.2) 42%,rgba(10,7,4,0) 62%),linear-gradient(0deg,rgba(10,7,4,.6),rgba(10,7,4,0) 38%),radial-gradient(120% 90% at 60% 45%,rgba(0,0,0,0) 55%,rgba(0,0,0,.35))}
 .cap{position:absolute;left:max(28px,calc((100vw - 1160px)/2 + 28px));bottom:12vh;max-width:560px;opacity:0;transform:translateY(24px);transition:opacity .6s,transform .6s;pointer-events:none}
 .cap.on{opacity:1;transform:none;pointer-events:auto}
 .cap .kick{font-size:14px;letter-spacing:.08em;color:var(--mari);margin-bottom:12px;display:flex;gap:10px;align-items:center}
@@ -45,7 +45,7 @@ h1,h2,h3{font-family:"Instrument Serif",Georgia,serif;font-weight:400;line-heigh
 .decor button{display:flex;align-items:center;gap:8px;border:1.5px solid var(--line);background:rgba(14,34,25,.6);border-radius:999px;padding:8px 14px 8px 8px;font-weight:600;font-size:15px}
 .decor button i{width:22px;height:22px;border-radius:50%;display:block}
 .decor button[aria-pressed=true]{border-color:var(--mari);background:rgba(242,160,7,.16)}
-.hint{position:absolute;right:28px;bottom:30px;color:var(--muted);font-size:13px;letter-spacing:.06em;opacity:calc(1 - var(--p,0)*12)}
+.hint{position:absolute;right:28px;bottom:64px;color:var(--ivory);font-size:14px;background:rgba(10,7,4,.55);border:1px solid var(--line);border-radius:999px;padding:7px 14px;opacity:calc(1 - var(--p,0)*4)}
 .prog{position:absolute;left:0;bottom:0;height:3px;background:var(--mari);width:calc(var(--p,0)*100%)}
 /* sections */
 section{padding:110px 0}
@@ -106,7 +106,7 @@ footer .big{font-family:"Instrument Serif",serif;font-style:italic;font-size:cla
 .mob{position:fixed;right:14px;bottom:14px;z-index:15;background:rgba(14,34,25,.8);border:1px solid var(--line);border-radius:999px;padding:7px 13px;font-size:13px;color:var(--muted);text-decoration:none}
 .mob b{color:var(--ivory)}
 @media(max-width:900px){.menu nav{display:none}.sh,.datebox,.visit{grid-template-columns:1fr}.halls{grid-template-columns:1fr}.hall{min-height:0}.incl{grid-template-columns:1fr 1fr}section{padding:80px 0}}
-@media(max-width:560px){.wrap{padding:0 18px}.cap{left:18px;right:18px;bottom:9vh}.shade{background:linear-gradient(0deg,rgba(14,34,25,.88) 0%,rgba(14,34,25,.35) 55%,rgba(14,34,25,0) 75%)}.incl{grid-template-columns:1fr}.brand small{display:none}.menu{inset:10px 10px auto}.pill{padding:10px 13px}.form{grid-template-columns:1fr}.d{min-height:50px;padding:4px}.d i{font-size:9px;padding:0 2px}.rates td:first-child{font-size:22px}.hint{display:none}}
+@media(max-width:560px){.wrap{padding:0 18px}.cap{left:18px;right:18px;bottom:9vh}.shade{background:linear-gradient(0deg,rgba(10,7,4,.85) 0%,rgba(10,7,4,.3) 50%,rgba(10,7,4,0) 72%)}.incl{grid-template-columns:1fr}.brand small{display:none}.menu{inset:10px 10px auto}.pill{padding:10px 13px}.form{grid-template-columns:1fr}.d{min-height:50px;padding:4px}.d i{font-size:9px;padding:0 2px}.rates td:first-child{font-size:22px}.hint{display:none}}
 @media(prefers-reduced-motion:reduce){.cap{transition:none}html{scroll-behavior:auto}}
 </style>
 </head>
@@ -124,7 +124,7 @@ footer .big{font-family:"Instrument Serif",serif;font-style:italic;font-size:cla
   <div class="cap" data-a="0.18" data-b="0.42"><div class="kick">Main hall</div><h2>One long aisle,<br>a thousand seats.</h2><p>Covered chairs, a red-carpet aisle and a clear view of the stage from every row.</p></div>
   <div class="cap" data-a="0.46" data-b="0.68"><div class="kick">Fully air-conditioned</div><h2>Under the<br>chandeliers.</h2><p>Three crystal chandeliers, warm wall lights and fairy lights across the ceiling. Cool even on a May afternoon.</p></div>
   <div class="cap" data-a="0.72" data-b="1.01"><div class="kick">The stage</div><h2>A mandap dressed<br>your way.</h2><p>Pick a decor and see it on the stage.</p><div class="decor" role="group" aria-label="Stage decor"><button data-decor="marigold" aria-pressed="true"><i style="background:#F29B0E"></i>Marigold</button><button data-decor="jasmine" aria-pressed="false"><i style="background:#FFFBEF"></i>Jasmine</button><button data-decor="rose" aria-pressed="false"><i style="background:#C81E4A"></i>Rose</button></div><div class="cta"><a class="pill" href="#dates">Check a free date</a></div></div>
-  <div class="hint">SCROLL TO WALK IN</div>
+  <div class="hint">Scroll to walk in · drag to look around</div>
   <div class="prog"></div>
  </div>
 </section>
