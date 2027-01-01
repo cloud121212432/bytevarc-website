@@ -108,6 +108,69 @@ footer .big{font-family:"Instrument Serif",serif;font-style:italic;font-size:cla
 @media(max-width:900px){.menu nav{display:none}.sh,.datebox,.visit{grid-template-columns:1fr}.halls{grid-template-columns:1fr}.hall{min-height:0}.incl{grid-template-columns:1fr 1fr}section{padding:80px 0}}
 @media(max-width:560px){.wrap{padding:0 18px}.cap{left:18px;right:18px;bottom:9vh}.shade{background:linear-gradient(0deg,rgba(10,7,4,.85) 0%,rgba(10,7,4,.3) 50%,rgba(10,7,4,0) 72%)}.incl{grid-template-columns:1fr}.brand small{display:none}.menu{inset:10px 10px auto}.pill{padding:10px 13px}.form{grid-template-columns:1fr}.d{min-height:50px;padding:4px}.d i{font-size:9px;padding:0 2px}.rates td:first-child{font-size:22px}.hint{display:none}}
 @media(prefers-reduced-motion:reduce){.cap{transition:none}html{scroll-behavior:auto}}
+
+/* lower sections: warm marble, maroon velvet, kasavu gold */
+.kasavu{height:16px;background:linear-gradient(180deg,#F4ECDD 0 3px,#C9A24B 3px 6px,#F4ECDD 6px 8px,#8E6A24 8px 10px,#C9A24B 10px 13px,#F4ECDD 13px)}
+.lower{--ink:#2A1A10;--ink2:#6B5745;--mar:#7A1218;--gld:#A87B2A;background:#F4ECDD radial-gradient(1200px 600px at 80% 0%,#FBF6EC,transparent 60%);color:var(--ink)}
+.lower .xs{padding:100px 0}
+.xh{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:end;margin-bottom:40px}
+.xh h2{font-size:clamp(44px,6vw,80px);color:var(--ink)}
+.xh p{color:var(--ink2);margin:0;max-width:460px}
+.xhalls{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:20px}
+.xcard{background:#FFFCF6;border:1px solid #E2D3B5;border-radius:6px;overflow:hidden;box-shadow:0 1px 0 #fff inset,0 18px 40px -24px rgba(80,50,20,.45)}
+.xcard .ph{position:relative;aspect-ratio:4/3;overflow:hidden}
+.xcard:first-child .ph{aspect-ratio:auto;height:100%;max-height:none}
+.xcard img{width:100%;height:100%;object-fit:cover;display:block;transition:transform 1.2s}
+.xcard:hover img{transform:scale(1.04)}
+.xcard .num{position:absolute;left:0;right:0;bottom:0;padding:60px 20px 14px;background:linear-gradient(0deg,rgba(20,10,4,.82),rgba(20,10,4,0));font-family:"Instrument Serif",serif;font-size:clamp(48px,5vw,72px);line-height:.9;color:#FFD48A}
+.xcard .num small{display:block;font:500 13px Figtree,sans-serif;color:#F1E6D2;margin-top:6px}
+.xcard .bd{padding:18px 22px 22px}
+.xcard h3{font-size:32px;color:var(--ink)}
+.xcard ul{margin:8px 0 0;padding:0;list-style:none;color:var(--ink2);font-size:15px}
+.xcard li{padding:6px 0;border-top:1px solid #EADFC9}
+.xhalls .xcard:first-child{display:grid;grid-template-rows:1fr auto}
+.strip{display:grid;grid-auto-flow:column;grid-auto-columns:min(560px,82vw);gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 max(28px,calc((100vw - 1160px)/2 + 28px)) 8px;scrollbar-width:thin}
+.strip figure{margin:0;scroll-snap-align:start;position:relative;border-radius:6px;overflow:hidden;aspect-ratio:3/2;box-shadow:0 18px 40px -24px rgba(80,50,20,.5)}
+.strip img{width:100%;height:100%;object-fit:cover;display:block}
+.strip figcaption{position:absolute;left:14px;bottom:14px;background:rgba(255,250,240,.92);color:var(--ink);font-weight:600;font-size:15px;border-radius:999px;padding:7px 14px}
+.velvet{padding:100px 0;color:#F7EBD6;background:radial-gradient(900px 500px at 20% 0%,#7E1620,transparent 65%),radial-gradient(700px 500px at 100% 100%,#3E070B,transparent 60%),#5A0C12}
+.velvet .xh h2{color:#FFF4E2}.velvet .xh p{color:#E8CFB0}
+.xincl{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:1px solid rgba(232,196,120,.3)}
+.xincl div{padding:28px 28px 28px 0;border-bottom:1px solid rgba(232,196,120,.3)}
+.xincl svg{width:40px;height:40px;color:#E8B85C;display:block;margin-bottom:14px}
+.xincl b{display:block;font-family:"Instrument Serif",serif;font-weight:400;font-size:30px;line-height:1.1;margin-bottom:6px;color:#FFF4E2}
+.xincl span{color:#E3C9A8;font-size:15px}
+.ratecard{max-width:880px;margin:auto;background:#FFFCF6;padding:56px clamp(22px,5vw,64px);border:1px solid #D9C08A;outline:1px solid #D9C08A;outline-offset:-12px;box-shadow:0 30px 60px -30px rgba(80,50,20,.45);text-align:center}
+.ratecard h2{font-size:clamp(48px,6vw,76px);color:var(--mar)}
+.rc-sub{color:var(--ink2);max-width:520px;margin:12px auto 30px}
+.xrates{width:100%;border-collapse:collapse;text-align:right}
+.xrates th,.xrates td{padding:16px 8px;border-bottom:1px solid #EADFC9;font-variant-numeric:tabular-nums}
+.xrates thead th{font-weight:600;font-size:14px;color:var(--ink2);vertical-align:bottom}
+.xrates thead th small{display:block;font-weight:400;font-size:12px}
+.xrates th:first-child{text-align:left}
+.xrates tbody th{font-family:"Instrument Serif",serif;font-weight:400;font-size:28px;color:var(--ink)}
+.xrates td{font-size:18px}
+.ratecard h3{font-size:30px;margin:36px 0 10px;color:var(--ink)}
+.extras{list-style:none;margin:0 auto;padding:0;max-width:520px;text-align:left}
+.extras li{display:flex;align-items:baseline;gap:8px;padding:7px 0}
+.extras i{flex:1;border-bottom:1.5px dotted #C9B48A;transform:translateY(-4px)}
+.extras b{color:var(--mar);font-weight:600}
+.lower .cal{background:#FFFCF6;border:1px solid #E2D3B5;box-shadow:0 18px 40px -24px rgba(80,50,20,.45)}
+.legend{display:flex;gap:18px;margin:12px 0 0;font-size:13px;color:#6B5745}.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}.legend .lf{background:#DCFCE7;border:1px solid #86EFAC}.legend .lx{background:#FFE4E6;border:1px solid #FDA4AF}
+.lower .pickd{background:#5A0C12 radial-gradient(500px 300px at 0 0,#7E1620,transparent 70%);border:0;color:#F7EBD6;border-radius:6px}
+.lower .pickd p,.lower .opt small{color:#E3C9A8}.lower .opt{border-top-color:rgba(232,196,120,.3)}
+.xvisit{display:grid;grid-template-columns:1.1fr 1fr;background:#FFFCF6;border:1px solid #E2D3B5;border-radius:6px;overflow:hidden;box-shadow:0 30px 60px -30px rgba(80,50,20,.45)}
+.vph img{width:100%;height:100%;object-fit:cover;display:block;min-height:320px}
+.vbody{padding:40px clamp(22px,4vw,48px)}
+.vbody h2{font-size:clamp(40px,4.6vw,60px);color:var(--ink)}
+.vbody .lead{color:var(--ink2);margin:12px 0 18px}
+.fact{color:var(--ink2);margin:0 0 20px}.fact b{display:block;font-family:"Instrument Serif",serif;font-weight:400;font-size:26px;color:var(--ink)}.fact a{color:var(--mar);font-weight:600}
+.lower .form{background:transparent;border:0;padding:0}
+.lower .form label{color:var(--ink2)}
+.lower .form input,.lower .form select{background:#fff;color:var(--ink);border-color:#D9C9A8}
+footer{background:#1C110A;border-top:0}
+@media(max-width:900px){.xh{grid-template-columns:1fr;gap:12px}.xhalls{grid-template-columns:1fr}.xcard:first-child .ph{aspect-ratio:4/3;height:auto}.xincl{grid-template-columns:1fr 1fr}.xvisit{grid-template-columns:1fr}.lower .xs,.velvet{padding:76px 0}}
+@media(max-width:560px){.xincl{grid-template-columns:1fr}.xrates th,.xrates td{padding:12px 4px}.xrates td{font-size:15px}.xrates tbody th{font-size:19px;white-space:nowrap}.ratecard{outline-offset:-8px}}
 </style>
 </head>
 <body>
@@ -129,54 +192,82 @@ footer .big{font-family:"Instrument Serif",serif;font-style:italic;font-size:cla
  </div>
 </section>
 
-<section id="halls"><div class="wrap">
- <div class="sh"><h2>Three halls under one roof.</h2><p>Hold the wedding in the main hall, the engagement or birthday in the mini hall, and the sadya in the dining hall next door.</p></div>
- <div class="halls">
-  <div class="hall big"><div class="n">1,000</div><div class="u">guests seated</div><h3>Main hall</h3><ul><li>9,000 sq ft, fully air-conditioned</li><li>Mandap stage with steps and lighting</li><li>Bride and groom rooms behind the stage</li></ul></div>
-  <div class="hall"><div class="n">250</div><div class="u">guests seated</div><h3>Mini hall</h3><ul><li>Engagements, birthdays, baptisms</li><li>Its own entrance and stage</li></ul></div>
-  <div class="hall"><div class="n">600</div><div class="u">seated per sitting</div><h3>Dining hall</h3><ul><li>Banana-leaf sadya or buffet</li><li>Wash area and kitchen access</li></ul></div>
+<div class="kasavu" aria-hidden="true"></div>
+<div class="lower">
+<section id="halls" class="xs"><div class="wrap">
+ <div class="xh"><h2>Three halls under one roof.</h2><p>Hold the wedding in the main hall, the engagement or birthday in the mini hall, and the sadya in the dining hall next door.</p></div>
+ <div class="xhalls">
+  <article class="xcard"><div class="ph"><img src="img/main.webp" alt="Main hall with covered chairs either side of a red carpet aisle, chandeliers overhead and the mandap at the end" loading="lazy" width="1200" height="800"><span class="num">1,000<small>guests seated</small></span></div>
+   <div class="bd"><h3>Main hall</h3><ul><li>9,000 sq ft, fully air-conditioned</li><li>Mandap stage with steps and lighting</li><li>Bride and groom rooms behind the stage</li></ul></div></article>
+  <article class="xcard"><div class="ph"><img src="img/mini.webp" alt="A smaller stage area with a garlanded mandap and polished floor" loading="lazy" width="1200" height="800"><span class="num">250<small>guests seated</small></span></div>
+   <div class="bd"><h3>Mini hall</h3><ul><li>Engagements, birthdays, baptisms</li><li>Its own entrance and stage</li></ul></div></article>
+  <article class="xcard"><div class="ph"><img src="img/dining.webp" alt="Dining hall with long tables laid with banana leaves and steel tumblers" loading="lazy" width="1200" height="800"><span class="num">600<small>seated per sitting</small></span></div>
+   <div class="bd"><h3>Dining hall</h3><ul><li>Banana-leaf sadya or buffet</li><li>Wash area and kitchen access</li></ul></div></article>
  </div>
 </div></section>
 
-<section id="included" style="padding-top:0"><div class="wrap">
- <div class="sh"><h2>What comes with the hall.</h2><p>The things families ask about first, sorted before you arrive.</p></div>
- <div class="incl">
-  <div><b>Parking for 200 cars</b><span>With attendants on the day, and space for the bridal car at the door.</span></div>
-  <div><b>Generator backup</b><span>Full backup for AC, lights and sound, so a power cut doesn't stop the muhurtham.</span></div>
-  <div><b>Sound and stage lights</b><span>Mics, speakers and warm stage lighting are part of the rent.</span></div>
-  <div><b>Your caterer or ours</b><span>Use our kitchen team for sadya and biriyani, or bring your own caterer.</span></div>
-  <div><b>Lift and ramp</b><span>Easy for grandparents and wheelchairs, from the car park to the hall.</span></div>
-  <div><b>Decor team</b><span>Marigold, jasmine or rose mandaps, entrance arches and photo corners.</span></div>
+<section id="looks" class="xs" style="padding-top:0"><div class="wrap">
+ <div class="xh"><h2>Dress the stage your way.</h2><p>Our decor team sets the mandap in the flowers you choose. Swipe through a few looks.</p></div>
+</div>
+ <div class="strip" tabindex="0" aria-label="Stage decor photos">
+  <figure><img src="img/marigold.webp" alt="Mandap dressed in marigold garlands" loading="lazy" width="1200" height="800"><figcaption>Marigold mandap</figcaption></figure>
+  <figure><img src="img/jasmine.webp" alt="Mandap dressed in white jasmine strings" loading="lazy" width="1200" height="800"><figcaption>Jasmine mandap</figcaption></figure>
+  <figure><img src="img/rose.webp" alt="Mandap dressed in red and pink roses" loading="lazy" width="1200" height="800"><figcaption>Rose mandap</figcaption></figure>
+  <figure><img src="img/chandelier.webp" alt="Crystal chandeliers over the hall" loading="lazy" width="1200" height="800"><figcaption>Crystal chandeliers</figcaption></figure>
+  <figure><img src="img/lamp.webp" alt="Brass nilavilakku lit beside the stage" loading="lazy" width="1200" height="800"><figcaption>Nilavilakku by the stage</figcaption></figure>
+ </div>
+</section>
+
+<section id="included" class="velvet"><div class="wrap">
+ <div class="xh"><h2>What comes with the hall.</h2><p>The things families ask about first, sorted before you arrive.</p></div>
+ <div class="xincl">
+  <div><svg viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 30l3-9a4 4 0 0 1 4-3h18a4 4 0 0 1 4 3l3 9"/><rect x="5" y="30" width="38" height="8" rx="2"/><circle cx="14" cy="38" r="3"/><circle cx="34" cy="38" r="3"/></svg><b>Parking for 200 cars</b><span>With attendants on the day, and space for the bridal car at the door.</span></div>
+  <div><svg viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M27 5L12 27h11l-3 16 16-23H25z"/></svg><b>Generator backup</b><span>Full backup for AC, lights and sound, so a power cut doesn't stop the muhurtham.</span></div>
+  <div><svg viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="18" y="5" width="12" height="22" rx="6"/><path d="M11 22a13 13 0 0 0 26 0M24 35v8M17 43h14"/></svg><b>Sound and stage lights</b><span>Mics, speakers and warm stage lighting are part of the rent.</span></div>
+  <div><svg viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 20h32v6a16 16 0 0 1-32 0z"/><path d="M4 20h40M18 12c0-3 3-3 3-6M26 12c0-3 3-3 3-6"/></svg><b>Your caterer or ours</b><span>Use our kitchen team for sadya and biriyani, or bring your own caterer.</span></div>
+  <div><svg viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="10" y="5" width="28" height="38" rx="2"/><path d="M24 5v38M16 18l3-4 3 4M26 14l3 4 3-4"/></svg><b>Lift and ramp</b><span>Easy for grandparents and wheelchairs, from the car park to the hall.</span></div>
+  <div><svg viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="24" r="4"/><path d="M24 20c-3-6 0-12 0-12s3 6 0 12M28 24c6-3 12 0 12 0s-6 3-12 0M24 28c3 6 0 12 0 12s-3-6 0-12M20 24c-6 3-12 0-12 0s6-3 12 0"/></svg><b>Decor team</b><span>Marigold, jasmine or rose mandaps, entrance arches and photo corners.</span></div>
  </div>
 </div></section>
 
-<section id="rent" style="padding-top:0"><div class="wrap">
- <div class="sh"><h2>Hall rent.</h2><p>Rent covers the hall, chairs, sound and stage lights. GST is extra. Prices on this sample site are made up.</p></div>
- <table class="rates"><thead><tr><th>Hall</th><th class="n">Morning<br>8 am – 2 pm</th><th class="n">Evening<br>4 pm – 11 pm</th><th class="n">Full day</th></tr></thead>
- <tbody><tr><td>Main hall</td><td class="n">₹45,000</td><td class="n">₹40,000</td><td class="n">₹75,000</td></tr><tr><td>Mini hall</td><td class="n">₹15,000</td><td class="n">₹12,000</td><td class="n">₹25,000</td></tr></tbody></table>
- <div class="addons"><span>Air conditioning <b>₹12,000</b></span><span>Dining hall <b>₹10,000</b></span><span>Stage decoration <b>from ₹25,000</b></span><span>Catering <b>from ₹380 a plate</b></span><span>Bride / groom room <b>₹3,000</b></span></div>
+<section id="rent" class="xs"><div class="wrap">
+ <div class="ratecard">
+  <h2>Hall rent</h2>
+  <p class="rc-sub">Rent covers the hall, chairs, sound and stage lights. GST is extra. Prices on this sample site are made up.</p>
+  <table class="xrates"><thead><tr><th scope="col">Hall</th><th scope="col">Morning<small>8 am – 2 pm</small></th><th scope="col">Evening<small>4 pm – 11 pm</small></th><th scope="col">Full day</th></tr></thead>
+  <tbody><tr><th scope="row">Main hall</th><td>₹45,000</td><td>₹40,000</td><td>₹75,000</td></tr><tr><th scope="row">Mini hall</th><td>₹15,000</td><td>₹12,000</td><td>₹25,000</td></tr></tbody></table>
+  <h3>Add when you need</h3>
+  <ul class="extras"><li><span>Air conditioning</span><i></i><b>₹12,000</b></li><li><span>Dining hall</span><i></i><b>₹10,000</b></li><li><span>Stage decoration</span><i></i><b>from ₹25,000</b></li><li><span>Catering</span><i></i><b>from ₹380 a plate</b></li><li><span>Bride / groom room</span><i></i><b>₹3,000</b></li></ul>
+ </div>
 </div></section>
 
-<section id="dates" style="padding-top:0"><div class="wrap">
- <div class="sh"><h2>See which dates are free.</h2><p>Tap a date to see the morning and evening, then ask us on WhatsApp. We'll hold the date for you for three days.</p></div>
+<section id="dates" class="xs" style="padding-top:0"><div class="wrap">
+ <div class="xh"><h2>See which dates are free.</h2><p>Tap a date to see the morning and evening, then ask us on WhatsApp. We'll hold the date for you for three days.</p></div>
  <div class="datebox">
   <div class="cal"><div class="calhead"><h3 id="mt"></h3><button id="pv" aria-label="Previous month">‹</button><button id="nx" aria-label="Next month">›</button></div>
    <div class="tabs" role="group" aria-label="Hall"><button data-h="main" aria-pressed="true">Main hall</button><button data-h="mini" aria-pressed="false">Mini hall</button></div>
-   <div class="grid" id="dw"></div><div class="grid" id="g" style="margin-top:5px"></div></div>
+   <div class="grid" id="dw"></div><div class="grid" id="g" style="margin-top:5px"></div>
+   <p class="legend"><span><i class="lf"></i>Free</span><span><i class="lx"></i>Booked</span></p></div>
   <div class="pickd" id="pick"><h3>Pick a date</h3><p>Green means the slot is free. Sundays and auspicious days go first, so ask early.</p></div>
  </div>
 </div></section>
 
-<section id="visit" style="padding-top:0"><div class="wrap">
- <div class="sh"><h2>Come and see the hall.</h2><p>Visit any day between 9 am and 7 pm. Tell us your date and we'll have the hall lit and ready to show you.</p></div>
- <div class="visit">
-  <div class="facts"><p><b>Kuttanellur, Thrissur</b>On the Thrissur–Kodungallur road, 15 minutes from Thrissur town.</p><p><b>Open daily, 9 am to 7 pm</b>Site visits and bookings at the office near the main entrance.</p><p><a class="pill ghost" href="https://www.google.com/maps/search/Kuttanellur+Thrissur" target="_blank" rel="noopener">Open in Google Maps</a></p></div>
-  <form class="form" id="enq"><div><label for="eName">Your name</label><input id="eName" required autocomplete="name"></div><div><label for="eEvent">Event</label><select id="eEvent"><option>Wedding</option><option>Engagement</option><option>Reception</option><option>Birthday</option><option>Baptism</option><option>Other</option></select></div>
-   <div><label for="eDate">Date</label><input id="eDate" type="date"></div><div><label for="eGuests">Guests</label><input id="eGuests" type="number" min="1" placeholder="About how many"></div>
-   <div class="full"><button class="pill" type="submit" style="width:100%;justify-content:center">Send enquiry on WhatsApp</button></div></form>
+<section id="visit" class="xs" style="padding-top:0"><div class="wrap">
+ <div class="xvisit">
+  <div class="vph"><img src="img/entrance.webp" alt="The hall entrance with carved teak doors and brass lanterns" loading="lazy" width="1200" height="800"></div>
+  <div class="vbody">
+   <h2>Come and see the hall.</h2>
+   <p class="lead">Visit any day between 9 am and 7 pm. Tell us your date and we'll have the hall lit and ready to show you.</p>
+   <p class="fact"><b>Kuttanellur, Thrissur</b>On the Thrissur–Kodungallur road, 15 minutes from Thrissur town. <a href="https://www.google.com/maps/search/Kuttanellur+Thrissur" target="_blank" rel="noopener">Open in Google Maps</a></p>
+   <form class="form" id="enq"><div><label for="eName">Your name</label><input id="eName" required autocomplete="name"></div><div><label for="eEvent">Event</label><select id="eEvent"><option>Wedding</option><option>Engagement</option><option>Reception</option><option>Birthday</option><option>Baptism</option><option>Other</option></select></div>
+    <div><label for="eDate">Date</label><input id="eDate" type="date"></div><div><label for="eGuests">Guests</label><input id="eGuests" type="number" min="1" placeholder="About how many"></div>
+    <div class="full"><button class="pill" type="submit" style="width:100%;justify-content:center">Send enquiry on WhatsApp</button></div></form>
+  </div>
  </div>
 </div></section>
+</div>
 </main>
+<div class="kasavu" aria-hidden="true"></div>
 <footer><div class="wrap">
  <div class="big bn">Nila</div>
  <p>Nila Convention Centre, Thrissur.</p>
