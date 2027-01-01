@@ -211,10 +211,18 @@ footer,.kasavu{position:relative;z-index:3}
 @media(max-width:900px){.glass .datebox{grid-template-columns:1fr}}
 .glass .cal h3{color:#2A1A10}
 @media(max-width:560px){.lower3d .st{align-items:flex-end;padding:90px 0 36px;min-height:125svh}.glass .xincl{grid-template-columns:1fr 1fr!important}.glass .xincl div{padding:14px 10px 14px 0}.glass .xincl svg{width:28px;height:28px;margin-bottom:8px}.glass .xincl b{font-size:19px}.glass .xincl span{font-size:12.5px;line-height:1.45;display:block}.glass h2{font-size:36px}.glass{padding:22px 20px;background:rgba(22,12,6,.62)}.glass .xincl{grid-template-columns:1fr}.glass .xrates th,.glass .xrates td{padding:10px 3px}.glass .xrates tbody th{font-size:19px}.glass .xrates td{font-size:14px}.bignum{font-size:76px}}
+
+#scene{background:#140b06 url(img/poster.webp) center/cover no-repeat}
+@media(max-aspect-ratio:1/1){#scene{background-image:url(img/poster-m.webp)}}
+#ld{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:25;background:rgba(22,12,6,.75);border:1px solid rgba(232,196,120,.35);color:#F7EBD6;font-size:13px;border-radius:999px;padding:7px 14px;display:flex;align-items:center;gap:8px;transition:opacity .5s}
+#ld:before{content:"";width:10px;height:10px;border-radius:50%;border:2px solid #F2A007;border-right-color:transparent;animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.hall-ready #ld{opacity:0;pointer-events:none}
+@media(prefers-reduced-motion:reduce){#ld:before{animation:none}}
 </style>
 </head>
 <body>
-<canvas id="scene" aria-hidden="true"></canvas><div id="fade" aria-hidden="true"></div>
+<canvas id="scene" aria-hidden="true"></canvas><div id="fade" aria-hidden="true"></div><div id="ld" role="status">Opening the hall…</div>
 <header class="menu"><a class="brand" href="#hero"><span class="bn">Nila</span><small>Convention Centre</small></a>
 <nav aria-label="Sections"><a href="#halls">Halls</a><a href="#included">What's included</a><a href="#rent">Rent</a><a href="#dates">Free dates</a><a href="#visit">Visit</a></nav>
 <a class="pill" href="#dates">Check a date</a></header>
@@ -334,6 +342,6 @@ draw();
 })();
 </script>
 <script>(function(){var m=document.querySelector(".mob"),h=document.getElementById("hero");function f(){if(innerWidth<700)m.style.opacity=scrollY>h.offsetTop+h.offsetHeight-innerHeight?"0":"1",m.style.pointerEvents=m.style.opacity==="0"?"none":"";}addEventListener("scroll",f,{passive:true});f()})();</script>
-<script type="module" src="app.min.js?v=20270102"></script>
+<script type="module" src="app.min.js?v=20270103"></script>
 </body>
 </html>
